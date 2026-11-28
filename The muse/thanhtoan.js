@@ -4,12 +4,29 @@
 
     // 1. CẤU HÌNH
     const KEY = 'cart';
-    const FEE_IN = 25000;
-    const FEE_OUT = 35000;
-    const QR_IMAGE = 'image/qr.png';
+const ORDERS_KEY = 'muse_orders';   // trùng với key mà canhan.js đọc
+const FEE_IN = 25000;
+const FEE_OUT = 35000;
 
+// Thông tin nhận tiền (THAY BẰNG THÔNG TIN THẬT CỦA BẠN)
+const BANK = {
+    id: 'MB',                 // mã ngân hàng theo VietQR: MB, VCB, TCB, ACB, BIDV, VPB...
+    name: 'MB Bank',          // tên hiển thị
+    account: '0123456789',    // số tài khoản
+    holder: 'The Muse'        // tên chủ tài khoản
+};
+
+    // Mã ưu đãi (khớp với trang ưu đãi)
+const VOUCHERS = {
+    FREESHIP200: { type: 'ship', value: 1, min: 200000, withShip: true, text: 'Miễn phí ship' },
+    FREESHIP50: { type: 'ship',    value: 0.5,   min: 0,      text: 'Giảm 50% phí ship' },
+    MUSE50K:    { type: 'money',   value: 50000, min: 300000, text: 'Giảm 50.000VND' },
+    MUSE30K:    { type: 'money',   value: 30000, min: 200000, text: 'Giảm 30.000VND' },
+    MUSE15K:    { type: 'money',   value: 15000, min: 100000, text: 'Giảm 15.000VND' },
+    GIAM10:     { type: 'percent', value: 0.1,   min: 0,      text: 'Giảm 10% tiền hàng' }
+};
     const HOME_URL = 'trangchu.html';
-    const PROFILE_URL = 'canhan.html';
+    const PROFILE_URL = 'canhan.html';  // đổi thành 'taikhoan.html' nếu trang của bạn tên vậy
 
     const INNER = [
         'Ba Đình', 'Hoàn Kiếm', 'Hai Bà Trưng', 'Đống Đa',
@@ -39,8 +56,10 @@
 
     const pad = n => String(n).padStart(2, '0');
 
-    let orderCode = 'MUSE' + String(Date.now()).slice(-6);
-    let rate = 0;
+const newOrderCode = () => 'MUSE' + String(Date.now()).slice(-6);
+
+let orderCode = newOrderCode();    
+    let appliedCode = '';   // MỚI: mã đang áp dụng (để lưu vào đơn)
 
     // 2. HIỂN THỊ NGÀY
     const now = new Date();
@@ -94,6 +113,20 @@
 
     let cart = loadCart();
 
+    // MỚI: lưu đơn hàng để trang tài khoản đọc
+    function saveOrder(order) {
+        let orders = [];
+
+        try {
+            const data = JSON.parse(localStorage.getItem(ORDERS_KEY) || '[]');
+            if (Array.isArray(data)) orders = data;
+        } catch (e) {}
+
+        orders.unshift(order); // đơn mới nhất nằm trên cùng
+        localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
+        window.dispatchEvent(new Event('orders-updated'));
+    }
+
     // 5. TÍNH PHÍ GIAO HÀNG
     function shipFee() {
         if (!district.value) return null;
@@ -102,7 +135,17 @@
             ? FEE_IN
             : FEE_OUT;
     }
+// Kiểm tra đơn có đủ điều kiện dùng mã không.
+// Mã có withShip thì tính cả phí ship vào mức tối thiểu.
+function duDieuKien(v, goc) {
+    const phi = cart.length ? (shipFee() || 0) : 0;
+    return (v.withShip ? goc + phi : goc) >= v.min;
+}
 
+// Câu mô tả điều kiện để hiện trong thông báo
+function textDieuKien(v) {
+    return fmt(v.min) + (v.withShip ? ' (đã gồm phí ship)' : '');
+}
     // 6. LẤY PHƯƠNG THỨC THANH TOÁN
     function payMethod() {
         const selected = document.querySelector(
@@ -112,36 +155,124 @@
         return selected ? selected.value : 'cod';
     }
 
-    // 7. HIỂN THỊ MÃ QR CÓ SẴN
-    function renderQR() {
-        const qrBox = $('qrBox');
-        const qrImg = $('qrImg');
-        const qrWait = $('qrWait');
+// 7. MÃ QR ĐỘNG (đúng số tiền + đúng mã đơn)
+let lastQR = '';   // nhớ link QR gần nhất để không tải lại ảnh vô ích
 
-        const hienQR =
-            payMethod() === 'online' && cart.length > 0;
+function qrUrl(amount, content) {
+    return 'https://img.vietqr.io/image/' + BANK.id + '-' + BANK.account + '-compact2.png'
+        + '?amount=' + amount
+        + '&addInfo=' + encodeURIComponent(content)
+        + '&accountName=' + encodeURIComponent(BANK.holder);
+}
 
-        qrBox.hidden = !hienQR;
+function renderQR() {
+    const qrBox = $('qrBox');
+    const qrImg = $('qrImg');
+    const qrWait = $('qrWait');
+    const qrInfo = $('qrInfo');
 
-        if (!hienQR) return;
+    const hienQR = payMethod() === 'online' && cart.length > 0;
+    qrBox.hidden = !hienQR;
 
-        qrImg.src = QR_IMAGE;
-        qrImg.hidden = false;
-        qrWait.hidden = true;
+    if (!hienQR) return;
+
+    const t = tinhTien();
+
+    // Chưa chọn quận → chưa có phí ship → chưa biết tổng tiền
+    if (t.phiShip === null) {
+        lastQR = '';
+        qrImg.hidden = true;
+        qrInfo.hidden = true;
+        qrWait.textContent = 'Chọn quận / huyện để hiện mã QR đúng số tiền.';
+        qrWait.hidden = false;
+        return;
     }
 
-    $('qrImg').addEventListener('error', function () {
-        this.hidden = true;
+    // Thông tin chuyển khoản
+    qrInfo.innerHTML =
+        '<li><span>Ngân hàng</span><b>' + esc(BANK.name) + '</b></li>' +
+        '<li><span>Số tài khoản</span><b>' + esc(BANK.account) + '</b></li>' +
+        '<li><span>Chủ tài khoản</span><b>' + esc(BANK.holder) + '</b></li>' +
+        '<li><span>Số tiền</span><b>' + esc(fmt(t.tong)) + '</b></li>' +
+        '<li><span>Nội dung CK</span><b>' + esc(orderCode) + '</b></li>';
+    qrInfo.hidden = false;
 
-        $('qrWait').textContent =
-            'Không tải được mã QR. Vui lòng kiểm tra đường dẫn ảnh.';
+    // Chỉ tải lại ảnh khi số tiền hoặc mã đơn thay đổi
+    const url = qrUrl(t.tong, orderCode);
+    if (url === lastQR) return;
 
-        $('qrWait').hidden = false;
-    });
+    lastQR = url;
+    qrImg.hidden = true;
+    qrWait.textContent = 'Đang tạo mã QR...';
+    qrWait.hidden = false;
+    qrImg.src = url;
+}
 
+$('qrImg').addEventListener('load', function () {
+    this.hidden = false;
+    $('qrWait').hidden = true;
+});
+
+$('qrImg').addEventListener('error', function () {
+    lastQR = '';   // để lần render sau thử tải lại
+    this.hidden = true;
+    $('qrWait').textContent =
+        'Không tải được mã QR. Vui lòng kiểm tra kết nối mạng hoặc mã ngân hàng.';
+    $('qrWait').hidden = false;
+});
     // 8. HIỂN THỊ SẢN PHẨM VÀ TÍNH TIỀN
+
+    // MỚI: gom toàn bộ phần tính tiền vào một hàm,
+    // dùng chung cho render() và nút Đặt hàng
+    // Hạng hiện tại của khách (null nếu chưa đăng nhập)
+function hangHienTai() {
+    if (localStorage.getItem('daDangNhap') !== 'true') return null;
+    if (!window.MuseTier) return null;
+    return MuseTier.getTier(MuseTier.getPoints());
+}
+
+function tinhTien() {
+    const goc = cart.reduce((sum, it) => sum + it.price * it.qty, 0);
+    const phiGoc = cart.length ? shipFee() : 0;
+
+    // 1. Ưu đãi từ mã giảm giá
+    let giamVoucher = 0;
+    let tyLeShipVoucher = 0;
+
+    const v = VOUCHERS[appliedCode];
+    if (v && duDieuKien(v, goc)) {
+        if (v.type === 'percent') giamVoucher = Math.round(goc * v.value);
+        else if (v.type === 'money') giamVoucher = Math.min(v.value, goc);
+        else if (v.type === 'ship') tyLeShipVoucher = v.value;
+    }
+
+    // 2. Ưu đãi tự động theo hạng thành viên
+    const tier = hangHienTai();
+    const giamHang = tier ? Math.round(goc * tier.orderPct / 100) : 0;
+    const tyLeShipHang = tier ? tier.shipPct / 100 : 0;
+
+    // 3. Tổng hợp
+    const giam = Math.min(goc, giamVoucher + giamHang);
+    const tyLeShip = Math.max(tyLeShipVoucher, tyLeShipHang);
+    const giamShip = phiGoc ? Math.round(phiGoc * tyLeShip) : 0;
+
+    const tamTinh = goc;
+    const phiShip = phiGoc === null ? null : phiGoc - giamShip;
+    const tong = Math.max(0, tamTinh - giam + (phiShip || 0));
+
+    return { goc, giam, giamVoucher, giamHang, tier, tamTinh, phiGoc, giamShip, phiShip, tong };
+}
+
     function render() {
-        const items = $('items');
+    // Nếu giỏ giảm xuống dưới mức tối thiểu thì bỏ mã
+    const v0 = VOUCHERS[appliedCode];
+    const goc0 = cart.reduce((s, it) => s + it.price * it.qty, 0);
+    if (v0 && !duDieuKien(v0, goc0)) {
+    showCodeMsg('Mã ' + appliedCode + ' chỉ áp dụng cho đơn từ ' + textDieuKien(v0) + '.', false);
+    appliedCode = '';
+}
+
+    const items = $('items');
 
         if (cart.length === 0) {
             items.innerHTML =
@@ -181,35 +312,53 @@
 
         $('wishBox').hidden = cart.length === 0;
 
-        // Tính tiền hàng
-        const goc = cart.reduce(
-            (sum, it) => sum + it.price * it.qty, 0
-        );
+        // Tính tiền
+        const t = tinhTien();
 
-        // Tiền sau giảm giá
-        const giam = Math.round(goc * rate);
-        const tamTinh = Math.max(goc - giam, 0);
+        $('sub').textContent = fmt(t.tamTinh);
 
-        // Phí giao hàng
-        const phiShip = cart.length ? shipFee() : 0;
-
-        // Tổng tiền
-        const tong = tamTinh + (phiShip || 0);
-
-        $('sub').textContent = fmt(tamTinh);
-
-        $('ship').textContent = phiShip === null
+        $('ship').textContent = t.phiShip === null
             ? 'Chọn quận / huyện'
-            : fmt(phiShip);
+            : fmt(t.phiShip);
 
-        $('tot').textContent = fmt(tong);
+        $('tot').textContent = fmt(t.tong);
+                // Các dòng giảm giá (chèn trước dòng "Tổng")
+function dongGiam(id, html) {
+    let row = $(id);
+    if (html) {
+        if (!row) {
+            row = document.createElement('div');
+            row.id = id;
+            $('tot').parentElement.before(row);
+        }
+        row.innerHTML = html;
+    } else if (row) {
+        row.remove();
+    }
+}
 
-        $('feeHint').textContent =
-            phiShip === FEE_IN
-                ? 'Giao nội thành: phí ship 25,000VND'
-                : phiShip === FEE_OUT
-                    ? 'Giao ngoại thành: phí ship 35,000VND'
-                    : '';
+dongGiam('tierRow', t.giamHang > 0
+    ? '<span>Ưu đãi hạng ' + esc(t.tier.name) + ' (-' + t.tier.orderPct + '%)</span><b>-' + fmt(t.giamHang) + '</b>'
+    : '');
+
+dongGiam('discRow', t.giamVoucher > 0
+    ? '<span>Mã giảm giá (' + esc(appliedCode) + ')</span><b>-' + fmt(t.giamVoucher) + '</b>'
+    : '');
+        // Dòng gợi ý phí ship
+        let hint = '';
+
+        if (t.phiGoc === FEE_IN) {
+            hint = 'Giao nội thành: phí ship 25,000VND';
+        } else if (t.phiGoc === FEE_OUT) {
+            hint = 'Giao ngoại thành: phí ship 35,000VND';
+        }
+
+        if (t.giamShip > 0) {
+    hint += ' → giảm ' + fmt(t.giamShip) + ', còn ' + fmt(t.phiShip);
+    if (t.tier && t.tier.shipPct > 0) hint += ' (ưu đãi hạng ' + t.tier.name + ')';
+}
+
+        $('feeHint').textContent = hint;
 
         renderQR();
     }
@@ -244,24 +393,51 @@
         radio.addEventListener('change', render);
     });
 
+   
     // 11. ÁP DỤNG MÃ GIẢM GIÁ
-    $('apply').addEventListener('click', function () {
-        const code = $('code').value.trim().toUpperCase();
 
-        rate = 0;
+    // Dòng thông báo nhỏ dưới ô nhập mã (thay cho hộp thoại alert)
+    const codeMsg = document.createElement('div');
+    codeMsg.style.cssText = 'margin-top: 8px; font-size: 14px;';
+    $('code').parentElement.insertAdjacentElement('afterend', codeMsg);
 
-        if (code === 'GIAM10') {
-            rate = 0.1;
-            alert('Đã áp dụng mã giảm giá 10%.');
-        } else if (code !== '') {
-            alert('Mã giảm giá không hợp lệ.');
-        } else {
-            alert('Vui lòng nhập mã giảm giá.');
-        }
+    function showCodeMsg(text, ok) {
+        codeMsg.textContent = text;
+        codeMsg.style.color = ok ? '#2e7d32' : '#c0392b';
+    }
 
-        render();
+    function applyCode() {
+    const code = $('code').value.trim().toUpperCase();
+    const goc = cart.reduce((s, it) => s + it.price * it.qty, 0);
+
+    if (!code) {
+        appliedCode = '';
+        showCodeMsg('', true);
+    } else if (!VOUCHERS[code]) {
+        appliedCode = '';
+        showCodeMsg('Mã giảm giá không hợp lệ.', false);
+    } else if (goc === 0) {
+        appliedCode = '';
+        showCodeMsg('Giỏ hàng đang trống.', false);
+    } else if (VOUCHERS[code].withShip && !district.value) {
+    appliedCode = '';
+    showCodeMsg('Vui lòng chọn quận / huyện trước để tính phí ship.', false);
+} else if (!duDieuKien(VOUCHERS[code], goc)) {
+    appliedCode = '';
+    showCodeMsg('Mã ' + code + ' chỉ áp dụng cho đơn từ ' + textDieuKien(VOUCHERS[code]) + '.', false);
+} else {
+        appliedCode = code;
+        showCodeMsg('Áp dụng mã ' + code + ' thành công: ' + VOUCHERS[code].text + '.', true);
+    }
+
+    render();
+}
+    $('apply').addEventListener('click', applyCode);
+
+    // Dán mã vào ô là tự áp dụng luôn
+    $('code').addEventListener('paste', function () {
+        setTimeout(applyCode, 0);
     });
-
     // 12. BỎ VIỀN ĐỎ KHI NHẬP LẠI
     ['name', 'phone', 'district', 'addr', 'date', 'slot'].forEach(id => {
         [ 'input', 'change' ].forEach(eventName => {
@@ -431,33 +607,119 @@
             return;
         }
 
-        // Lấy tổng tiền và mã đơn trước khi xóa giỏ
-        const tongText = $('tot').textContent;
+        // Lấy số liệu trước khi xóa giỏ
+        const t = tinhTien();
         const maDon = orderCode;
         const online = payMethod() === 'online';
+
+        // MỚI: lưu đơn hàng để trang tài khoản đọc
+        saveOrder({
+    id: maDon,
+    code: maDon,                                    // canhan.js đọc order.code
+    email: (localStorage.getItem('email') || '').trim().toLowerCase(), // để lọc đúng tài khoản
+    createdAt: new Date().toISOString(),
+    status: 'Hoàn thành',                           // để được cộng điểm
+            payment: online ? 'online' : 'cod',
+            coupon: appliedCode,
+            customer: {
+                name: $('name').value.trim(),
+                phone: $('phone').value.trim(),
+                district: $('district').value,
+                address: $('addr').value.trim(),
+                date: $('date').value,
+                slot: $('slot').value
+            },
+            items: cart.map(it => ({
+                name: it.name,
+                size: it.size || '',
+                qty: it.qty,
+                price: it.price,
+                img: it.img || ''
+            })),
+            subtotal: t.tamTinh,
+            shipFee: t.phiShip,
+            shipDiscount: t.giamShip,
+           
+discount: t.giam,
+            tier: t.tier ? t.tier.name : '',
+            tierDiscount: t.giamHang,
+            total: t.tong
+        });
 
         // Hiển thị thông báo thành công
         $('successText').innerHTML =
             'Mã đơn hàng: <b>' + esc(maDon) + '</b><br>' +
-            'Tổng thanh toán: <b>' + esc(tongText) + '</b><br>' +
+            'Tổng thanh toán: <b>' + esc(fmt(t.tong)) + '</b><br>' +
             (online
-                ? 'Vui lòng quét mã QR và kiểm tra số tiền trước khi chuyển khoản.'
+                ? 'Bạn đã chọn thanh toán online.'
                 : 'Bạn thanh toán khi nhận hàng (COD).');
 
         modal.hidden = false;
         document.body.style.overflow = 'hidden';
 
-        // Xóa giỏ hàng sau khi đặt
-        cart = [];
-        rate = 0;
-        orderCode = 'MUSE' + String(Date.now()).slice(-6);
+        // Xóa giỏ hàng và reset mã giảm giá sau khi đặt
+       cart = [];
+appliedCode = '';
+$('code').value = '';
+showCodeMsg('', true);
+orderCode = newOrderCode();
+lastQR = '';
 
-        saveCart();
+saveCart();
 
         // Không gọi render() tại đây để đơn hàng không biến mất
     });
+    // TỰ ĐIỀN THÔNG TIN TÀI KHOẢN
+(function tuDienThongTin() {
+    if (localStorage.getItem('daDangNhap') !== 'true') return;
+
+    const duLieu = {
+        name:  localStorage.getItem('ten'),
+        phone: localStorage.getItem('phone'),
+        email: localStorage.getItem('email')
+    };
+
+    Object.keys(duLieu).forEach(id => {
+        const el = $(id);
+        if (el && duLieu[id] && !el.value) el.value = duLieu[id];
+    });
+})();
 
     // 15. HIỂN THỊ GIỎ HÀNG BAN ĐẦU
     render();
 
 })();
+// ===== Thống kê đơn hàng & sản phẩm đã mua =====
+function layDonCuaToi() {
+  let orders = [];
+  try {
+    const data = JSON.parse(localStorage.getItem('muse_orders') || '[]');
+    if (Array.isArray(data)) orders = data;
+  } catch (e) {}
+
+  if (localStorage.getItem('daDangNhap') !== 'true') return [];
+
+  const email = (localStorage.getItem('email') || '').trim().toLowerCase();
+
+  return orders.filter(o =>
+    (o.email || '').trim().toLowerCase() === email &&
+    o.status !== 'Đã hủy'
+  );
+}
+
+function renderStats() {
+  const donHang = layDonCuaToi();
+
+  const soSanPham = donHang.reduce((tong, o) =>
+    tong + (o.items || []).reduce((s, it) => s + (Number(it.qty) || 0), 0), 0);
+
+  const elOrders = document.getElementById('statOrders');
+  const elItems  = document.getElementById('statItems');
+  if (elOrders) elOrders.textContent = donHang.length.toLocaleString('vi-VN');
+  if (elItems)  elItems.textContent  = soSanPham.toLocaleString('vi-VN');
+}
+
+renderStats();
+window.addEventListener('orders-updated', renderStats);
+window.addEventListener('storage', renderStats);   // khi tab khác vừa đặt hàng
+window.addEventListener('pageshow', renderStats);  // khi quay lại bằng nút Back

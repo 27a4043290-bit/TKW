@@ -14,7 +14,7 @@ const MuseOrders = {
     order.placedAt = order.placedAt || new Date().toISOString();
     if (order.stage === undefined) order.stage = 1;
     list.unshift(order);                 // đơn mới nhất nằm đầu danh sách
-    this.save(list);
+    this.save(list);p
     return order;
   },
   get(id) { return this.all().find(o => o.id === id); },

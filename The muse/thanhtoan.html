@@ -117,7 +117,8 @@
                         <p class="qr-wait" id="qrWait">Chọn quận / huyện để hiện mã QR đúng số tiền.</p>
                     </div>
 
-                 
+                 <!-- JS tự điền thông tin chuyển khoản vào đây -->
+<ul class="qr-info" id="qrInfo" hidden></ul>
 
                     <p class="qr-note">Sau khi chuyển khoản xong, bấm “Đặt hàng” để hoàn tất.</p>
                 </div>
@@ -151,10 +152,10 @@
             </div>
 
             <div class="sum">
-                <div><span>Tạm tính</span><b id="sub"></b></div>
-                <div><span>Giao hàng</span><span id="ship"></span></div>
-                <div class="total"><span>Tổng</span><span id="tot"></span></div>
-            </div>
+    <div><span>Tạm tính</span><b id="sub"></b></div>
+    <div><span>Giao hàng</span><span id="ship"></span></div>
+    <div class="total"><span>Tổng</span><span id="tot"></span></div>
+</div>
 
             <button class="btn order" id="place" type="button">Đặt hàng</button>
             <div class="msg" id="msg" role="status"></div>
@@ -182,7 +183,7 @@
                 Tiếp tục mua sắm
             </a>
 
-            <a href="canhan.html"
+            <a href="taikhoan.html"
                class="btn success-link secondary">
                 Theo dõi đơn hàng
             </a>
@@ -190,42 +191,7 @@
     </div>
 </div>
 </main>
-
+<script src="hang.js"></script>
 <script src="thanhtoan.js"></script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

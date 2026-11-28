@@ -12,6 +12,7 @@ const items = [...document.querySelectorAll('#view-list [data-slug]')].map(e => 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 let pos = 0, count = 0;
 
+
 // 1) Chuyển trang: #bai/ten-bai → hiện bài đó, còn lại → hiện danh sách
 function route() {
   const slug = location.hash.startsWith('#bai/') ? location.hash.slice(5) : '';
@@ -24,6 +25,7 @@ function route() {
   scrollTo(0, 0);
 }
 
+
 // 2) Mục "Tin tức khác": tạo thẻ các bài còn lại
 function buildOther(slug) {
   const list = items.filter(x => x.slug !== slug);
@@ -32,6 +34,7 @@ function buildOther(slug) {
     <div class="b"><span class="date">${esc(x.date)}</span><h4>${esc(x.title)}</h4></div></a>`).join('');
   slide();
 }
+
 
 // 3) Nút mũi tên trượt qua lại — tự đo độ rộng thẻ nên đúng với mọi cỡ màn hình
 const step = () => rail.children.length > 1 ? rail.children[1].offsetLeft - rail.children[0].offsetLeft : rail.clientWidth;
@@ -44,6 +47,7 @@ function slide() {
 }
 prev.onclick = () => { pos = Math.max(0, pos - 1); slide(); };
 next.onclick = () => { pos = Math.min(maxPos(), pos + 1); slide(); };
+
 
 addEventListener('hashchange', route);
 addEventListener('resize', slide);

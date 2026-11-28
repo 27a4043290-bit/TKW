@@ -4,7 +4,7 @@ html{scroll-behavior:smooth}
 body{font-family:var(--font);color:var(--ink);background:var(--bg)}
 a{color:inherit;text-decoration:none}
 
-/* ===== 2. Thanh breadcrumb (đường dẫn) ===== */
+
 /* ===== 2. Thanh breadcrumb (đường dẫn) ===== */
 .breadcrumb {
     background: var(--bar);
@@ -19,15 +19,18 @@ a{color:inherit;text-decoration:none}
     margin: 0 8px;
 }
 
+
 /* ===== 3. Khung trang: cột trái (danh mục) + cột phải (sản phẩm) ===== */
 .container{max-width:1400px;margin:0 auto;padding:0 20px}
 .page-title{font-size:36px;padding:40px 0 28px;border-bottom:1px solid var(--line)}
 .layout{display:grid;grid-template-columns:320px 1fr;gap:40px;padding:40px 0 80px}
 
+
 .sidebar{position:sticky;top:calc(var(--header-h, 0px) + 24px);align-self:start;display:flex;flex-direction:column;gap:20px}
 .cat-btn{display:flex;align-items:center;gap:18px;padding:16px 20px;background:var(--bar);
   border-left:3px solid var(--accent);border-radius:6px;font-weight:600;font-size:17px;text-transform:uppercase}
 .cat-btn.active{background:var(--ink);color:#fff;border-left-color:var(--price)}
+
 
 /* ===== 4. Mỗi nhóm bánh = 1 section ===== */
 .group{scroll-margin-top:calc(var(--header-h, 0px) + 24px);margin-bottom:60px}
@@ -35,6 +38,7 @@ a{color:inherit;text-decoration:none}
 .group + .group{border-top:1px solid var(--accent);padding-top:50px}
 .group h2{font-size:24px;margin-bottom:26px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+
 
 /* ===== 5. Thẻ sản phẩm ===== */
 .card{position:relative;display:flex;flex-direction:column;border:1px solid var(--ink);
@@ -50,12 +54,14 @@ a{color:inherit;text-decoration:none}
 .price{font-weight:500;font-size:16px}
 .price b{color:var(--price);font-weight:600}
 
+
 /* Thanh "Thêm vào giỏ hàng" trượt lên khi rê chuột */
 .add{position:absolute;left:0;right:0;bottom:0;background:var(--ink);color:#fff;border:0;
   padding:22px;font:500 15px var(--font);cursor:pointer;transform:translateY(100%);
   transition:transform .25s}
 .card:hover .add,.card:focus-within .add{transform:none}
 .card:focus-visible{outline:3px solid var(--accent)}
+
 
 /* Phần dưới thẻ: tên + giá, hoặc danh sách size (cùng nằm 1 ô nên chiều cao không nhảy) */
 .thumb-link{display:block}
@@ -69,6 +75,7 @@ a.info{display:block}
 .card.choosing .info{visibility:hidden}
 .card.choosing .sizes{display:flex}
 .card.choosing .add{display:none}
+
 
 /* Giỏ hàng trượt ra từ bên phải */
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .3s;z-index:40}
@@ -95,8 +102,10 @@ a.info{display:block}
 .go:hover{opacity:.9}
 body.lock{overflow:hidden}
 
+
 /* Màn hình cảm ứng không có hover: luôn hiện nút thêm vào giỏ */
 @media(hover:none){.add{position:static;transform:none;width:100%}}
+
 
 /* ===== 6. Responsive ===== */
 @media(max-width:1000px){
@@ -107,3 +116,7 @@ body.lock{overflow:hidden}
 }
 @media(max-width:560px){.grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.add{transition:none}}
+/* Tránh danh mục bị header sticky che khi cuộn */
+.group {
+    scroll-margin-top: 125px;
+}
