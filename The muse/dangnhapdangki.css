@@ -90,7 +90,12 @@ button:hover {
     color: var(--ink);
 }
 
-.link:hover {
+.link b {
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.link b:hover {
     color: var(--price);
 }
 
