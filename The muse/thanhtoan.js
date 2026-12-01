@@ -471,6 +471,12 @@ if (customItem) {
         const tongText = $('tot').textContent;
         const maDon = orderCode;
         const online = payMethod() === 'online';
+<<<<<<< HEAD
+        // LƯU ĐƠN HÀNG CHO NGƯỜI BÁN
+let danhSachDonHang = JSON.parse(
+    localStorage.getItem('danhSachDonHang')
+) || [];
+=======
          // Tạo đơn hàng để trang theo dõi (donhang.html) đọc lại.
         // Một lần thanh toán = một đơn, mang đúng mã đơn (maDon) đã hiện cho khách;
         // bánh thiết kế riêng và món thường nằm chung trong đơn đó. orders.js tự dọn giỏ hàng.
@@ -500,7 +506,47 @@ if (customItem) {
         } else {
             console.warn('Thiếu orders.js: đơn hàng chưa được lưu để trang theo dõi đọc. Hãy nạp orders.js trước thanhtoan.js.');
         }
+>>>>>>> cc20834033cfcff0129d32389f7f56fb75909d61
 
+const donHangMoi = {
+    maDon: maDon,
+    ngayDat: new Date().toLocaleString('vi-VN'),
+
+    khachHang: {
+        ten: $('name').value.trim(),
+        sdt: $('phone').value.trim(),
+        email: $('email').value.trim(),
+        quanHuyen: $('district').value,
+        diaChi: $('addr').value.trim()
+    },
+
+    ngayGiao: $('date').value,
+    khungGio: $('slot').value,
+    yeuCau: $('other').value.trim(),
+
+    phuongThuc: online ? 'Chuyển khoản QR' : 'COD',
+
+    sanPham: cart.map(item => ({
+        ten: item.name,
+        anh: item.img,
+        size: item.size,
+        gia: item.price,
+        soLuong: item.qty
+    })),
+
+    tamTinh: $('sub').textContent,
+    phiShip: $('ship').textContent,
+    tongTien: tongText,
+
+    trangThai: 'Chờ xác nhận'
+};
+
+danhSachDonHang.push(donHangMoi);
+
+localStorage.setItem(
+    'danhSachDonHang',
+    JSON.stringify(danhSachDonHang)
+);
         // Hiển thị thông báo thành công
         $('successText').innerHTML =
             'Mã đơn hàng: <b>' + esc(maDon) + '</b><br>' +

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang chủ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:wght@700&family=Roboto:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="header.css">
+    <link rel="stylesheet" href="footer.css">
+    <link rel="stylesheet" href="trangchu.css">
+    <link rel="stylesheet" href="sanpham.css">
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div id="site-header"></div>
+    <script src="header.js"></script>
+
+    <!-- Popup -->
+    <div id="popup-container"></div>
+
+    <!-- Banner tự động trượt (5 banner) -->
+    <section class="banner-slider" aria-label="Banner The Muse">
+        <div class="banner-track">
+
+            <!-- Banner 1: Giới thiệu -->
+            <div class="banner-slide banner-intro active"
+                 style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://cdn.upanhlaylink.com/i/ClH8AYbi.png');">
+                <span class="spark spark-1">✦</span>
+                <span class="spark spark-2">✧</span>
+                <span class="spark spark-3">✦</span>
+                <span class="spark spark-4">✧</span>
+
+                <div class="banner-content">
+                    <span class="banner-eyebrow">The Muse Patisserie</span>
+                    <h1>A Little Taste of <em>Inspiration</em></h1>
+                    <p>Ngọt ngào trong vị, dịu dàng trong tim</p>
+                    <div class="banner-actions">
+                        <a href="sanpham.html#mousse" class="btn-explore">KHÁM PHÁ SẢN PHẨM</a>
+                        <a href="gioithieu.html" class="btn-ghost">Về chúng tôi</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Banner 2 -->
+            <a class="banner-slide banner-img" href="sanpham.html">
+                <img src="image/banner2.jpg" alt="Banner The Muse 2">
+            </a>
+
+            <!-- Banner 3 -->
+            <a class="banner-slide banner-img" href="sanpham.html">
+                <img src="image/banner3.jpg" alt="Banner The Muse 3">
+            </a>
+
+            <!-- Banner 4: Winter Vibes -> uudai.html -->
+            <a class="banner-slide banner-img" href="uudai.html">
+                <img src="image/banner4.png" alt="Winter Vibes - Sale 50% + Freeship all orders">
+            </a>
+
+            <!-- Banner 5: Black Friday -> uudai.html -->
+            <a class="banner-slide banner-img" href="uudai.html">
+                <img src="image/banner5.png" alt="Black Friday - Săn voucher siêu hời">
+            </a>
+        </div>
+
+        <div class="banner-dots">
+            <button class="banner-dot active" type="button" aria-label="Banner 1"></button>
+            <button class="banner-dot" type="button" aria-label="Banner 2"></button>
+            <button class="banner-dot" type="button" aria-label="Banner 3"></button>
+            <button class="banner-dot" type="button" aria-label="Banner 4"></button>
+            <button class="banner-dot" type="button" aria-label="Banner 5"></button>
+        </div>
+    </section>
+
+    <!-- Sản phẩm nổi bật (trangchu.js tự tạo thẻ sản phẩm) -->
+    <section class="featured-section">
+        <h2>Sản phẩm nổi bật</h2>
+        <div class="grid" id="featuredGrid"></div>
+        <div class="btn-more-container">
+            <a href="sanpham.html#mousse" class="btn-more">Xem thêm →</a>
+        </div>
+    </section>
+
+    <!-- Câu chuyện thương hiệu -->
+    <div class="story-card-wrapper">
+        <section class="intro-section">
+            <div class="intro-text">
+                <span class="section-eyebrow">Câu chuyện của Muse</span>
+                <h2>Khởi nguồn với niềm đam mê và tình yêu dành cho <em>bánh trái</em></h2>
+                <p>The Muse đã từng bước đặt dấu ấn đầu tiên bằng một tiệm bánh online, tập trung vào dòng sản phẩm chủ đạo là bánh Mousse.</p>
+                <p>Với tôn chỉ “Luôn vì khách hàng”, chúng tôi chú trọng vào việc tìm kiếm nguồn nguyên liệu đầu vào chất lượng, kết hợp với tay nghề điêu luyện để mang đến những sản phẩm hoàn hảo nhất.</p>
+                <ul class="intro-tags">
+                    <li>Nguyên liệu tuyển chọn</li>
+                    <li>Tay nghề điêu luyện</li>
+                    <li>Luôn vì khách hàng</li>
+                </ul>
+                <a href="gioithieu.html" class="btn-more">Về chúng tôi →</a>
+            </div>
+            <div class="intro-image">
+                <img src="https://i.pinimg.com/736x/77/16/95/77169529dfee1283682a2610efdc8531.jpg" alt="Bánh The Muse">
+                <div class="intro-badge">
+                    <strong>The Muse</strong>
+                    <span>A little taste of inspiration</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Chúng tôi tự tin -->
+    <section class="features-banner">
+        <span class="section-eyebrow light">Cam kết của Muse</span>
+        <h2>Chúng tôi tự tin</h2>
+        <div class="features-grid">
+            <div class="feature-item"><div class="feature-icon">🏭</div><span>Nói không với nhà máy</span></div>
+            <div class="feature-item"><div class="feature-icon">🌿</div><span>Bao tiêu sản phẩm nguyên vườn</span></div>
+            <div class="feature-item"><div class="feature-icon">📦</div><span>Đảm bảo nguồn cung ổn định suốt mùa</span></div>
+            <div class="feature-item"><div class="feature-icon">⭐</div><span>Cam kết chất lượng cho mọi sản phẩm</span></div>
+        </div>
+    </section>
+
+    <!-- Tin tức - Sự kiện -->
+    <section class="news-section">
+        <h2>Tin tức - Sự kiện</h2>
+        <div class="news-grid">
+            <div class="news-card">
+                <div class="news-card-img-box"><img src="image/mouse2.jpg" alt="News 1"></div>
+                <div class="news-content">
+                    <a href="tintuc.html#bai/Mouse-xu-huong" class="news-title">BST Mousse The Muse: Khi nghệ thuật trở thành nguồn cảm hứng cho bánh ngọt</a>
+                </div>
+            </div>
+            <div class="news-card">
+                <div class="news-card-img-box"><img src="image/BTT2.jpg" alt="News 2"></div>
+                <div class="news-content">
+                    <a href="tintuc.html#bai/BST-trung-thu" class="news-title">BST Trung thu The Muse: Gói trọn vị trăng trong những tầng mousse</a>
+                </div>
+            </div>
+            <div class="news-card">
+                <div class="news-card-img-box"><img src="image/croissant.jpg" alt="News 3"></div>
+                <div class="news-content">
+                    <a href="tintuc.html#bai/croissant" class="news-title">CROISSANT – MỘT CHÚT NƯỚC PHÁP CHO NGÀY MỚI</a>
+                </div>
+            </div>
+            <div class="news-card">
+                <div class="news-card-img-box"><img src="image/cake.jpg" alt="News 4"></div>
+                <div class="news-content">
+                    <a href="tintuc.html#bai/mouse" class="news-title">MỘT CHIẾC MOUSSE CÓ GÌ MÀ KHIẾN NGƯỜI TA “MÊ” ĐẾN VẬY?</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Giỏ hàng trượt bên phải -->
+    <div class="overlay" id="overlay"></div>
+    <aside class="drawer" id="drawer" aria-label="Giỏ hàng">
+        <header>
+            <button class="back" id="closeCart" type="button" aria-label="Đóng giỏ hàng">←</button>
+            <h2>GIỎ HÀNG</h2>
+        </header>
+        <div class="d-items" id="dItems"></div>
+        <footer>
+            <div class="r"><span>Số lượng</span><span id="dCount">0 sản phẩm</span></div>
+            <div class="r big"><span>Tổng thanh toán</span><span id="dTotal">0VND</span></div>
+            <a class="go" href="giohang.html">Xem giỏ hàng →</a>
+        </footer>
+    </aside>
+
+    <script src="float.js"></script>
+    <script src="footer.js"></script>
+    <script src="header.js"></script>
+    <script src="trangchu.js"></script>
+
+    <script>
+    window.POPUP_CHAO = {
+        mode: 'image',
+        image: 'image/popup.png',
+        alt: 'Ưu đãi đặc biệt từ The Muse',
+        closeArea: {x:83.8, y:15.5, size:8},
+        href: 'sanpham.html',
+        newTab: false,
+        autoClose: 10000,
+        delay: 1000,
+        once: 'always'
+    };
+    </script>
+    <script src="popup.js"></script>
+</body>
+</html>
+
