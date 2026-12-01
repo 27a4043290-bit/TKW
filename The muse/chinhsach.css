@@ -1,27 +1,13 @@
 
-<<<<<<< HEAD
-
 /* ===== 1. FONT CHỮ ===== */
 @import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&display=swap");
 
 
-
-
-=======
-/* ===== 1. FONT CHỮ ===== */
-@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&display=swap");
-
-
->>>>>>> origin/feature/maingoc
 /* ===== 2. CÀI ĐẶT CHUNG ===== */
 * {
     box-sizing: border-box;
 }
 
-<<<<<<< HEAD
-
-=======
->>>>>>> origin/feature/maingoc
 body.policy-page {
     margin: 0;
     min-height: 100vh;
@@ -31,11 +17,6 @@ body.policy-page {
 }
 
 
-<<<<<<< HEAD
-
-
-=======
->>>>>>> origin/feature/maingoc
 /* ===== 3. THANH ĐƯỜNG DẪN ===== */
 .breadcrumb {
     background: var(--bar, #ffedcf);
@@ -45,36 +26,20 @@ body.policy-page {
     color: var(--muted, #7a7f8a);
 }
 
-<<<<<<< HEAD
-
-=======
->>>>>>> origin/feature/maingoc
 .breadcrumb a {
     color: inherit;
     text-decoration: none;
     transition: color 0.2s;
 }
 
-<<<<<<< HEAD
-
-=======
->>>>>>> origin/feature/maingoc
 .breadcrumb a:hover {
     color: var(--price, #d2411e);
 }
 
-<<<<<<< HEAD
-
-=======
->>>>>>> origin/feature/maingoc
 .breadcrumb span {
     margin: 0 8px;
 }
 
-<<<<<<< HEAD
-
-=======
->>>>>>> origin/feature/maingoc
 /* ===== 4. KHUNG NỘI DUNG ===== */
 .policy-container {
     max-width: 1400px;
@@ -83,11 +48,6 @@ body.policy-page {
 }
 
 
-<<<<<<< HEAD
-
-
-=======
->>>>>>> origin/feature/maingoc
 /* ===== 5. TIÊU ĐỀ CHÍNH ===== */
 .policy-container h1 {
     text-align: center;
@@ -99,11 +59,6 @@ body.policy-page {
 }
 
 
-<<<<<<< HEAD
-
-
-=======
->>>>>>> origin/feature/maingoc
 /* ===== 6. CÁC MỤC CHÍNH SÁCH ===== */
 .policy-container details {
     background: #ffffff;
@@ -113,207 +68,107 @@ body.policy-page {
 }
 
 
-<<<<<<< HEAD
-
-
-=======
->>>>>>> origin/feature/maingoc
 /* ===== 7. TIÊU ĐỀ TỪNG MỤC ===== */
 .policy-container summary {
     display: flex;
     align-items: center;
     gap: 14px;
 
-<<<<<<< HEAD
-
     min-height: 78px;
     padding: 0 28px;
 
-
-=======
-    min-height: 78px;
-    padding: 0 28px;
-
->>>>>>> origin/feature/maingoc
     cursor: pointer;
     list-style: none;
     user-select: none;
 
-<<<<<<< HEAD
-
-=======
->>>>>>> origin/feature/maingoc
     font-family: Roboto, Arial, sans-serif;
     font-size: 20px;
     font-weight: 700;
     color: #0b1a33;
 }
 
-<<<<<<< HEAD
-
-=======
->>>>>>> origin/feature/maingoc
 /* Ẩn dấu mặc định */
 .policy-container summary::-webkit-details-marker {
     display: none;
 }
 
-<<<<<<< HEAD
-
-=======
->>>>>>> origin/feature/maingoc
 /* Số thứ tự */
 .policy-container summary .number {
     white-space: nowrap;
 }
 
-<<<<<<< HEAD
-
-=======
->>>>>>> origin/feature/maingoc
 /* Tên chính sách */
 .policy-container summary .title {
     flex: 1;
 }
 
 
-<<<<<<< HEAD
-
-
-=======
->>>>>>> origin/feature/maingoc
 /* ===== 8. MŨI TÊN ĐÓNG / MỞ ===== */
 .policy-container summary::after {
     content: "";
 
-<<<<<<< HEAD
-
-    width: 10px;
-    height: 10px;
-
-
-    border-right: 2px solid #0b1a33;
-    border-bottom: 2px solid #0b1a33;
-
-
-=======
     width: 10px;
     height: 10px;
 
     border-right: 2px solid #0b1a33;
     border-bottom: 2px solid #0b1a33;
 
->>>>>>> origin/feature/maingoc
     transform: rotate(45deg);
     transition: transform 0.25s ease;
 }
 
-<<<<<<< HEAD
-
-=======
->>>>>>> origin/feature/maingoc
 /* Khi mở mục */
 .policy-container details[open] summary::after {
     transform: rotate(225deg);
 }
 
-<<<<<<< HEAD
-
-=======
->>>>>>> origin/feature/maingoc
 /* Đường kẻ khi mở mục */
 .policy-container details[open] summary {
     border-bottom: 1px solid #eee6da;
 }
 
 
-<<<<<<< HEAD
-
-
-=======
->>>>>>> origin/feature/maingoc
 /* ===== 9. NỘI DUNG CHÍNH SÁCH ===== */
 .policy-content {
     padding: 24px 28px;
 
-<<<<<<< HEAD
-
-=======
->>>>>>> origin/feature/maingoc
     font-family: Roboto, Arial, sans-serif;
     font-size: 15px;
     font-weight: 400;
     line-height: 1.75;
 
-<<<<<<< HEAD
-
     color: #0b1a33;
 }
 
-
-=======
-    color: #0b1a33;
-}
-
->>>>>>> origin/feature/maingoc
 .policy-content p {
     margin: 0 0 12px;
 }
 
-<<<<<<< HEAD
-
-=======
->>>>>>> origin/feature/maingoc
 .policy-content strong {
     font-weight: 700;
 }
 
-<<<<<<< HEAD
-
-=======
->>>>>>> origin/feature/maingoc
 .policy-content em {
     color: #7a7f8a;
 }
 
 
-<<<<<<< HEAD
-
-
 /* ===== 10. GIAO DIỆN ĐIỆN THOẠI ===== */
 @media (max-width: 600px) {
 
-
-=======
-/* ===== 10. GIAO DIỆN ĐIỆN THOẠI ===== */
-@media (max-width: 600px) {
-
->>>>>>> origin/feature/maingoc
     .breadcrumb {
         padding: 12px 16px;
     }
 
-<<<<<<< HEAD
-
-=======
->>>>>>> origin/feature/maingoc
     .policy-container {
         padding: 32px 12px 50px;
     }
 
-<<<<<<< HEAD
-
-=======
->>>>>>> origin/feature/maingoc
     .policy-container h1 {
         font-size: 28px;
         margin-bottom: 24px;
     }
 
-<<<<<<< HEAD
-
-=======
->>>>>>> origin/feature/maingoc
     .policy-container summary {
         min-height: 65px;
         padding: 0 16px;
@@ -321,18 +176,8 @@ body.policy-page {
         gap: 10px;
     }
 
-<<<<<<< HEAD
-
-=======
->>>>>>> origin/feature/maingoc
     .policy-content {
         padding: 18px;
         font-size: 14px;
     }
 }
-<<<<<<< HEAD
-
-
-
-=======
->>>>>>> origin/feature/maingoc

@@ -1,4 +1,3 @@
-FLOATJS
 /* ===== NÚT NỔI (gọi điện, Messenger, lên đầu trang) — tự kèm CSS, chỉ cần 1 file này =====
    Dùng trong mỗi trang:  <script src="float.js" defer></script>
    Lưu ý: file này CHỈ chứa code JavaScript, không có dòng ```javascript hay ``` ở đầu/cuối. */
