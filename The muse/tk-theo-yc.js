@@ -331,30 +331,15 @@ function upd(){
   });
 }
 
-<<<<<<< HEAD
 /* ===== NÚT "GỬI YÊU CẦU & ĐẶT BÁNH NGAY": đưa bánh vào giỏ hàng rồi sang trang thanh toán ===== */
 const CHECKOUT_URL = 'thanhtoan.html';   
-=======
-
-/* ===== NÚT "GỬI YÊU CẦU & ĐẶT BÁNH NGAY": đưa bánh vào giỏ hàng rồi sang trang thanh toán ===== */
-const CHECKOUT_URL = 'thanhtoan.html';  
-
->>>>>>> origin/feature/huyentrang
 
 $('#send').onclick=()=>{
   if(!$('#date').value){toast('Vui lòng chọn ngày hẹn nhận bánh');go(2);return;}
 
-<<<<<<< HEAD
   // tổng tiền = cộng giá các lựa chọn đang chọn
   let total=0; $$('.on[data-p]').forEach(x=>total+=+x.dataset.p);
 
-=======
-
-  // tổng tiền = cộng giá các lựa chọn đang chọn
-  let total=0; $$('.on[data-p]').forEach(x=>total+=+x.dataset.p);
-
-
->>>>>>> origin/feature/huyentrang
   // các mục khách đã chọn
   const d={
     shape:g('shape').dataset.v, tier:g('tier').dataset.v, cot:g('cot').dataset.v, nhan:g('nhan').dataset.v,
@@ -363,18 +348,10 @@ $('#send').onclick=()=>{
     date:$('#date').value, time:$('#time').value
   };
 
-<<<<<<< HEAD
-=======
-
->>>>>>> origin/feature/huyentrang
   // bức tranh bánh đang xem thử, đổi thành ảnh nhỏ để hiện trong giỏ hàng / trang thanh toán
   const svg=$('#cake').innerHTML;
   const img='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.replace(/style="[^"]*"/,'width="360" height="260"'));
 
-<<<<<<< HEAD
-=======
-
->>>>>>> origin/feature/huyentrang
   // thêm vào giỏ hàng (khóa "cart" — cùng khóa với trang sản phẩm)
   let cart=[]; try{cart=JSON.parse(localStorage.getItem('cart')||'[]')}catch(e){}
   const key='custom|'+Date.now();
@@ -386,17 +363,9 @@ $('#send').onclick=()=>{
   localStorage.setItem('cart',JSON.stringify(cart));
   window.dispatchEvent(new Event('cart-updated'));   // để header cập nhật số lượng giỏ
 
-<<<<<<< HEAD
   location.href=CHECKOUT_URL;                        // sang trang thanh toán
 };
 
-=======
-
-  location.href=CHECKOUT_URL;                        // sang trang thanh toán
-};
-
-
->>>>>>> origin/feature/huyentrang
 function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2200)}
 go(0); upd();
 
