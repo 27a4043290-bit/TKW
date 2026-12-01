@@ -33,7 +33,7 @@ const ICON = {
 };
 
 const file = p => (p || "").split("#")[0].split("?")[0];
-const here = file(location.pathname.split("/").pop()) || "index.html";
+const here = file(location.pathname.split("/").pop()) || "trangchu.html";
 
 // Tự động nhận diện xem trang hiện tại có nằm trong thư mục con (dùng ../header.js) hay không
 const scriptEl = document.querySelector('script[src*="header.js"]');
@@ -55,7 +55,7 @@ host.innerHTML = `
 
   <nav class="left" aria-label="Menu chính">${MENU_LEFT.map(itemHTML).join("")}</nav>
 
-  <a class="logo" href="${basePath}index.html" aria-label="The Muse - Trang chủ"><img src="${basePath}image/logo.png" alt="The Muse"></a>
+  <a class="logo" href="${basePath}trangchu.html" aria-label="The Muse - Trang chủ"><img src="${basePath}image/logo.png" alt="The Muse"></a>
 
   <div class="right">
     <nav class="links" aria-label="Menu phụ">${MENU_RIGHT.map(itemHTML).join("")}</nav>

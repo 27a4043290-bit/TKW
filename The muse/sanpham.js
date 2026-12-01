@@ -41,12 +41,12 @@ const categories = [
 const fmt = n => n.toLocaleString("en-US") + "VND";
 /* Sản phẩm nào có trang riêng thì khai báo ở đây; sản phẩm chưa có sẽ dùng trang chung cũ */
 const pages = {
-  "chocoflan":                 "banhmousse/choco.html",
-  "mouse-dau":                 "banhmousse/dau.html",
-  "mouse-tra-nhan":            "banhmousse/tranhan.html",
-  "mouse-xoai":                "banhmousse/xoai.html",
-  "tiramisu":                  "banhmousse/trms.html",
-  "mousse-dua-luoi":           "banhmousse/dualuoi.html",
+  "chocoflan":                 "mousse/choco.html",
+  "mouse-dau":                 "mousse/dau.html",
+  "mouse-tra-nhan":            "mousse/tranhan.html",
+  "mouse-xoai":                "mousse/xoai.html",
+  "tiramisu":                  "mousse/trms.html",
+  "mousse-dua-luoi":           "mousse/dualuoi.html",
   "donut-kem-dau":             "donut/banhkemdau.html",
   "donut-kem-banh-quy-vani":   "donut/kembanhquyvani.html",
   "donut-matcha-dau-tay":      "donut/Matchadautay.html",
@@ -116,12 +116,6 @@ document.getElementById("products").innerHTML = (shown.length ? shown : [null]).
 function scrollToCategory() {
     const hash = decodeURIComponent(location.hash.slice(1));
 
-<<<<<<< HEAD
-    if (!hash) return;
-
-    const target = document.getElementById(hash);
-
-=======
 
     if (!hash) return;
 
@@ -129,7 +123,6 @@ function scrollToCategory() {
     const target = document.getElementById(hash);
 
 
->>>>>>> origin/feature/huyentrang
     if (target) {
         target.scrollIntoView({
             behavior: "smooth",
@@ -138,19 +131,12 @@ function scrollToCategory() {
     }
 }
 
-<<<<<<< HEAD
-// Đợi trình duyệt hoàn tất việc tạo danh mục
-window.addEventListener("load", () => {
-    setTimeout(scrollToCategory, 150);
-}); 
-=======
 
 // Đợi trình duyệt hoàn tất việc tạo danh mục
 window.addEventListener("load", () => {
     setTimeout(scrollToCategory, 150);
 });
 
->>>>>>> origin/feature/huyentrang
 
 /* ===== 9. Menu trái sáng theo mục đang cuộn tới ===== */
 const btns = document.querySelectorAll(".cat-btn");
@@ -241,3 +227,5 @@ document.addEventListener("click", e => {
 document.addEventListener("keydown", e => { if (e.key === "Escape"){ closeDrawer(); document.querySelectorAll(".card.choosing").forEach(c => c.classList.remove("choosing")); } });
 document.querySelectorAll(".card").forEach(c => c.addEventListener("mouseleave", () => c.classList.remove("choosing")));
 renderDrawer();
+
+

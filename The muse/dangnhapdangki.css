@@ -44,15 +44,7 @@ body {
 
 
 /* ===== TIÊU ĐỀ ===== */
-<<<<<<< HEAD
-<<<<<<< HEAD
 h1 {
-=======
-.container h1 {
->>>>>>> origin/feature/huyentrang
-=======
-h1 {
->>>>>>> origin/feature/maingoc
     color: var(--ink);
     text-align: center;
     font-family: "Playfair Display", Georgia, serif;
@@ -60,14 +52,7 @@ h1 {
 
 
 /* ===== Ô NHẬP LIỆU ===== */
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> origin/feature/maingoc
 input {
-=======
-.container input {
->>>>>>> origin/feature/huyentrang
     width: 100%;
     padding: 10px;
     margin: 8px 0 15px;
@@ -80,30 +65,15 @@ input {
 }
 
 
-<<<<<<< HEAD
-<<<<<<< HEAD
 input:focus {
-=======
-.container input:focus {
->>>>>>> origin/feature/huyentrang
-=======
-input:focus {
->>>>>>> origin/feature/maingoc
     outline: none;
     border-color: var(--accent);
 }
 
 
 /* ===== NÚT BẤM ===== */
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> origin/feature/maingoc
 .container button,
 button {
-=======
-.container button {
->>>>>>> origin/feature/huyentrang
     width: 100%;
     padding: 12px;
     background: var(--accent);
@@ -116,19 +86,9 @@ button {
     transition: background 0.2s, color 0.2s;
 }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
 
 .container button:hover,
 button:hover {
-=======
-.container button:hover {
->>>>>>> origin/feature/huyentrang
-=======
-
-.container button:hover,
-button:hover {
->>>>>>> origin/feature/maingoc
     filter: brightness(0.95);
 }
 
@@ -141,10 +101,6 @@ button:hover {
 }
 
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> origin/feature/maingoc
 .link b {
     cursor: pointer;
     transition: color 0.2s;
@@ -152,12 +108,6 @@ button:hover {
 
 
 .link b:hover {
-<<<<<<< HEAD
-=======
-.link:hover {
->>>>>>> origin/feature/huyentrang
-=======
->>>>>>> origin/feature/maingoc
     color: var(--price);
 }
 
@@ -178,41 +128,19 @@ button:hover {
     display: flex;
     align-items: center;
     gap: 14px;
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> origin/feature/maingoc
     font-family: Roboto, Arial, sans-serif;
     font-size: 14px;
     font-weight: 400;
     font-style: normal;
     color: #7a7f8a;
-<<<<<<< HEAD
-=======
-    font-size: 16px;
-    color: var(--muted);
->>>>>>> origin/feature/huyentrang
-=======
->>>>>>> origin/feature/maingoc
 }
 
 
 .breadcrumb a {
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> origin/feature/maingoc
     color: #7a7f8a;
     text-decoration: none;
     font-size: inherit;
     font-weight: inherit;
-<<<<<<< HEAD
-=======
-    color: var(--ink);
-    text-decoration: none;
->>>>>>> origin/feature/huyentrang
-=======
->>>>>>> origin/feature/maingoc
     transition: color 0.2s;
 }
 
@@ -223,15 +151,7 @@ button:hover {
 
 
 #breadcrumb-current {
-<<<<<<< HEAD
-<<<<<<< HEAD
     color: #7a7f8a;
-=======
-    color: var(--muted);
->>>>>>> origin/feature/huyentrang
-=======
-    color: #7a7f8a;
->>>>>>> origin/feature/maingoc
 }
 
 
@@ -254,13 +174,5 @@ button:hover {
 
 
 
-<<<<<<< HEAD
-<<<<<<< HEAD
 
 
-=======
->>>>>>> origin/feature/huyentrang
-=======
-
-
->>>>>>> origin/feature/maingoc

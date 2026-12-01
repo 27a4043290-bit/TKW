@@ -56,46 +56,26 @@ input, button, textarea, select {
   color: var(--muted);
 }
 
-<<<<<<< HEAD
-
-=======
->>>>>>> origin/feature/maingoc
 .breadcrumb-content {
   display: flex;
   align-items: center;
 }
 
-<<<<<<< HEAD
-
-=======
->>>>>>> origin/feature/maingoc
 .breadcrumb-content a {
   color: inherit;
   text-decoration: none;
   transition: color 0.2s;
 }
 
-<<<<<<< HEAD
-
-=======
->>>>>>> origin/feature/maingoc
 .breadcrumb-content a:hover {
   color: var(--price);
 }
 
-<<<<<<< HEAD
-
-=======
->>>>>>> origin/feature/maingoc
 .breadcrumb-content .separator {
   margin: 0 8px;
   color: var(--muted);
 }
 
-<<<<<<< HEAD
-
-=======
->>>>>>> origin/feature/maingoc
 .breadcrumb-content .current {
   color: var(--muted);
 }
