@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -20,43 +19,135 @@
 
 <main class="checkout-page">
 
- <div class="breadcrumb-bar">
-            <div class="breadcrumb-content">
-                <a href="trangchu.html">Trang chủ</a>
-                <span class="separator">/</span>
-                <span class="current">Thanh toán</span>
-            </div>
+    <!-- Thanh điều hướng -->
+    <div class="breadcrumb-bar">
+        <div class="breadcrumb-content">
+            <a href="trangchu.html">Trang chủ</a>
+            <span class="separator">/</span>
+            <span class="current">Thanh toán</span>
         </div>
-<div class="wrap">
-
-    <!-- ĐẦU TRANG: tiêu đề -->
-    <div class="top">
-        <h1>Thanh toán</h1>
     </div>
 
-    <div class="grid">
+    <div class="wrap">
 
-        <!-- ================= CỘT TRÁI ================= -->
-        <div class="left">
+        <!-- ĐẦU TRANG: tiêu đề -->
+        <div class="top">
+            <h1>Thanh toán</h1>
+        </div>
 
-            <!-- Dòng ngày: JS tự điền vào #today -->
-            <div class="dateline"><span id="today"></span></div>
+        <div class="grid">
 
-            <div class="form">
-                <h2>Thông tin thanh toán</h2>
+            <!-- ================= CỘT TRÁI ================= -->
+            <div class="left">
 
-                <h3>Thông tin tài khoản</h3>
-                <div class="row">
-                    <div>
-                        <label for="name">Họ và tên <i>*</i></label>
-                        <input type="text" id="name" placeholder="Họ tên của bạn">
+                <!-- Dòng ngày: JS tự điền vào #today -->
+                <div class="dateline"><span id="today"></span></div>
+
+                <div class="form">
+                    <h2>Thông tin thanh toán</h2>
+
+                    <h3>Thông tin tài khoản</h3>
+                    <div class="row">
+                        <div>
+                            <label for="name">Họ và tên <i>*</i></label>
+                            <input type="text" id="name" placeholder="Họ tên của bạn">
+                        </div>
+                        <div>
+                            <label for="phone">Số điện thoại <i>*</i></label>
+                            <input type="tel" id="phone" placeholder="Số điện thoại">
+                        </div>
                     </div>
-                    <div>
-                        <label for="phone">Số điện thoại <i>*</i></label>
-                        <input type="tel" id="phone" placeholder="Số điện thoại">
+
+                    <label for="email">Địa chỉ email (tuỳ chọn)</label>
+                    <input type="email" id="email" placeholder="Email của bạn">
+
+                    <div class="hr"></div>
+
+                    <h3>Thông tin giao hàng</h3>
+
+                    <p class="note">Bánh chỉ giao quanh khu vực Hà Nội.</p>
+
+                    <label for="district">Quận / Huyện <i>*</i></label>
+                    <!-- JS tự thêm danh sách quận huyện vào đây -->
+                    <select id="district">
+                        <option value="">Chọn quận / huyện</option>
+                    </select>
+                    <div class="fee" id="feeHint"></div>
+
+                    <label for="addr">Địa chỉ cụ thể (số nhà, đường, phường/xã) <i>*</i></label>
+                    <input type="text" id="addr" placeholder="Nhập địa chỉ giao hàng">
+
+                    <label for="date">Ngày giao <i>*</i></label>
+                    <input type="date" id="date">
+                    <div class="hint">Nếu cần đặt bánh gấp trong ngày, xin liên hệ hotline: <b>0826590133</b></div>
+
+                    <label for="slot">Khung giờ giao <i>*</i></label>
+                    <select id="slot">
+                        <option value="">Chọn khung giờ</option>
+                        <option>08:00 - 10:00</option>
+                        <option>10:00 - 12:00</option>
+                        <option>13:00 - 15:00</option>
+                        <option>15:00 - 17:00</option>
+                        <option>17:00 - 19:00</option>
+                    </select>
+
+                    <label for="other">Yêu cầu khác (tuỳ chọn)</label>
+                    <input type="text" id="other" placeholder="Nhập yêu cầu khác của bạn">
+
+                    <div class="hr"></div>
+
+                    <!-- ===== PHƯƠNG THỨC THANH TOÁN ===== -->
+                    <h3>Phương thức thanh toán</h3>
+
+                    <label class="pay">
+                        <input type="radio" name="pay" value="cod" checked>
+                        Thanh toán khi nhận hàng (COD)
+                    </label>
+
+                    <label class="pay">
+                        <input type="radio" name="pay" value="online">
+                        Thanh toán online (chuyển khoản QR)
+                    </label>
+
+                    <!-- Khung mã QR động: chỉ hiện khi chọn "Thanh toán online" -->
+                    <div class="qr-box" id="qrBox" hidden>
+                        <p class="qr-title">Quét mã QR để thanh toán</p>
+
+                        <div class="qr-frame">
+                            <img id="qrImg" alt="Mã QR thanh toán" hidden>
+                            <p class="qr-wait" id="qrWait">Chọn quận / huyện để hiện mã QR đúng số tiền.</p>
+                        </div>
+
+                        <!-- JS tự điền thông tin chuyển khoản vào đây -->
+                        <ul class="qr-info" id="qrInfo" hidden></ul>
+
+                        <p class="qr-note">Sau khi chuyển khoản xong, bấm “Đặt hàng” để hoàn tất.</p>
                     </div>
+
+                    <div class="hr"></div>
+
+                    <label class="chk"><input type="checkbox" id="vat"> Xuất hóa đơn</label>
+                    <p class="policy">
+                        Thông tin cá nhân của bạn sẽ được sử dụng để xử lý đơn hàng, tăng trải nghiệm sử dụng
+                        website, và cho các mục đích cụ thể khác đã được mô tả trong chính sách riêng tư của chúng tôi.
+                    </p>
+                </div>
+            </div>
+
+            <!-- ================= CỘT PHẢI: Ô VÀNG ĐƠN HÀNG ================= -->
+            <div class="right">
+                <h2>Đơn hàng của bạn</h2>
+
+                <!-- JS tự vẽ sản phẩm trong giỏ vào đây -->
+                <div id="items"></div>
+
+                <!-- Ô lời chúc (ẩn khi giỏ trống) -->
+                <div id="wishBox" hidden>
+                    <label for="wish">Ghi lời chúc</label>
+                    <textarea id="wish" placeholder="Nhập lời chúc của bạn"></textarea>
                 </div>
 
+<<<<<<< HEAD
                 <label for="email">Địa chỉ email (tuỳ chọn)</label>
                 <input type="email" id="email" placeholder="Email của bạn">
 
@@ -121,31 +212,24 @@
 <ul class="qr-info" id="qrInfo" hidden></ul>
 
                     <p class="qr-note">Sau khi chuyển khoản xong, bấm “Đặt hàng” để hoàn tất.</p>
+=======
+                <div class="coupon">
+                    <input type="text" id="code" placeholder="Nhập mã giảm giá">
+                    <button class="btn" id="apply" type="button">Áp dụng</button>
+>>>>>>> origin/feature/maingoc
                 </div>
 
-                <div class="hr"></div>
+                <div class="sum">
+                    <div><span>Tạm tính</span><b id="sub"></b></div>
+                    <div><span>Giao hàng</span><span id="ship"></span></div>
+                    <div class="total"><span>Tổng</span><span id="tot"></span></div>
+                </div>
 
-                <label class="chk"><input type="checkbox" id="vat"> Xuất hóa đơn</label>
-                <p class="policy">
-                    Thông tin cá nhân của bạn sẽ được sử dụng để xử lý đơn hàng, tăng trải nghiệm sử dụng
-                    website, và cho các mục đích cụ thể khác đã được mô tả trong chính sách riêng tư của chúng tôi.
-                </p>
-            </div>
-        </div>
-
-        <!-- ================= CỘT PHẢI: Ô VÀNG ĐƠN HÀNG ================= -->
-        <div class="right">
-            <h2>Đơn hàng của bạn</h2>
-
-            <!-- JS tự vẽ sản phẩm trong giỏ vào đây -->
-            <div id="items"></div>
-
-            <!-- Ô lời chúc (ẩn khi giỏ trống) -->
-            <div id="wishBox" hidden>
-                <label for="wish">Ghi lời chúc</label>
-                <textarea id="wish" placeholder="Nhập lời chúc của bạn"></textarea>
+                <button class="btn order" id="place" type="button">Đặt hàng</button>
+                <div class="msg" id="msg" role="status"></div>
             </div>
 
+<<<<<<< HEAD
             <div class="coupon">
                 <input type="text" id="code" placeholder="Nhập mã giảm giá">
                 <button class="btn" id="apply" type="button">Áp dụng</button>
@@ -191,9 +275,30 @@
                class="btn success-link secondary">
                 Theo dõi đơn hàng
             </a>
+=======
+>>>>>>> origin/feature/maingoc
         </div>
     </div>
-</div>
+
+    <!-- Hộp thông báo đặt hàng thành công -->
+    <div class="success-overlay" id="successModal" hidden>
+        <div class="success-dialog"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="successTitle">
+
+            <div class="success-icon">✓</div>
+
+            <h2 id="successTitle">Đặt hàng thành công!</h2>
+
+            <p id="successText">Đơn hàng của bạn đã được ghi nhận.</p>
+
+            <div class="success-actions">
+                <a href="trangchu.html" class="success-link">Tiếp tục mua sắm</a>
+                <a href="taikhoan.html" class="success-link secondary">Theo dõi đơn hàng</a>
+            </div>
+        </div>
+    </div>
 </main>
 <<<<<<< HEAD
 <script src="canhan.js"></script>

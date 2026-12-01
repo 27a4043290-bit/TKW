@@ -137,4 +137,7 @@ overlay.appendChild(box);
   function start() { if (!seenAlready()) setTimeout(open, C.delay); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
+<<<<<<< HEAD
 
+=======
+>>>>>>> origin/feature/maingoc

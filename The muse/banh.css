@@ -1,6 +1,38 @@
 /* banh.css — CSS trang chi tiết bánh. THAY HẲN file cũ, không dán thêm vào file cũ. */
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+
+
+
+
+/* ===== Màu sắc + font (đặt tên --sp-* để không đụng header.css) ===== */
+:root {
+  --sp-bg:     #fff7f0;
+  --sp-bar:    #ffefd9;
+  --sp-ink:    #0b1a33;
+  --sp-muted:  #7a7f8a;
+  --sp-line:   #e8e1d8;
+  --sp-accent: #fdc86e;
+  --sp-red:    #d2411e;
+  --sp-font:   Roboto, Arial, sans-serif;
+  --sp-serif:  'Playfair Display', Georgia, serif;
+
+
+
+
+  /* Nếu header của bạn dạng "fixed" và che mất thanh đường dẫn,
+     đặt giá trị này bằng chiều cao header, ví dụ 80px */
+  --sp-header-h: 0px;
+}
+
+
+
+
+*, *::before, *::after { box-sizing: border-box; }
+
+>>>>>>> origin/feature/maingoc
 
 
 
@@ -61,25 +93,41 @@ body {
   color: var(--sp-ink);
   font-family: var(--sp-font);
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> origin/feature/maingoc
 }
 body.cd-lock { overflow: hidden; }   /* khoá cuộn trang khi giỏ hàng đang mở */
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/maingoc
 .an { display: none !important; }    /* class "an" = ẩn */
 
 
 
 
+<<<<<<< HEAD
 /* ===================================================
    1. THANH ĐƯỜNG DẪN
    =================================================== */
 
+=======
+
+/* ===================================================
+1. THANH ĐƯỜNG DẪN
+   =================================================== */
+>>>>>>> origin/feature/maingoc
 .breadcrumb {
   background: var(--sp-bar, #ffedcf);
   padding: calc(18px + var(--sp-header-h)) 5vw 18px;
   font-family: var(--sp-font);
   font-size: 15px;
   color: var(--sp-muted);
+<<<<<<< HEAD
 =======
 >>>>>>> origin/feature/huyentrang
 }
@@ -257,11 +305,98 @@ body.cd-lock { overflow: hidden; }   /* khoá cuộn trang khi giỏ hàng đang
   color: var(--sp-ink);
   font: 400 15px var(--sp-font);
   cursor: pointer;
+=======
+}
+
+.breadcrumb-inner {
+  /* Xóa max-width: 1200px và margin: 0 auto để chữ canh lề trái 5vw giống trang sản phẩm */
+  display: flex;
+  align-items: center;
+}
+
+.breadcrumb-inner a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.breadcrumb-inner a:hover {
+  color: var(--sp-red);
+}
+
+.breadcrumb-inner span {
+  margin: 0 8px;
 }
 
 
 
 
+
+
+
+
+
+
+
+
+.info h1 {
+  margin: 0 0 10px;
+  font: 700 36px/1.2 var(--sp-serif);
+  color: var(--sp-ink);
+}
+
+
+
+
+/* Giá */
+.price-box {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0 0 16px;
+}
+.price-new {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--sp-red);
+}
+.price-old {
+  font-size: 18px;
+  color: var(--sp-muted);
+  text-decoration: line-through;
+}
+.badge-sale {
+  background: var(--sp-red);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+
+
+
+.ingredients {
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.desc {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.75;
+  text-align: justify;
+  white-space: pre-line;           /* giữ nguyên xuống dòng trong đoạn mô tả */
+>>>>>>> origin/feature/maingoc
+}
+
+
+
+
+<<<<<<< HEAD
 <<<<<<< HEAD
 =======
 
@@ -329,6 +464,91 @@ body.cd-lock { overflow: hidden; }   /* khoá cuộn trang khi giỏ hàng đang
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+/* Dòng chọn size */
+.size-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 20px 0 0;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--sp-line);
+}
+.size-row label { font-size: 14px; font-weight: 700; }
+.size-row select {
+  height: 38px;
+  min-width: 190px;
+  padding: 0 12px;
+  border: 1px solid var(--sp-line);
+  border-radius: 6px;
+  background: #f4f4f4;
+  color: var(--sp-ink);
+  font: 400 15px var(--sp-font);
+  cursor: pointer;
+}
+
+
+
+
+
+
+
+
+/* ===================================================
+   3. KHUNG MUA HÀNG (số lượng + 3 nút trong 1 khung)
+   =================================================== */
+.buy-box {
+  margin-top: 20px;
+  padding: 20px;
+  background: var(--sp-accent);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.buy-row {
+  display: flex;
+  gap: 14px;
+}
+
+
+
+
+/* Ô số lượng:  −  1  + */
+.qty {
+  display: flex;
+  flex: none;
+  height: 46px;
+  background: #fff;
+  border: 1px solid var(--sp-line);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.qty button {
+  width: 38px;
+  border: 0;
+  background: #fff;
+  color: var(--sp-muted);
+  font-size: 20px;
+  cursor: pointer;
+}
+.qty button:hover { background: #f3ece2; }
+.qty span {
+  min-width: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--sp-ink);
+  border-left: 1px solid var(--sp-line);
+  border-right: 1px solid var(--sp-line);
+}
+
+
+
+
+>>>>>>> origin/feature/maingoc
 /* Kiểu chung cho 3 nút */
 .btn {
   flex: 1;
@@ -351,30 +571,45 @@ body.cd-lock { overflow: hidden; }   /* khoá cuộn trang khi giỏ hàng đang
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 /* Thêm vào giỏ hàng: nền navy -> di chuột vào thành ĐỎ */
 .btn-cart       { background: var(--sp-ink); }
 .btn-cart:hover { background: var(--sp-red); }
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 /* Mua ngay: nền đỏ -> di chuột vào thành NAVY (muốn màu khác thì đổi dòng :hover này) */
 .btn-now        { background: var(--sp-red); }
 .btn-now:hover  { background: var(--sp-ink); }
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 /* Liên hệ tư vấn: viền navy -> di chuột vào đổ nền navy */
 .btn-contact       { background: transparent; color: var(--sp-ink); border-color: var(--sp-ink); }
 .btn-contact:hover { background: var(--sp-ink); color: #fff; }
@@ -383,12 +618,18 @@ body.cd-lock { overflow: hidden; }   /* khoá cuộn trang khi giỏ hàng đang
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> origin/feature/maingoc
 
 
 
 
+<<<<<<< HEAD
 >>>>>>> origin/feature/huyentrang
+=======
+>>>>>>> origin/feature/maingoc
 /* ===================================================
    4. THÔNG TIN VỀ BÁNH
    =================================================== */
@@ -425,12 +666,19 @@ body.cd-lock { overflow: hidden; }   /* khoá cuộn trang khi giỏ hàng đang
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+
+
+>>>>>>> origin/feature/maingoc
 /* ===================================================
    5. SẢN PHẨM LIÊN QUAN
    =================================================== */
@@ -488,22 +736,33 @@ body.cd-lock { overflow: hidden; }   /* khoá cuộn trang khi giỏ hàng đang
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> origin/feature/maingoc
 
 
 
 
+<<<<<<< HEAD
 >>>>>>> origin/feature/huyentrang
+=======
+>>>>>>> origin/feature/maingoc
 /* ===================================================
    6. KHUNG GIỎ HÀNG TRƯỢT BÊN PHẢI
    =================================================== */
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 /* Lớp nền tối phía sau */
 .cd-overlay {
   position: fixed;
@@ -518,10 +777,15 @@ body.cd-lock { overflow: hidden; }   /* khoá cuộn trang khi giỏ hàng đang
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 /* Khung giỏ hàng */
 .cd-drawer {
   position: fixed;
@@ -546,10 +810,15 @@ body.cd-lock { overflow: hidden; }   /* khoá cuộn trang khi giỏ hàng đang
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 /* Đầu giỏ: nút ← và chữ GIỎ HÀNG */
 .cd-head {
   position: relative;
@@ -582,10 +851,15 @@ body.cd-lock { overflow: hidden; }   /* khoá cuộn trang khi giỏ hàng đang
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 /* Danh sách sản phẩm trong giỏ */
 .cd-items {
   flex: 1;                           /* chiếm hết chỗ trống, đẩy phần chân xuống đáy */
@@ -637,10 +911,15 @@ body.cd-lock { overflow: hidden; }   /* khoá cuộn trang khi giỏ hàng đang
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 /* Chân giỏ: số lượng, tổng tiền, nút Xem giỏ hàng */
 .cd-foot {
   padding: 16px;
@@ -677,12 +956,18 @@ body.cd-lock { overflow: hidden; }   /* khoá cuộn trang khi giỏ hàng đang
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> origin/feature/maingoc
 
 
 
 
+<<<<<<< HEAD
 >>>>>>> origin/feature/huyentrang
+=======
+>>>>>>> origin/feature/maingoc
 /* ===================================================
    7. MÀN HÌNH NHỎ
    =================================================== */
@@ -697,10 +982,15 @@ body.cd-lock { overflow: hidden; }   /* khoá cuộn trang khi giỏ hàng đang
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 @media (max-width: 480px) {
   .info h1 { font-size: 30px; }
   .price-new { font-size: 28px; }
@@ -713,20 +1003,30 @@ body.cd-lock { overflow: hidden; }   /* khoá cuộn trang khi giỏ hàng đang
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 /* =========================================
    GIAO DIỆN CHI TIẾT SẢN PHẨM THEO MẪU
 ========================================= */
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 /* Tổng thể */
 body {
     background: #fff8f1;
@@ -736,10 +1036,15 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 /* Khu vực chi tiết */
 .product {
     max-width: 1450px;
@@ -753,10 +1058,15 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 /* Khu vực ảnh */
 .gallery {
     display: grid;
@@ -767,10 +1077,15 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 .thumbnail-list {
     display: flex;
     flex-direction: column;
@@ -780,10 +1095,15 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 .thumbnail {
     width: 100px;
     height: 114px;
@@ -796,10 +1116,15 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 .thumbnail:hover,
 .thumbnail.active {
     border: 2px solid #bd3b20;
@@ -807,10 +1132,15 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 .gallery-arrow {
     width: 100%;
     height: 19px;
@@ -824,11 +1154,16 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 .main-image-box {
     width: 100%;
     overflow: hidden;
@@ -837,10 +1172,15 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 .main-img {
     width: 100%;
     aspect-ratio: 1 / 1;
@@ -851,10 +1191,15 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 /* Nhãn Hot và Mới */
 .product-tags,
 .card-tags {
@@ -864,20 +1209,30 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 .product-tags {
     margin-bottom: 24px;
 }
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 .tag-hot,
 .tag-new {
     display: inline-flex;
@@ -893,10 +1248,15 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 .tag-hot {
     background: #bd381d;
     color: white;
@@ -904,10 +1264,15 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 .tag-new {
     background: #ffd084;
     color: #222;
@@ -915,10 +1280,15 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 /* Tên bánh */
 .info h1 {
     margin: 0 0 10px;
@@ -930,10 +1300,15 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 /* Giá */
 .price-box {
     display: flex;
@@ -944,10 +1319,15 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 .price-new {
     color: #c83c1c;
     font-size: 30px;
@@ -956,10 +1336,15 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 .price-old {
     color: #888;
     text-decoration: line-through;
@@ -967,10 +1352,15 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 .badge-sale {
     background: #bd381d;
     color: white;
@@ -980,10 +1370,15 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 .vat {
     margin: 12px 0 42px;
     color: #bd381d;
@@ -993,10 +1388,15 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 .ingredients {
     font-size: 17px;
     margin: 0 0 12px;
@@ -1005,10 +1405,15 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 .desc {
     font-size: 16px;
     line-height: 1.62;
@@ -1019,10 +1424,15 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 /* Chọn size */
 .size-row {
     display: flex;
@@ -1035,10 +1445,15 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 .size-row label {
     font-size: 14px;
     font-weight: 700;
@@ -1046,10 +1461,15 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 .size-row select {
     width: 187px;
     height: 38px;
@@ -1062,10 +1482,15 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 .clear-size {
     border: none;
     background: transparent;
@@ -1076,10 +1501,15 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 /* Khung mua hàng */
 .buy-box {
     margin-top: 20px;
@@ -1093,10 +1523,15 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 .buy-row {
     display: flex;
     gap: 15px;
@@ -1105,10 +1540,15 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 /* Số lượng */
 .qty {
     display: flex;
@@ -1121,10 +1561,15 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 .qty button {
     width: 38px;
     border: none;
@@ -1136,20 +1581,30 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 .qty button:hover {
     background: #f4e9d8;
 }
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 .qty span {
     flex: 1;
     display: flex;
@@ -1162,10 +1617,15 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 /* Các nút */
 .btn {
     flex: 1;
@@ -1185,10 +1645,15 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 .btn-cart {
     background: #001a35;
     color: white;
@@ -1197,10 +1662,15 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 .btn-cart:hover {
     background: #bd381d;
     border-color: #bd381d;
@@ -1208,10 +1678,15 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 .btn-now {
     background: #bd381d;
     color: white;
@@ -1220,10 +1695,15 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 .btn-now:hover {
     background: #001a35;
     border-color: #001a35;
@@ -1231,10 +1711,15 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 .btn-contact {
     background: transparent;
     color: #001a35;
@@ -1243,10 +1728,15 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 .btn-contact:hover {
     background: #001a35;
     color: white;
@@ -1254,10 +1744,15 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 .zalo-icon {
     background: white;
     color: #0878ed;
@@ -1268,10 +1763,15 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 /* Thông tin bánh */
 .details {
     max-width: 1400px;
@@ -1281,10 +1781,15 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 .details-card {
     background: #fff;
     border-radius: 12px;
@@ -1293,10 +1798,15 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 /* Sản phẩm liên quan */
 .related {
     max-width: 1450px;
@@ -1306,10 +1816,15 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 .related h2 {
     font-family: 'Playfair Display', Georgia, serif;
     font-size: 32px;
@@ -1319,14 +1834,20 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 .products {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 38px;
+<<<<<<< HEAD
 <<<<<<< HEAD
 }
 
@@ -1334,18 +1855,26 @@ body {
 =======
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 38px;
+=======
+>>>>>>> origin/feature/maingoc
 }
 
 
 
 
+<<<<<<< HEAD
 >>>>>>> origin/feature/huyentrang
+=======
+>>>>>>> origin/feature/maingoc
 .card {
     position: relative;
     padding: 0 0 17px;
     border: 1px solid #071b35;
     border-radius: 30px;
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> origin/feature/maingoc
     overflow: hidden;
     background: #fff8f1;
     text-align: center;
@@ -1353,6 +1882,7 @@ body {
 }
 
 
+<<<<<<< HEAD
 =======
     position: relative;
     padding: 0 0 17px;
@@ -1370,6 +1900,10 @@ body {
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 .card:hover {
     transform: translateY(-5px);
     box-shadow: 0 8px 20px rgba(0, 0, 0, .1);
@@ -1377,20 +1911,30 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 .card a {
     display: block;
 }
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 .card img {
     display: block;
     width: 100%;
@@ -1400,10 +1944,15 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 .card-tags {
     position: absolute;
     top: 20px;
@@ -1414,10 +1963,15 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 .card-tags .tag-hot,
 .card-tags .tag-new {
     min-width: 45px;
@@ -1426,10 +1980,15 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 .card h3 {
     margin: 17px 5px 30px;
     font-family: 'Playfair Display', Georgia, serif;
@@ -1439,10 +1998,15 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 .card .gia {
     margin: 0;
     font-size: 16px;
@@ -1451,20 +2015,30 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 .card .price-new {
     font-size: 17px;
 }
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 /* Responsive */
 @media (max-width: 1000px) {
     .product {
@@ -1473,10 +2047,15 @@ body {
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 
     .products {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1486,10 +2065,15 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 @media (max-width: 600px) {
     .product {
         padding: 0 15px;
@@ -1498,10 +2082,15 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
     .gallery {
         grid-template-columns: 65px minmax(0, 1fr);
         gap: 10px;
@@ -1509,10 +2098,15 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
     .thumbnail {
         width: 65px;
         height: 75px;
@@ -1520,80 +2114,120 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
     .product-tags {
         margin-bottom: 15px;
     }
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
     .info h1 {
         font-size: 25px;
     }
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
     .price-new {
         font-size: 26px;
     }
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
     .buy-box {
         padding: 12px;
     }
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
     .buy-row {
         gap: 8px;
     }
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
     .qty {
         flex-basis: 110px;
     }
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
     .qty span {
         min-width: 35px;
     }
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
     .btn {
         font-size: 12px;
         gap: 4px;
@@ -1601,20 +2235,30 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
     .related {
         padding: 0 15px;
     }
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
     .related h2 {
         font-size: 26px;
         margin-bottom: 25px;
@@ -1622,30 +2266,45 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
     .products {
         gap: 12px;
     }
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
     .card {
         border-radius: 16px;
     }
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
     .card h3 {
         font-size: 15px;
         margin: 12px 4px 20px;
@@ -1653,20 +2312,30 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
     .card .gia {
         font-size: 12px;
     }
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
     .card .price-new {
         font-size: 13px;
     }
@@ -1676,12 +2345,18 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> origin/feature/maingoc
 
 
 
 
+<<<<<<< HEAD
 >>>>>>> origin/feature/huyentrang
+=======
+>>>>>>> origin/feature/maingoc
 /* =========================================================
    CẬP NHẬT: ảnh nhỏ lại + nhãn + thẻ liên quan có nút hover
    (dán ở CUỐI file banh.css)
@@ -1689,10 +2364,15 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 /* ---- 1. Thu nhỏ ảnh chính, canh các khối cùng bề rộng ---- */
 .product {
   max-width: 1180px;
@@ -1705,19 +2385,29 @@ body {
 
 
 <<<<<<< HEAD
-=======
-
-
->>>>>>> origin/feature/huyentrang
-.gallery { grid-template-columns: 80px minmax(0, 1fr); gap: 16px; }
-.thumbnail { width: 80px; height: 90px; }
-
-
 <<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
+.gallery { grid-template-columns: 80px minmax(0, 1fr); gap: 16px; }
+.thumbnail { width: 80px; height: 90px; }
+
+
+<<<<<<< HEAD
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 /* ---- 2. Thẻ sản phẩm liên quan ---- */
 .products { gap: 28px; }
 .related h2 { margin-bottom: 32px; }
@@ -1726,29 +2416,44 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 /* ===== Thẻ sản phẩm liên quan: cao hơn + chọn size ===== */
 .related .card { padding-bottom: 0; }
 .related .card img { aspect-ratio: 1 / 1.3; }          /* ảnh dài hơn (muốn dài nữa thì tăng 1.3) */
 
 
 <<<<<<< HEAD
-=======
-
-
->>>>>>> origin/feature/huyentrang
-.card-body { padding: 0 0 18px; }
-.card .gia { margin: 0; }
-
-
 <<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
+.card-body { padding: 0 0 18px; }
+.card .gia { margin: 0; }
+
+
+<<<<<<< HEAD
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 /* Vùng tên bánh: di chuột vào thì tên biến thành nút */
 .card-pick {
   position: relative;
@@ -1766,10 +2471,15 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 .card-add {
   position: absolute;
   inset: 9px 16px;
@@ -1792,10 +2502,15 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 /* 2 nút chọn size (hiện sau khi bấm "Thêm vào giỏ hàng") */
 .card-sizes {
   position: absolute;
@@ -1823,20 +2538,30 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 .card.chon-size .card-pick h3 { opacity: 0; }
 .card.chon-size .card-add { display: none; }
 .card.chon-size .card-sizes { display: flex; }
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 @media (max-width: 600px) {
   .related .card-pick h3 { font-size: 15px; }
   .card-add, .card-sizes { inset: 9px 10px; }
@@ -1845,10 +2570,15 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 /* Điện thoại / máy cảm ứng không có di chuột -> tên và nút xếp dọc, nút luôn hiện */
 @media (hover: none) {
   .card-pick {
@@ -1870,29 +2600,44 @@ body {
 
 
 <<<<<<< HEAD
-=======
-
-
->>>>>>> origin/feature/huyentrang
-/* Cho nút bám theo cả thẻ thay vì vùng tên bánh */
-.related .card-pick { position: static; height: 64px; }
-
-
 <<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
+/* Cho nút bám theo cả thẻ thay vì vùng tên bánh */
+.related .card-pick { position: static; height: 64px; }
+
+
+<<<<<<< HEAD
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 /* Tên bánh luôn hiện, không mờ đi khi hover / chọn size */
 .related .card-pick:hover h3,
 .related .card.chon-size .card-pick h3 { opacity: 1; }
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 /* Thanh navy nằm sát đáy, rộng hết thẻ, ẩn bên dưới */
 .related .card-add,
 .related .card-sizes {
@@ -1909,20 +2654,30 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 .related .card-add {
   font: 700 17px 'Roboto', Arial, sans-serif;
 }
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 /* Hover vào thẻ -> thanh trượt lên */
 .related .card:hover .card-add,
 .related .card-add:focus-visible { transform: translateY(0); }
@@ -1930,10 +2685,15 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 /* Bước chọn size: 2 nửa của cùng thanh navy */
 .related .card.chon-size .card-sizes {
   display: flex;
@@ -1953,10 +2713,15 @@ body {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+>>>>>>> origin/feature/maingoc
 /* Điện thoại: thanh luôn hiện, nằm dưới tên */
 @media (hover: none) {
   .related .card-add,
@@ -1969,17 +2734,25 @@ body {
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+>>>>>>> origin/feature/maingoc
 /* =========================================================
    MÔ TẢ CHUNG + BÌNH LUẬN (dán ở CUỐI file banh.css)
 ========================================================= */
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+>>>>>>> origin/feature/maingoc
 .review-section {
   max-width: 1180px;
   margin: 0 auto 56px;
@@ -1990,9 +2763,13 @@ body {
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+>>>>>>> origin/feature/maingoc
 /* Thanh tab */
 .review-tabs {
   display: flex;
@@ -2015,9 +2792,13 @@ body {
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+>>>>>>> origin/feature/maingoc
 /* Nội dung tab */
 .review-panel {
   display: none;
@@ -2033,9 +2814,13 @@ body {
 .review-panel .details-card { padding: 15px 5px; }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+>>>>>>> origin/feature/maingoc
 /* Tổng quan đánh giá */
 .rating-summary {
   display: flex;
@@ -2052,9 +2837,13 @@ body {
 .rating-stars { color: #f5a623; font-size: 23px; letter-spacing: 2px; }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+>>>>>>> origin/feature/maingoc
 /* Form đánh giá */
 .review-form {
   padding: 22px;
@@ -2088,9 +2877,13 @@ body {
 .review-form textarea { resize: vertical; }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+>>>>>>> origin/feature/maingoc
 /* Chọn sao */
 .star-picker {
   display: flex;
@@ -2111,9 +2904,13 @@ body {
 .star-picker input:checked ~ label { color: #f5a623; }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+>>>>>>> origin/feature/maingoc
 /* Nút đăng */
 .submit-review {
   margin-top: 18px;
@@ -2129,9 +2926,13 @@ body {
 #reviewMessage { font-size: 14px; color: #bd351b; }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+>>>>>>> origin/feature/maingoc
 /* Danh sách đánh giá */
 .review-item { padding: 20px 0; border-bottom: 1px solid #eee3d8; }
 .review-user {
@@ -2146,9 +2947,13 @@ body {
 .review-date { font-size: 13px; color: #999; }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 >>>>>>> origin/feature/huyentrang
+=======
+
+>>>>>>> origin/feature/maingoc
 @media (max-width: 650px) {
   .review-section { padding: 0 15px; }
   .review-tabs { padding-left: 10px; }
@@ -2158,6 +2963,7 @@ body {
   .review-form { padding: 15px; }
 }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 =======
 /* ===================================================
@@ -2191,3 +2997,9 @@ body {
   margin: 0 8px;
 }
 >>>>>>> origin/feature/huyentrang
+=======
+
+
+
+
+>>>>>>> origin/feature/maingoc

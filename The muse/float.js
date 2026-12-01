@@ -1,14 +1,17 @@
+FLOATJS
 /* ===== NÚT NỔI (gọi điện, Messenger, lên đầu trang) — tự kèm CSS, chỉ cần 1 file này =====
    Dùng trong mỗi trang:  <script src="float.js" defer></script>
    Lưu ý: file này CHỈ chứa code JavaScript, không có dòng ```javascript hay ``` ở đầu/cuối. */
 (function () {
   if (document.querySelector('.float')) return; // tránh tạo trùng
 
+
   const css = `
   .float{position:fixed;right:clamp(6px,1vw,10px);bottom:clamp(14px,4vw,70px);display:flex;flex-direction:column;gap:clamp(10px,1.4vw,20px);z-index:30}
   .float a,.float button{width:clamp(44px,4.4vw,58px);height:clamp(44px,4.4vw,58px);border-radius:50%;background:var(--ink,#0b1a33);color:#fff;display:grid;place-items:center;font-weight:500;border:0;font-size:clamp(14px,1.4vw,18px);cursor:pointer;text-decoration:none}
   .float .top{background:#fff;color:var(--ink,#0b1a33);box-shadow:0 2px 10px rgba(0,0,0,.12);font-size:clamp(18px,2vw,24px)}
   .float svg{width:clamp(22px,2.2vw,28px);height:clamp(22px,2.2vw,28px);fill:#fff}`;
+
 
   const html = `
   <div class="float">
@@ -21,10 +24,12 @@
     <button class="top" type="button" aria-label="Lên đầu trang">⌃</button>
   </div>`;
 
+
   function init() {
     const style = document.createElement('style');
     style.textContent = css;
     document.head.appendChild(style);
+
 
     document.body.insertAdjacentHTML('beforeend', html);
     // Nút lên đầu trang
@@ -32,20 +37,26 @@ document.querySelector('.float .top').addEventListener('click', function () {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
+
 // Nút Messenger: tự lấy mã đơn hàng nếu đang ở trang theo dõi đơn
 document.getElementById('floatMessenger').addEventListener('click', async function (e) {
   const orderElement = document.getElementById('orderCode');
 
+
   // Nếu không có mã đơn hàng, mở Messenger như bình thường
   if (!orderElement) return;
 
+
   e.preventDefault();
+
 
   const code = orderElement.textContent
     .replace('Đơn hàng ', '')
     .trim();
 
+
   const message = `Xin chào The Muse! Tôi muốn hỏi về đơn hàng ${code}.`;
+
 
   try {
     await navigator.clipboard.writeText(message);
@@ -53,6 +64,7 @@ document.getElementById('floatMessenger').addEventListener('click', async functi
   } catch (error) {
     prompt('Hãy sao chép nội dung tin nhắn:', message);
   }
+
 
   window.open(
   'https://m.me/1522786784248859',
@@ -65,3 +77,10 @@ document.getElementById('floatMessenger').addEventListener('click', async functi
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
+
+
+
+
+
+
+

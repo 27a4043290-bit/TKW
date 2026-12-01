@@ -1,13 +1,18 @@
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 
 =======
 >>>>>>> origin/feature/huyentrang
+=======
+
+>>>>>>> origin/feature/maingoc
 function hienDangNhap() {
     document.getElementById("register").classList.add("hidden");
     document.getElementById("forgot").classList.add("hidden");
     document.getElementById("login").classList.remove("hidden");
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 
     document.getElementById("breadcrumb-current").textContent = "Đăng nhập";
@@ -15,6 +20,10 @@ function hienDangNhap() {
     const breadcrumb = document.getElementById("breadcrumb-current");
     if (breadcrumb) breadcrumb.textContent = "Đăng nhập";
 >>>>>>> origin/feature/huyentrang
+=======
+
+    document.getElementById("breadcrumb-current").textContent = "Đăng nhập";
+>>>>>>> origin/feature/maingoc
 }
 
 
@@ -24,6 +33,9 @@ function hienDangKy() {
     document.getElementById("register").classList.remove("hidden");
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> origin/feature/maingoc
 
     document.getElementById("breadcrumb-current").textContent = "Đăng ký";
 }
@@ -88,8 +100,19 @@ function dangKy() {
     registerError.textContent = "";
 
 
+
+    var registerError = document.getElementById("register-error");
+
+
+    registerError.style.display = "none";
+    registerError.textContent = "";
+
+
     if (!ten || !email || !phone || !pass || !repass) {
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> origin/feature/maingoc
         registerError.textContent = "Vui lòng nhập đầy đủ thông tin!";
         registerError.style.display = "block";
         return;
@@ -100,6 +123,7 @@ function dangKy() {
     if (!/^[\p{L} ]+$/u.test(ten)) {
         registerError.textContent = "Họ tên không được chứa ký hiệu đặc biệt hoặc số!";
         registerError.style.display = "block";
+<<<<<<< HEAD
         return;
     }
 
@@ -127,10 +151,13 @@ function dangKy() {
     if (pass != repass) {
         registerError.textContent = "Mật khẩu không giống nhau!";
         registerError.style.display = "block";
+=======
+>>>>>>> origin/feature/maingoc
         return;
     }
 
 
+<<<<<<< HEAD
 =======
         error.textContent = "Vui lòng nhập đầy đủ thông tin!";
         error.style.display = "block";
@@ -171,20 +198,55 @@ function dangKy() {
 
     // LƯU THÔNG TIN
 >>>>>>> origin/feature/huyentrang
+=======
+    // KIỂM TRA EMAIL
+    if (
+        /\s/.test(email) ||
+        (email.match(/@/g) || []).length !== 1 ||
+        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+    ) {
+        registerError.textContent = "Email không hợp lệ!";
+        registerError.style.display = "block";
+        return;
+    }
+
+
+    // KIỂM TRA SỐ ĐIỆN THOẠI ĐỦ 10 SỐ
+    if (!/^0\d{9}$/.test(phone)) {
+        registerError.textContent = "Số điện thoại phải gồm đúng 10 số và bắt đầu bằng 0!";
+        registerError.style.display = "block";
+        return;
+    }
+
+
+    if (pass != repass) {
+        registerError.textContent = "Mật khẩu không giống nhau!";
+        registerError.style.display = "block";
+        return;
+    }
+
+
+>>>>>>> origin/feature/maingoc
     localStorage.setItem("ten", ten);
     localStorage.setItem("email", email);
     localStorage.setItem("phone", phone);
     localStorage.setItem("pass", pass);
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     localStorage.removeItem("daDangNhap");
 >>>>>>> origin/feature/huyentrang
+=======
+>>>>>>> origin/feature/maingoc
 
     // CHUYỂN SANG ĐĂNG NHẬP
     hienDangNhap();
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> origin/feature/maingoc
 
     document.getElementById("loginEmail").value = email;
     document.getElementById("loginPass").value = "";
@@ -263,6 +325,7 @@ function dangNhap() {
 
 
         error.textContent = "Tên đăng nhập hoặc mật khẩu không đúng.";
+<<<<<<< HEAD
 =======
     document.getElementById("loginEmail").value = email;
     document.getElementById("loginPass").value = "";
@@ -314,11 +377,16 @@ function dangNhap() {
     } else {
         error.textContent = "Email hoặc mật khẩu không chính xác!";
 >>>>>>> origin/feature/huyentrang
+=======
+>>>>>>> origin/feature/maingoc
         error.style.display = "block";
     }
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> origin/feature/maingoc
 
 function doiMatKhau() {
     var email = document.getElementById("forgotEmail").value.trim();
@@ -401,6 +469,7 @@ function theoLienKet() {
 
 
 // KHỞI CHẠY KHI TRANG ĐÃ NẠP XONG DOM
+<<<<<<< HEAD
 =======
 // CHỌN GIAO DIỆN THEO ĐƯỜNG DẪN
 function theoLienKet() {
@@ -412,6 +481,8 @@ function theoLienKet() {
 }
 
 >>>>>>> origin/feature/huyentrang
+=======
+>>>>>>> origin/feature/maingoc
 document.addEventListener("DOMContentLoaded", function() {
     theoLienKet();
 
@@ -429,6 +500,9 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> origin/feature/maingoc
 
 window.addEventListener("hashchange", theoLienKet);
 
@@ -436,6 +510,9 @@ window.addEventListener("hashchange", theoLienKet);
 
 
 
+<<<<<<< HEAD
 =======
 window.addEventListener("hashchange", theoLienKet);
 >>>>>>> origin/feature/huyentrang
+=======
+>>>>>>> origin/feature/maingoc
