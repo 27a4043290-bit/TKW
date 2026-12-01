@@ -14,10 +14,17 @@ const MENU_LEFT = [
       { label: "Không gian cửa hàng",                  href: "gioithieu.html#khong-gian-cua-hang" }
   ]},
   { label: "Sản phẩm", href: "sanppham.html", sub: [
+<<<<<<< HEAD
       { label: "Bánh Mousse",            href: "sanpham.html#mousse" },
       { label: "Bánh Croissant",         href: "sanpham.html#croissant" },
       { label: "Bánh Trung thu",         href: "sanpham.html#trungthu" },
       { label: "Bánh Donut",             href: "sanpham.html#donut" },
+=======
+      { label: "Bánh Mousse",            href: "sanppham.html#mousse" },
+      { label: "Bánh Croissant",         href: "sanppham.html#croissant" },
+      { label: "Bánh Trung thu",         href: "sanppham.html#trungthu" },
+      { label: "Bánh Donut",             href: "sanppham.html#donut" },
+>>>>>>> origin/feature/thuhang
   ]},
   { label: "Chính sách", href: "chinhsach.html" },
   { label: "Thiết kế",   href: "tk-theo-yc.html" }

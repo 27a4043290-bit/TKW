@@ -38,6 +38,34 @@ const categories = [
 ];
 
 const fmt = n => n.toLocaleString("en-US") + "VND";
+/* Sản phẩm nào có trang riêng thì khai báo ở đây; sản phẩm chưa có sẽ dùng trang chung cũ */
+const pages = {
+  "chocoflan":                 "banhmousse/choco.html",
+  "mouse-dau":                 "banhmousse/dau.html",
+  "mouse-tra-nhan":            "banhmousse/tranhan.html",
+  "mouse-xoai":                "banhmousse/xoai.html",
+  "tiramisu":                  "banhmousse/trms.html",
+  "mousse-dua-luoi":           "banhmousse/dualuoi.html",
+  "donut-kem-dau":             "donut/banhkemdau.html",
+  "donut-kem-banh-quy-vani":   "donut/kembanhquyvani.html",
+  "donut-matcha-dau-tay":      "donut/Matchadautay.html",
+  "banh-quy":                  "donut/quykemvanisocola.html",
+  "donut-kem-vani-dau":        "donut/donutkemvani-dâu.html",
+  "donut-kem-dulcey":          "donut/DonutkemDulcey.html",
+  "buoi-hong":                 "trungthu/buoihong.html",
+  "oi-hong-dau-tam":           "trungthu/oihongdautam.html",
+  "tao-do":                    "trungthu/taodo.html",
+  "tham-cam-ngu-hat":          "trungthu/thamcamnguhat.html",
+  "tham-cam-xa-xiu":           "trungthu/thapcamxaxiu.html",
+  "vai-thieu-thanh-long-do":   "trungthu/vaithieuthanhlongdo.html",
+  "croissant":                 "croissant/croissant.html",
+  "croissant-dau-tay":         "croissant/croissantdautay.html",
+  "croissant-det-nhan-ho-dao": "croissant/croissantdetnhanhodao.html",
+  "croissant-socola":          "croissant/croissantsocola.html",
+  "croissant-mix":             "croissant/croissanttoivaphomai.html",
+  "croissant-xoan-oc":         "croissant/croissantxoanocnhanhatdecuoi.html",
+};
+const linkOf = p => pages[p.id] || `chitietsanpham.html?id=${p.id}`;
 
 /* Tìm kiếm từ header: sanpham.html?q=tiramisu (không phân biệt hoa thường và dấu) */
 const norm = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").toLowerCase();
@@ -58,7 +86,7 @@ document.getElementById("products").innerHTML = (shown.length ? shown : [null]).
     <div class="grid">
       ${c.items.map(p => `
         <article class="card">
-          <a class="thumb-link" href="chitietsanpham.html?id=${p.id}" aria-label="Xem chi tiết ${p.name}">
+          <a class="thumb-link" href="${linkOf(p)}" aria-label="Xem chi tiết ${p.name}">
             <div class="thumb">
               <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.remove()">
               <div class="badges">
@@ -68,7 +96,7 @@ document.getElementById("products").innerHTML = (shown.length ? shown : [null]).
             </div>
           </a>
           <div class="bottom">
-            <a class="info" href="chitietsanpham.html?id=${p.id}">
+            <a class="info" href="${linkOf(p)}">
               <h3>${p.name}</h3>
               <p class="price">Giá từ: <b>${fmt(p.price)}</b></p>
             </a>
@@ -80,6 +108,26 @@ document.getElementById("products").innerHTML = (shown.length ? shown : [null]).
         </article>`).join("")}
     </div>
   </section>`).join("");
+ /* ===== TỰ ĐỘNG CUỘN ĐẾN DANH MỤC TỪ HEADER ===== */
+function scrollToCategory() {
+    const hash = decodeURIComponent(location.hash.slice(1));
+
+    if (!hash) return;
+
+    const target = document.getElementById(hash);
+
+    if (target) {
+        target.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }
+}
+
+// Đợi trình duyệt hoàn tất việc tạo danh mục
+window.addEventListener("load", () => {
+    setTimeout(scrollToCategory, 150);
+}); 
 
 /* ===== 9. Menu trái sáng theo mục đang cuộn tới ===== */
 const btns = document.querySelectorAll(".cat-btn");
