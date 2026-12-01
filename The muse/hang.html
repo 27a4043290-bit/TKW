@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đơn hàng của tôi – The Muse</title>
+ <link rel="stylesheet" href="header.css">
+  <link rel="stylesheet" href="hang.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="footer.css">
+
+    <script src="float.js" defer></script>
+
+</head>
+<body class="dh-body">
+
+ <div id="site-header"></div>
+<script src="header.js"></script>
+
+<div class="dh-crumb">
+  <a href="trangchu.html">Trang chủ</a><span>/</span>
+  <a href="taikhoan.html">Trang cá nhân</a><span>/</span>
+  <span class="dh-current">Đơn hàng của tôi</span>
+</div>
+
+<main class="dh-page">
+  <h1>Đơn hàng của tôi</h1>
+  <div class="dh-tabs" id="tabs" role="group" aria-label="Lọc theo trạng thái"></div>
+  <div class="dh-list" id="list"></div>
+</main>
+
+<div class="dh-toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  // Chưa đăng nhập thì chuyển về trang đăng nhập (giống taikhoan.js)
+  if (localStorage.getItem('daDangNhap') !== 'true') {
+    location.href = 'dangnhap&dangki.html#dang-nhap';
+    return;
+  }
+
+  const $ = id => document.getElementById(id);
+  const fmt = n => Number(n || 0).toLocaleString('en-US') + 'VND';
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const read = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k) || ''); return v ?? d; } catch { return d; } };
+
+  const myEmail = (localStorage.getItem('email') || '').trim().toLowerCase();
+  const NO_EMAIL = 'chưa cập nhật email';
+
+  // Lấy đơn của tài khoản hiện tại, mới nhất lên đầu
+  function loadOrders() {
+    let orders = read('muse_orders', []);
+    if (!Array.isArray(orders)) orders = [];
+    if (myEmail && myEmail !== NO_EMAIL) {
+      orders = orders.filter(o => String(o.email || '').trim().toLowerCase() === myEmail);
+    }
+    return orders.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+  }
+
+  const statusClass = s => {
+    s = String(s || '').toLowerCase();
+    if (['hoàn thành', 'completed', 'done'].includes(s)) return 'done';
+    if (s.includes('giao')) return 'ship';
+    if (s.includes('hủy') || s.includes('huỷ')) return 'cancel';
+    return '';
+  };
+
+  const orders = loadOrders();
+  let filter = 'Tất cả';
+
+  function toast(msg) {
+    const t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toast.t);
+    toast.t = setTimeout(() => t.classList.remove('show'), 2400);
+  }
+
+  function renderTabs() {
+    const names = ['Tất cả', ...new Set(orders.map(o => o.status || 'Hoàn thành'))];
+    $('tabs').innerHTML = names.map(n => {
+      const count = n === 'Tất cả' ? orders.length : orders.filter(o => (o.status || 'Hoàn thành') === n).length;
+      return `<button type="button" class="dh-tab" data-f="${esc(n)}" aria-pressed="${n === filter}">${esc(n)}<small>${count}</small></button>`;
+    }).join('');
+  }
+
+  function orderHTML(o, idx) {
+    const items = Array.isArray(o.items) ? o.items : [];
+    const c = o.customer || {};
+    const status = o.status || 'Hoàn thành';
+    const date = o.createdAt ? new Date(o.createdAt).toLocaleDateString('vi-VN') : '';
+    const subtotal = o.subtotal ?? items.reduce((s, i) => s + (i.price || 0) * (i.qty || 0), 0);
+    const ship = o.shipFee ?? o.shippingFee ?? 0;
+    const pay = o.payment === 'online' ? 'Chuyển khoản QR' : 'Thanh toán khi nhận hàng (COD)';
+
+    const rows = items.map(i => `
+      <div class="dh-item">
+        <div class="dh-thumb">${i.img ? `<img src="${esc(i.img)}" alt="${esc(i.name)}" onerror="this.remove()">` : '🍰'}</div>
+        <div>
+          <h3>${esc(i.name)}</h3>
+          <small>${i.size ? 'Size: ' + esc(i.size) + ' · ' : ''}Số lượng: ${i.qty || 1}</small>
+        </div>
+        <div class="dh-price">${i.qty || 1} × ${fmt(i.price)}</div>
+      </div>`).join('');
+
+    return `
+    <article class="dh-order">
+      <div class="dh-head">
+        <div>
+          <div class="dh-code">Mã đơn: ${esc(o.code || o.id || '')}</div>
+          <div class="dh-date">Đặt ngày ${esc(date)}</div>
+        </div>
+        <span class="dh-status ${statusClass(status)}">${esc(status)}</span>
+      </div>
+
+      <div class="dh-items">${rows}</div>
+
+      <div class="dh-body">
+        <div>
+          <h4>Thông tin giao hàng</h4>
+          <p><b>${esc(c.name)}</b>${c.phone ? ' · ' + esc(c.phone) : ''}</p>
+          <p>${esc(c.address)}${c.district ? ', ' + esc(c.district) : ''}</p>
+          ${c.date ? `<p>Giao ngày ${esc(c.date.split('-').reverse().join('/'))}${c.slot ? ', ' + esc(c.slot) : ''}</p>` : ''}
+          <h4 style="margin-top:12px">Thanh toán</h4>
+          <p>${esc(pay)}</p>
+        </div>
+        <div class="dh-sum">
+          <div><span>Tạm tính</span><b>${fmt(subtotal)}</b></div>
+          ${o.tierDiscount > 0 ? `<div class="neg"><span>Ưu đãi hạng ${esc(o.tier)}</span><b>-${fmt(o.tierDiscount)}</b></div>` : ''}
+          ${o.coupon && (o.discount - (o.tierDiscount || 0)) > 0 ? `<div class="neg"><span>Mã ${esc(o.coupon)}</span><b>-${fmt(o.discount - (o.tierDiscount || 0))}</b></div>` : ''}
+          ${!o.tierDiscount && !o.coupon && o.discount > 0 ? `<div class="neg"><span>Giảm giá</span><b>-${fmt(o.discount)}</b></div>` : ''}
+          <div><span>Phí giao hàng</span><b>${ship ? fmt(ship) : 'Miễn phí'}</b></div>
+          ${o.shipDiscount > 0 ? `<div class="neg"><span>Đã giảm phí ship</span><b>-${fmt(o.shipDiscount)}</b></div>` : ''}
+          <div class="total"><span>Tổng thanh toán</span><b>${fmt(o.total)}</b></div>
+        </div>
+      </div>
+
+      <div class="dh-foot">
+        <button type="button" class="dh-btn fill" data-rebuy="${idx}">Mua lại</button>
+      </div>
+    </article>`;
+  }
+
+  function renderList() {
+    const list = $('list');
+    const shown = orders
+      .map((o, i) => ({ o, i }))
+      .filter(({ o }) => filter === 'Tất cả' || (o.status || 'Hoàn thành') === filter);
+
+    if (!shown.length) {
+      list.innerHTML = `
+        <div class="dh-empty">
+          <h2>${orders.length ? 'Không có đơn hàng nào ở trạng thái này' : 'Bạn chưa có đơn hàng nào'}</h2>
+          <p>Chọn bánh yêu thích và đặt đơn đầu tiên của bạn.</p>
+          <a class="dh-btn fill" href="sanppham.html">Xem sản phẩm</a>
+        </div>`;
+      return;
+    }
+    list.innerHTML = shown.map(({ o, i }) => orderHTML(o, i)).join('');
+  }
+
+  // Mua lại: thêm các sản phẩm của đơn vào giỏ rồi sang trang thanh toán
+  function rebuy(order) {
+    const items = Array.isArray(order.items) ? order.items : [];
+    if (!items.length) { toast('Đơn hàng này không có sản phẩm.'); return; }
+
+    let cart = read('cart', []);
+    if (!Array.isArray(cart)) cart = [];
+
+    items.forEach(i => {
+      const id = i.id || i.name;
+      const size = i.size || '';
+      const key = id + (size ? '|' + size : '');
+      const line = cart.find(x => (x.key || x.id) === key || (x.name === i.name && (x.size || '') === size));
+      if (line) {
+        line.qty = (line.qty || 0) + (i.qty || 1);
+      } else {
+        cart.push({ key, id, name: i.name, size, price: i.price, img: i.img || '', qty: i.qty || 1 });
+      }
+    });
+
+    localStorage.setItem('cart', JSON.stringify(cart));
+    window.dispatchEvent(new Event('cart-updated'));
+    toast('Đã thêm sản phẩm vào giỏ hàng.');
+    setTimeout(() => { location.href = 'thanhtoan.html'; }, 700);
+  }
+
+  $('tabs').addEventListener('click', e => {
+    const b = e.target.closest('[data-f]');
+    if (!b) return;
+    filter = b.dataset.f;
+    renderTabs();
+    renderList();
+  });
+
+  $('list').addEventListener('click', e => {
+    const b = e.target.closest('[data-rebuy]');
+    if (b) rebuy(orders[Number(b.dataset.rebuy)]);
+  });
+
+  renderTabs();
+  renderList();
+})();
+</script>
+
+<script src="hang.js"></script>
+<script src="footer.js"></script>
+
+</body>
+</html>

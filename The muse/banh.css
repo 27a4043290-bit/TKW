@@ -1,4 +1,36 @@
 /* banh.css — CSS trang chi tiết bánh. THAY HẲN file cũ, không dán thêm vào file cũ. */
+<<<<<<< HEAD
+=======
+
+
+
+
+/* ===== Màu sắc + font (đặt tên --sp-* để không đụng header.css) ===== */
+:root {
+  --sp-bg:     #fff7f0;
+  --sp-bar:    #ffefd9;
+  --sp-ink:    #0b1a33;
+  --sp-muted:  #7a7f8a;
+  --sp-line:   #e8e1d8;
+  --sp-accent: #fdc86e;
+  --sp-red:    #d2411e;
+  --sp-font:   Roboto, Arial, sans-serif;
+  --sp-serif:  'Playfair Display', Georgia, serif;
+
+
+
+
+  /* Nếu header của bạn dạng "fixed" và che mất thanh đường dẫn,
+     đặt giá trị này bằng chiều cao header, ví dụ 80px */
+  --sp-header-h: 0px;
+}
+
+
+
+
+*, *::before, *::after { box-sizing: border-box; }
+
+>>>>>>> origin/feature/huyentrang
 
 
 /* ===== Màu sắc + font (đặt tên --sp-* để không đụng header.css) ===== */
@@ -28,6 +60,7 @@ body {
   background: var(--sp-bg);
   color: var(--sp-ink);
   font-family: var(--sp-font);
+<<<<<<< HEAD
 }
 body.cd-lock { overflow: hidden; }   /* khoá cuộn trang khi giỏ hàng đang mở */
 
@@ -47,13 +80,50 @@ body.cd-lock { overflow: hidden; }   /* khoá cuộn trang khi giỏ hàng đang
   font-family: var(--sp-font);
   font-size: 15px;
   color: var(--sp-muted);
+=======
+>>>>>>> origin/feature/huyentrang
 }
+body.cd-lock { overflow: hidden; }   /* khoá cuộn trang khi giỏ hàng đang mở */
 
+<<<<<<< HEAD
 .breadcrumb-inner {
   display: flex;
   align-items: center;
-}
+=======
 
+
+
+.an { display: none !important; }    /* class "an" = ẩn */
+
+
+
+
+
+
+
+
+/* ===================================================
+   1. THANH ĐƯỜNG DẪN
+   =================================================== */
+.breadcrumb {
+  background: var(--sp-bar);
+  padding: calc(12px + var(--sp-header-h)) 20px 12px;
+>>>>>>> origin/feature/huyentrang
+}
+.breadcrumb-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  font-size: 13px;
+  color: var(--sp-muted);
+}
+.breadcrumb-inner a {
+  color: var(--sp-muted);
+  text-decoration: none;
+}
+.breadcrumb-inner a:hover { color: var(--sp-red); }
+.breadcrumb-inner span { margin: 0 10px; }
+
+<<<<<<< HEAD
 .breadcrumb-inner a {
   color: inherit;
   text-decoration: none;
@@ -67,6 +137,11 @@ body.cd-lock { overflow: hidden; }   /* khoá cuộn trang khi giỏ hàng đang
 .breadcrumb-inner span {
   margin: 0 8px;
 }
+=======
+
+
+
+>>>>>>> origin/feature/huyentrang
 
 
 
@@ -92,6 +167,11 @@ body.cd-lock { overflow: hidden; }   /* khoá cuộn trang khi giỏ hàng đang
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 .info h1 {
   margin: 0 0 10px;
   font: 700 36px/1.2 var(--sp-serif);
@@ -99,6 +179,11 @@ body.cd-lock { overflow: hidden; }   /* khoá cuộn trang khi giỏ hàng đang
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 /* Giá */
 .price-box {
   display: flex;
@@ -128,6 +213,11 @@ body.cd-lock { overflow: hidden; }   /* khoá cuộn trang khi giỏ hàng đang
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 .ingredients {
   margin: 0 0 10px;
   font-size: 16px;
@@ -142,6 +232,11 @@ body.cd-lock { overflow: hidden; }   /* khoá cuộn trang khi giỏ hàng đang
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 /* Dòng chọn size */
 .size-row {
   display: flex;
@@ -167,6 +262,13 @@ body.cd-lock { overflow: hidden; }   /* khoá cuộn trang khi giỏ hàng đang
 
 
 
+<<<<<<< HEAD
+=======
+
+
+
+
+>>>>>>> origin/feature/huyentrang
 /* ===================================================
    3. KHUNG MUA HÀNG (số lượng + 3 nút trong 1 khung)
    =================================================== */
@@ -185,6 +287,11 @@ body.cd-lock { overflow: hidden; }   /* khoá cuộn trang khi giỏ hàng đang
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 /* Ô số lượng:  −  1  + */
 .qty {
   display: flex;
@@ -217,6 +324,11 @@ body.cd-lock { overflow: hidden; }   /* khoá cuộn trang khi giỏ hàng đang
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 /* Kiểu chung cho 3 nút */
 .btn {
   flex: 1;
@@ -238,16 +350,31 @@ body.cd-lock { overflow: hidden; }   /* khoá cuộn trang khi giỏ hàng đang
 .btn:active { transform: scale(.98); }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 /* Thêm vào giỏ hàng: nền navy -> di chuột vào thành ĐỎ */
 .btn-cart       { background: var(--sp-ink); }
 .btn-cart:hover { background: var(--sp-red); }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 /* Mua ngay: nền đỏ -> di chuột vào thành NAVY (muốn màu khác thì đổi dòng :hover này) */
 .btn-now        { background: var(--sp-red); }
 .btn-now:hover  { background: var(--sp-ink); }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 /* Liên hệ tư vấn: viền navy -> di chuột vào đổ nền navy */
 .btn-contact       { background: transparent; color: var(--sp-ink); border-color: var(--sp-ink); }
 .btn-contact:hover { background: var(--sp-ink); color: #fff; }
@@ -255,6 +382,13 @@ body.cd-lock { overflow: hidden; }   /* khoá cuộn trang khi giỏ hàng đang
 
 
 
+<<<<<<< HEAD
+=======
+
+
+
+
+>>>>>>> origin/feature/huyentrang
 /* ===================================================
    4. THÔNG TIN VỀ BÁNH
    =================================================== */
@@ -290,6 +424,13 @@ body.cd-lock { overflow: hidden; }   /* khoá cuộn trang khi giỏ hàng đang
 
 
 
+<<<<<<< HEAD
+=======
+
+
+
+
+>>>>>>> origin/feature/huyentrang
 /* ===================================================
    5. SẢN PHẨM LIÊN QUAN
    =================================================== */
@@ -346,11 +487,23 @@ body.cd-lock { overflow: hidden; }   /* khoá cuộn trang khi giỏ hàng đang
 
 
 
+<<<<<<< HEAD
+=======
+
+
+
+
+>>>>>>> origin/feature/huyentrang
 /* ===================================================
    6. KHUNG GIỎ HÀNG TRƯỢT BÊN PHẢI
    =================================================== */
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 /* Lớp nền tối phía sau */
 .cd-overlay {
   position: fixed;
@@ -364,6 +517,11 @@ body.cd-lock { overflow: hidden; }   /* khoá cuộn trang khi giỏ hàng đang
 .cd-overlay.open { opacity: 1; visibility: visible; }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 /* Khung giỏ hàng */
 .cd-drawer {
   position: fixed;
@@ -387,6 +545,11 @@ body.cd-lock { overflow: hidden; }   /* khoá cuộn trang khi giỏ hàng đang
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 /* Đầu giỏ: nút ← và chữ GIỎ HÀNG */
 .cd-head {
   position: relative;
@@ -418,6 +581,11 @@ body.cd-lock { overflow: hidden; }   /* khoá cuộn trang khi giỏ hàng đang
 .cd-back:hover { background: var(--sp-accent); }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 /* Danh sách sản phẩm trong giỏ */
 .cd-items {
   flex: 1;                           /* chiếm hết chỗ trống, đẩy phần chân xuống đáy */
@@ -468,6 +636,11 @@ body.cd-lock { overflow: hidden; }   /* khoá cuộn trang khi giỏ hàng đang
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 /* Chân giỏ: số lượng, tổng tiền, nút Xem giỏ hàng */
 .cd-foot {
   padding: 16px;
@@ -503,6 +676,13 @@ body.cd-lock { overflow: hidden; }   /* khoá cuộn trang khi giỏ hàng đang
 
 
 
+<<<<<<< HEAD
+=======
+
+
+
+
+>>>>>>> origin/feature/huyentrang
 /* ===================================================
    7. MÀN HÌNH NHỎ
    =================================================== */
@@ -516,6 +696,11 @@ body.cd-lock { overflow: hidden; }   /* khoá cuộn trang khi giỏ hàng đang
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 @media (max-width: 480px) {
   .info h1 { font-size: 30px; }
   .price-new { font-size: 28px; }
@@ -527,11 +712,21 @@ body.cd-lock { overflow: hidden; }   /* khoá cuộn trang khi giỏ hàng đang
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 /* =========================================
    GIAO DIỆN CHI TIẾT SẢN PHẨM THEO MẪU
 ========================================= */
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 /* Tổng thể */
 body {
     background: #fff8f1;
@@ -540,6 +735,11 @@ body {
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 /* Khu vực chi tiết */
 .product {
     max-width: 1450px;
@@ -552,6 +752,11 @@ body {
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 /* Khu vực ảnh */
 .gallery {
     display: grid;
@@ -561,6 +766,11 @@ body {
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 .thumbnail-list {
     display: flex;
     flex-direction: column;
@@ -569,6 +779,11 @@ body {
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 .thumbnail {
     width: 100px;
     height: 114px;
@@ -580,12 +795,22 @@ body {
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 .thumbnail:hover,
 .thumbnail.active {
     border: 2px solid #bd3b20;
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 .gallery-arrow {
     width: 100%;
     height: 19px;
@@ -598,6 +823,12 @@ body {
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+
+>>>>>>> origin/feature/huyentrang
 .main-image-box {
     width: 100%;
     overflow: hidden;
@@ -605,6 +836,11 @@ body {
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 .main-img {
     width: 100%;
     aspect-ratio: 1 / 1;
@@ -614,6 +850,11 @@ body {
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 /* Nhãn Hot và Mới */
 .product-tags,
 .card-tags {
@@ -622,11 +863,21 @@ body {
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 .product-tags {
     margin-bottom: 24px;
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 .tag-hot,
 .tag-new {
     display: inline-flex;
@@ -641,18 +892,33 @@ body {
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 .tag-hot {
     background: #bd381d;
     color: white;
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 .tag-new {
     background: #ffd084;
     color: #222;
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 /* Tên bánh */
 .info h1 {
     margin: 0 0 10px;
@@ -663,6 +929,11 @@ body {
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 /* Giá */
 .price-box {
     display: flex;
@@ -672,6 +943,11 @@ body {
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 .price-new {
     color: #c83c1c;
     font-size: 30px;
@@ -679,12 +955,22 @@ body {
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 .price-old {
     color: #888;
     text-decoration: line-through;
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 .badge-sale {
     background: #bd381d;
     color: white;
@@ -693,6 +979,11 @@ body {
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 .vat {
     margin: 12px 0 42px;
     color: #bd381d;
@@ -701,6 +992,11 @@ body {
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 .ingredients {
     font-size: 17px;
     margin: 0 0 12px;
@@ -708,6 +1004,11 @@ body {
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 .desc {
     font-size: 16px;
     line-height: 1.62;
@@ -717,6 +1018,11 @@ body {
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 /* Chọn size */
 .size-row {
     display: flex;
@@ -728,12 +1034,22 @@ body {
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 .size-row label {
     font-size: 14px;
     font-weight: 700;
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 .size-row select {
     width: 187px;
     height: 38px;
@@ -745,6 +1061,11 @@ body {
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 .clear-size {
     border: none;
     background: transparent;
@@ -754,6 +1075,11 @@ body {
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 /* Khung mua hàng */
 .buy-box {
     margin-top: 20px;
@@ -766,6 +1092,11 @@ body {
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 .buy-row {
     display: flex;
     gap: 15px;
@@ -773,6 +1104,11 @@ body {
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 /* Số lượng */
 .qty {
     display: flex;
@@ -784,6 +1120,11 @@ body {
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 .qty button {
     width: 38px;
     border: none;
@@ -794,11 +1135,21 @@ body {
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 .qty button:hover {
     background: #f4e9d8;
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 .qty span {
     flex: 1;
     display: flex;
@@ -810,6 +1161,11 @@ body {
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 /* Các nút */
 .btn {
     flex: 1;
@@ -828,6 +1184,11 @@ body {
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 .btn-cart {
     background: #001a35;
     color: white;
@@ -835,12 +1196,22 @@ body {
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 .btn-cart:hover {
     background: #bd381d;
     border-color: #bd381d;
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 .btn-now {
     background: #bd381d;
     color: white;
@@ -848,12 +1219,22 @@ body {
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 .btn-now:hover {
     background: #001a35;
     border-color: #001a35;
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 .btn-contact {
     background: transparent;
     color: #001a35;
@@ -861,12 +1242,22 @@ body {
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 .btn-contact:hover {
     background: #001a35;
     color: white;
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 .zalo-icon {
     background: white;
     color: #0878ed;
@@ -876,6 +1267,11 @@ body {
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 /* Thông tin bánh */
 .details {
     max-width: 1400px;
@@ -884,6 +1280,11 @@ body {
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 .details-card {
     background: #fff;
     border-radius: 12px;
@@ -891,6 +1292,11 @@ body {
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 /* Sản phẩm liên quan */
 .related {
     max-width: 1450px;
@@ -899,6 +1305,11 @@ body {
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 .related h2 {
     font-family: 'Playfair Display', Georgia, serif;
     font-size: 32px;
@@ -907,18 +1318,34 @@ body {
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 .products {
     display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 38px;
+<<<<<<< HEAD
+}
+
+
+=======
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 38px;
 }
 
 
+
+
+>>>>>>> origin/feature/huyentrang
 .card {
     position: relative;
     padding: 0 0 17px;
     border: 1px solid #071b35;
     border-radius: 30px;
+<<<<<<< HEAD
     overflow: hidden;
     background: #fff8f1;
     text-align: center;
@@ -926,17 +1353,44 @@ body {
 }
 
 
+=======
+    position: relative;
+    padding: 0 0 17px;
+    border: 1px solid #071b35;
+    border-radius: 30px;
+    overflow: hidden;
+    background: #fff8f1;
+    background: #fff8f1;
+    text-align: center;
+    transition: .25s;
+    transition: .25s;
+}
+
+
+
+
+>>>>>>> origin/feature/huyentrang
 .card:hover {
     transform: translateY(-5px);
     box-shadow: 0 8px 20px rgba(0, 0, 0, .1);
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 .card a {
     display: block;
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 .card img {
     display: block;
     width: 100%;
@@ -945,6 +1399,11 @@ body {
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 .card-tags {
     position: absolute;
     top: 20px;
@@ -954,6 +1413,11 @@ body {
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 .card-tags .tag-hot,
 .card-tags .tag-new {
     min-width: 45px;
@@ -961,6 +1425,11 @@ body {
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 .card h3 {
     margin: 17px 5px 30px;
     font-family: 'Playfair Display', Georgia, serif;
@@ -969,6 +1438,11 @@ body {
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 .card .gia {
     margin: 0;
     font-size: 16px;
@@ -976,11 +1450,21 @@ body {
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 .card .price-new {
     font-size: 17px;
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 /* Responsive */
 @media (max-width: 1000px) {
     .product {
@@ -988,6 +1472,11 @@ body {
         max-width: 750px;
     }
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 
     .products {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -996,6 +1485,11 @@ body {
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 @media (max-width: 600px) {
     .product {
         padding: 0 15px;
@@ -1003,91 +1497,176 @@ body {
     }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
     .gallery {
         grid-template-columns: 65px minmax(0, 1fr);
         gap: 10px;
     }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
     .thumbnail {
         width: 65px;
         height: 75px;
     }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
     .product-tags {
         margin-bottom: 15px;
     }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
     .info h1 {
         font-size: 25px;
     }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
     .price-new {
         font-size: 26px;
     }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
     .buy-box {
         padding: 12px;
     }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
     .buy-row {
         gap: 8px;
     }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
     .qty {
         flex-basis: 110px;
     }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
     .qty span {
         min-width: 35px;
     }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
     .btn {
         font-size: 12px;
         gap: 4px;
     }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
     .related {
         padding: 0 15px;
     }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
     .related h2 {
         font-size: 26px;
         margin-bottom: 25px;
     }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
     .products {
         gap: 12px;
     }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
     .card {
         border-radius: 16px;
     }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
     .card h3 {
         font-size: 15px;
         margin: 12px 4px 20px;
     }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
     .card .gia {
         font-size: 12px;
     }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
     .card .price-new {
         font-size: 13px;
     }
@@ -1096,12 +1675,24 @@ body {
 
 
 
+<<<<<<< HEAD
+=======
+
+
+
+
+>>>>>>> origin/feature/huyentrang
 /* =========================================================
    CẬP NHẬT: ảnh nhỏ lại + nhãn + thẻ liên quan có nút hover
    (dán ở CUỐI file banh.css)
 ========================================================= */
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 /* ---- 1. Thu nhỏ ảnh chính, canh các khối cùng bề rộng ---- */
 .product {
   max-width: 1180px;
@@ -1113,10 +1704,20 @@ body {
 .related { max-width: 1180px; }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 .gallery { grid-template-columns: 80px minmax(0, 1fr); gap: 16px; }
 .thumbnail { width: 80px; height: 90px; }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 /* ---- 2. Thẻ sản phẩm liên quan ---- */
 .products { gap: 28px; }
 .related h2 { margin-bottom: 32px; }
@@ -1124,15 +1725,30 @@ body {
 .card-tags { z-index: 2; }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 /* ===== Thẻ sản phẩm liên quan: cao hơn + chọn size ===== */
 .related .card { padding-bottom: 0; }
 .related .card img { aspect-ratio: 1 / 1.3; }          /* ảnh dài hơn (muốn dài nữa thì tăng 1.3) */
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 .card-body { padding: 0 0 18px; }
 .card .gia { margin: 0; }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 /* Vùng tên bánh: di chuột vào thì tên biến thành nút */
 .card-pick {
   position: relative;
@@ -1149,6 +1765,11 @@ body {
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 .card-add {
   position: absolute;
   inset: 9px 16px;
@@ -1170,6 +1791,11 @@ body {
 .card-add:hover { background: #bd381d; }   /* không muốn đổi đỏ thì xóa dòng này */
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 /* 2 nút chọn size (hiện sau khi bấm "Thêm vào giỏ hàng") */
 .card-sizes {
   position: absolute;
@@ -1196,11 +1822,21 @@ body {
 .card-size:hover { background: #001a35; color: #fff; }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 .card.chon-size .card-pick h3 { opacity: 0; }
 .card.chon-size .card-add { display: none; }
 .card.chon-size .card-sizes { display: flex; }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 @media (max-width: 600px) {
   .related .card-pick h3 { font-size: 15px; }
   .card-add, .card-sizes { inset: 9px 10px; }
@@ -1208,6 +1844,11 @@ body {
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 /* Điện thoại / máy cảm ứng không có di chuột -> tên và nút xếp dọc, nút luôn hiện */
 @media (hover: none) {
   .card-pick {
@@ -1228,15 +1869,30 @@ body {
 /* ===== Thanh "Thêm vào giỏ hàng" trượt lên ở đáy thẻ (giống mẫu) ===== */
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 /* Cho nút bám theo cả thẻ thay vì vùng tên bánh */
 .related .card-pick { position: static; height: 64px; }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 /* Tên bánh luôn hiện, không mờ đi khi hover / chọn size */
 .related .card-pick:hover h3,
 .related .card.chon-size .card-pick h3 { opacity: 1; }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 /* Thanh navy nằm sát đáy, rộng hết thẻ, ẩn bên dưới */
 .related .card-add,
 .related .card-sizes {
@@ -1252,17 +1908,32 @@ body {
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 .related .card-add {
   font: 700 17px 'Roboto', Arial, sans-serif;
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 /* Hover vào thẻ -> thanh trượt lên */
 .related .card:hover .card-add,
 .related .card-add:focus-visible { transform: translateY(0); }
 .related .card-add:hover { background: #001a35; }   /* muốn đổi đỏ khi hover thì dùng #bd381d */
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 /* Bước chọn size: 2 nửa của cùng thanh navy */
 .related .card.chon-size .card-sizes {
   display: flex;
@@ -1281,6 +1952,11 @@ body {
 .related .card-size small { color: #fff; opacity: .85; }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/feature/huyentrang
 /* Điện thoại: thanh luôn hiện, nằm dưới tên */
 @media (hover: none) {
   .related .card-add,
@@ -1292,10 +1968,18 @@ body {
   }
 }
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> origin/feature/huyentrang
 /* =========================================================
    MÔ TẢ CHUNG + BÌNH LUẬN (dán ở CUỐI file banh.css)
 ========================================================= */
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> origin/feature/huyentrang
 .review-section {
   max-width: 1180px;
   margin: 0 auto 56px;
@@ -1305,6 +1989,10 @@ body {
   color: #0b1a33;
 }
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> origin/feature/huyentrang
 /* Thanh tab */
 .review-tabs {
   display: flex;
@@ -1326,6 +2014,10 @@ body {
   color: #fff;
 }
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> origin/feature/huyentrang
 /* Nội dung tab */
 .review-panel {
   display: none;
@@ -1340,6 +2032,10 @@ body {
 .review-panel h3 { font-size: 18px; font-weight: 700; }
 .review-panel .details-card { padding: 15px 5px; }
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> origin/feature/huyentrang
 /* Tổng quan đánh giá */
 .rating-summary {
   display: flex;
@@ -1355,6 +2051,10 @@ body {
 .rating-average span { font-size: 13px; color: #777; }
 .rating-stars { color: #f5a623; font-size: 23px; letter-spacing: 2px; }
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> origin/feature/huyentrang
 /* Form đánh giá */
 .review-form {
   padding: 22px;
@@ -1387,6 +2087,10 @@ body {
 .review-form textarea:focus { border-color: #bd351b; }
 .review-form textarea { resize: vertical; }
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> origin/feature/huyentrang
 /* Chọn sao */
 .star-picker {
   display: flex;
@@ -1406,6 +2110,10 @@ body {
 .review-panel .star-picker label:hover ~ label,
 .star-picker input:checked ~ label { color: #f5a623; }
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> origin/feature/huyentrang
 /* Nút đăng */
 .submit-review {
   margin-top: 18px;
@@ -1420,6 +2128,10 @@ body {
 .submit-review:hover { background: #9f2b17; }
 #reviewMessage { font-size: 14px; color: #bd351b; }
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> origin/feature/huyentrang
 /* Danh sách đánh giá */
 .review-item { padding: 20px 0; border-bottom: 1px solid #eee3d8; }
 .review-user {
@@ -1433,6 +2145,10 @@ body {
 .review-item p { line-height: 1.6; margin: 10px 0; color: #444; }
 .review-date { font-size: 13px; color: #999; }
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> origin/feature/huyentrang
 @media (max-width: 650px) {
   .review-section { padding: 0 15px; }
   .review-tabs { padding-left: 10px; }
@@ -1442,3 +2158,36 @@ body {
   .review-form { padding: 15px; }
 }
 
+<<<<<<< HEAD
+=======
+/* ===================================================
+1. THANH ĐƯỜNG DẪN
+   =================================================== */
+.breadcrumb {
+  background: var(--sp-bar, #ffedcf);
+  padding: calc(18px + var(--sp-header-h)) 5vw 18px;
+  font-family: var(--sp-font);
+  font-size: 15px;
+  color: var(--sp-muted);
+}
+
+.breadcrumb-inner {
+  /* Xóa max-width: 1200px và margin: 0 auto để chữ canh lề trái 5vw giống trang sản phẩm */
+  display: flex;
+  align-items: center;
+}
+
+.breadcrumb-inner a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.breadcrumb-inner a:hover {
+  color: var(--sp-red);
+}
+
+.breadcrumb-inner span {
+  margin: 0 8px;
+}
+>>>>>>> origin/feature/huyentrang

@@ -6,7 +6,7 @@
   /* ======================= CẤU HÌNH — sửa ở đây ======================= */
   const C = Object.assign({
     mode:   'image',                // 'image' = popup chính là ảnh thiết kế của bạn | 'card' = ảnh + chữ + nút do code dựng
-    image:  'image/popup.png',     // ĐƯỜNG DẪN ẢNH thiết kế popup 
+    image:  'image/popup.png',     // ĐƯỜNG DẪN ẢNH thiết kế popup
     alt:    'Ưu đãi từ The Muse',   // mô tả ảnh
     closeArea: {x:83.8, y:15.5, size:8},  // vị trí nút × trong ảnh Sale 30% (đổi/ xóa thành null nếu ảnh khác) — nếu ẢNH CỦA BẠN ĐÃ CÓ SẴN NÚT ×: đặt vị trí nút đó (tính bằng %) để bấm vào nút trong ảnh là đóng. VD: {x:83.8, y:15.5, size:8}
     href:   'sanppham.html#trungthu',     // link khi bấm vào ảnh/nút (để trống = không bấm được). VD: 'thiet-ke-theo-yeu-cau.html'
@@ -20,9 +20,11 @@
   }, window.POPUP_CHAO || {});
   /* ==================================================================== */
 
+
   const KEY = 'popup-chao-seen';
   let overlay, box, lastFocus, timer;
   const store = () => (C.once === 'session' ? sessionStorage : localStorage);
+
 
   function seenAlready() {
     if (C.once === 'always') return false;
@@ -34,6 +36,7 @@
   }
   const mark = () => { try { store().setItem(KEY, String(Date.now())); } catch (e) {} };
 
+
   function link(child) {                                     // bọc phần tử vào thẻ <a> nếu có link
     if (!C.href) return child;
     const a = document.createElement('a');
@@ -43,6 +46,7 @@
     return a;
   }
 
+
   function build(img) {
     overlay = document.createElement('div');
     overlay.className = 'pc-overlay';
@@ -50,6 +54,7 @@
     box.className = 'pc-box ' + (C.mode === 'card' ? 'is-card' : 'is-image');
     box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
     box.setAttribute('aria-label', C.alt); box.tabIndex = -1;
+
 
     const x = document.createElement('button');
     x.type = 'button'; x.className = 'pc-x'; x.setAttribute('aria-label', 'Đóng'); x.textContent = '×';
@@ -59,6 +64,7 @@
       x.style.cssText = 'left:' + C.closeArea.x + '%;top:' + C.closeArea.y + '%;right:auto;width:max(' + (C.closeArea.size || 8) + '%,44px)';
     }
     box.appendChild(x);
+
 
     if (C.mode === 'card') {
       const media = document.createElement('div'); media.className = 'pc-media'; if (img) media.appendChild(img);
@@ -83,6 +89,7 @@ overlay.appendChild(box);
     document.addEventListener('keydown', onKey);
   }
 
+
   function onKey(e) {
     if (!overlay || !overlay.classList.contains('show')) return;
     if (e.key === 'Escape') close();
@@ -94,6 +101,7 @@ overlay.appendChild(box);
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   }
+
 
   function open() {
     if (overlay && overlay.classList.contains('show')) return;
@@ -122,8 +130,11 @@ overlay.appendChild(box);
   }
   function reset() { try { localStorage.removeItem(KEY); sessionStorage.removeItem(KEY); } catch (e) {} }
 
+
   window.PopupChao = { open, close, reset };                  // gọi PopupChao.open() nếu muốn mở bằng nút bấm
+
 
   function start() { if (!seenAlready()) setTimeout(open, C.delay); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
+

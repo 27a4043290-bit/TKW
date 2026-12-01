@@ -44,7 +44,11 @@ body {
 
 
 /* ===== TIÊU ĐỀ ===== */
+<<<<<<< HEAD
 h1 {
+=======
+.container h1 {
+>>>>>>> origin/feature/huyentrang
     color: var(--ink);
     text-align: center;
     font-family: "Playfair Display", Georgia, serif;
@@ -52,7 +56,11 @@ h1 {
 
 
 /* ===== Ô NHẬP LIỆU ===== */
+<<<<<<< HEAD
 input {
+=======
+.container input {
+>>>>>>> origin/feature/huyentrang
     width: 100%;
     padding: 10px;
     margin: 8px 0 15px;
@@ -65,15 +73,23 @@ input {
 }
 
 
+<<<<<<< HEAD
 input:focus {
+=======
+.container input:focus {
+>>>>>>> origin/feature/huyentrang
     outline: none;
     border-color: var(--accent);
 }
 
 
 /* ===== NÚT BẤM ===== */
+<<<<<<< HEAD
 .container button,
 button {
+=======
+.container button {
+>>>>>>> origin/feature/huyentrang
     width: 100%;
     padding: 12px;
     background: var(--accent);
@@ -86,9 +102,13 @@ button {
     transition: background 0.2s, color 0.2s;
 }
 
+<<<<<<< HEAD
 
 .container button:hover,
 button:hover {
+=======
+.container button:hover {
+>>>>>>> origin/feature/huyentrang
     filter: brightness(0.95);
 }
 
@@ -101,6 +121,7 @@ button:hover {
 }
 
 
+<<<<<<< HEAD
 .link b {
     cursor: pointer;
     transition: color 0.2s;
@@ -108,6 +129,9 @@ button:hover {
 
 
 .link b:hover {
+=======
+.link:hover {
+>>>>>>> origin/feature/huyentrang
     color: var(--price);
 }
 
@@ -128,19 +152,29 @@ button:hover {
     display: flex;
     align-items: center;
     gap: 14px;
+<<<<<<< HEAD
     font-family: Roboto, Arial, sans-serif;
     font-size: 14px;
     font-weight: 400;
     font-style: normal;
     color: #7a7f8a;
+=======
+    font-size: 16px;
+    color: var(--muted);
+>>>>>>> origin/feature/huyentrang
 }
 
 
 .breadcrumb a {
+<<<<<<< HEAD
     color: #7a7f8a;
     text-decoration: none;
     font-size: inherit;
     font-weight: inherit;
+=======
+    color: var(--ink);
+    text-decoration: none;
+>>>>>>> origin/feature/huyentrang
     transition: color 0.2s;
 }
 
@@ -151,7 +185,11 @@ button:hover {
 
 
 #breadcrumb-current {
+<<<<<<< HEAD
     color: #7a7f8a;
+=======
+    color: var(--muted);
+>>>>>>> origin/feature/huyentrang
 }
 
 
@@ -174,5 +212,8 @@ button:hover {
 
 
 
+<<<<<<< HEAD
 
 
+=======
+>>>>>>> origin/feature/huyentrang

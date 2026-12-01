@@ -5,6 +5,7 @@ const spy=new IntersectionObserver(es=>es.forEach(e=>{
 }),{rootMargin:"-35% 0px -55% 0px"});
 document.querySelectorAll("section[id]").forEach(s=>spy.observe(s));
 
+
 /* Hiện dần khi cuộn tới */
 const show=new IntersectionObserver(es=>es.forEach(e=>{
   if(e.isIntersecting){e.target.classList.add("in-view");show.unobserve(e.target)}

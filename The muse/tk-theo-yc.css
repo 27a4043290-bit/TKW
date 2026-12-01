@@ -45,6 +45,7 @@ textarea.in{min-height:100px;resize:vertical}
 .btn.o{background:none;color:var(--ink);border:1px solid var(--line)}
 aside{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;align-self:start;position:sticky;top:16px}
 
+
 /* ===== Thanh breadcrumb (đường dẫn) ===== */
 .breadcrumb {
     background: var(--bar);
@@ -59,8 +60,10 @@ aside{background:var(--card);border:1px solid var(--line);border-radius:14px;pad
     margin: 0 8px;
 }
 
+
 /* ===== khung ảnh minh họa — tự cao theo bức tranh bánh ===== */
 .prev{border-radius:10px;background:linear-gradient(var(--bar),var(--bg));padding:8px 4px;margin-bottom:14px}
+
 
 .box{border:1px solid var(--line);border-radius:8px;padding:12px;font-size:12px}
 .box h5{margin:0 0 8px;font-size:10px;letter-spacing:.12em;color:var(--muted)}

@@ -37,6 +37,7 @@ const categories = [
   ]}
 ];
 
+
 const fmt = n => n.toLocaleString("en-US") + "VND";
 /* Sản phẩm nào có trang riêng thì khai báo ở đây; sản phẩm chưa có sẽ dùng trang chung cũ */
 const pages = {
@@ -67,6 +68,7 @@ const pages = {
 };
 const linkOf = p => pages[p.id] || `chitietsanpham.html?id=${p.id}`;
 
+
 /* Tìm kiếm từ header: sanpham.html?q=tiramisu (không phân biệt hoa thường và dấu) */
 const norm = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").toLowerCase();
 const q = norm(new URLSearchParams(location.search).get("q") || "");
@@ -74,9 +76,11 @@ const shown = categories
   .map(c => ({...c, items: c.items.filter(p => !q || norm(p.name).includes(q))}))
   .filter(c => c.items.length);
 
+
 /* ===== 8. Tự sinh HTML từ dữ liệu (dùng `shown` để tìm kiếm có tác dụng) ===== */
 document.getElementById("sidebar").innerHTML = shown
   .map((c,i)=>`<a class="cat-btn${i?'':' active'}" href="#${c.key}" data-key="${c.key}">${c.name.replace("Bánh ","")}</a>`).join("");
+
 
 document.getElementById("products").innerHTML = (shown.length ? shown : [null]).map(c => !c
   ? `<p style="padding:40px 0;color:var(--muted)">Không tìm thấy bánh phù hợp.</p>`
@@ -112,10 +116,20 @@ document.getElementById("products").innerHTML = (shown.length ? shown : [null]).
 function scrollToCategory() {
     const hash = decodeURIComponent(location.hash.slice(1));
 
+<<<<<<< HEAD
     if (!hash) return;
 
     const target = document.getElementById(hash);
 
+=======
+
+    if (!hash) return;
+
+
+    const target = document.getElementById(hash);
+
+
+>>>>>>> origin/feature/huyentrang
     if (target) {
         target.scrollIntoView({
             behavior: "smooth",
@@ -124,10 +138,19 @@ function scrollToCategory() {
     }
 }
 
+<<<<<<< HEAD
 // Đợi trình duyệt hoàn tất việc tạo danh mục
 window.addEventListener("load", () => {
     setTimeout(scrollToCategory, 150);
 }); 
+=======
+
+// Đợi trình duyệt hoàn tất việc tạo danh mục
+window.addEventListener("load", () => {
+    setTimeout(scrollToCategory, 150);
+});
+
+>>>>>>> origin/feature/huyentrang
 
 /* ===== 9. Menu trái sáng theo mục đang cuộn tới ===== */
 const btns = document.querySelectorAll(".cat-btn");
@@ -138,13 +161,16 @@ const spy = new IntersectionObserver(entries => {
 }, {rootMargin:"-30% 0px -60% 0px"});
 document.querySelectorAll(".group").forEach(g => spy.observe(g));
 
+
 /* ===== 10. GIỎ HÀNG ===== */
 const getCart = () => { try { return JSON.parse(localStorage.getItem("cart") || "[]").map(x => ({...x, key: x.key || x.id})); } catch { return []; } };
 const setCart = c => localStorage.setItem("cart", JSON.stringify(c));
 
+
 function findProduct(id){
   for (const c of categories){ const p = c.items.find(x => x.id === id); if (p) return {p, c}; }
 }
+
 
 // Thêm 1 sản phẩm với đúng giá của size đã chọn. Cùng sản phẩm + cùng size thì tăng số lượng.
 function addToCart(p, size, price){
@@ -156,8 +182,10 @@ function addToCart(p, size, price){
   setCart(cart);
 }
 
+
 const TRASH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>';
 const drawer = document.getElementById("drawer"), overlay = document.getElementById("overlay");
+
 
 function renderDrawer(){
   const cart = getCart();
@@ -183,9 +211,11 @@ function renderDrawer(){
 function openDrawer(){ renderDrawer(); drawer.classList.add("open"); overlay.classList.add("open"); document.body.classList.add("lock"); }
 function closeDrawer(){ drawer.classList.remove("open"); overlay.classList.remove("open"); document.body.classList.remove("lock"); }
 
+
 document.addEventListener("click", e => {
   // bấm ra ngoài thẻ thì đóng khung chọn size
   document.querySelectorAll(".card.choosing").forEach(c => { if (!c.contains(e.target)) c.classList.remove("choosing"); });
+
 
   const add = e.target.closest(".add");
   if (add){

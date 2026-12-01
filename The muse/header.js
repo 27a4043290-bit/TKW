@@ -17,6 +17,7 @@ const MENU_LEFT = [
   ]},
   { label: "Sản phẩm", href: "sanppham.html", sub: [
 <<<<<<< HEAD
+<<<<<<< HEAD
       { label: "Bánh Mousse",            href: "sanpham.html#mousse" },
       { label: "Bánh Croissant",         href: "sanpham.html#croissant" },
       { label: "Bánh Trung thu",         href: "sanpham.html#trungthu" },
@@ -27,6 +28,12 @@ const MENU_LEFT = [
       { label: "Bánh Trung thu",         href: "sanppham.html#trungthu" },
       { label: "Bánh Donut",             href: "sanppham.html#donut" },
 >>>>>>> origin/feature/thuhang
+=======
+      { label: "Bánh Mousse",            href: "file:///d%3A/TKW-The%20Muse/The%20muse/sanppham.html#mousse" },
+      { label: "Bánh Croissant",         href: "file:///d%3A/TKW-The%20Muse/The%20muse/sanppham.html#croissant" },
+      { label: "Bánh Trung thu",         href: "file:///d%3A/TKW-The%20Muse/The%20muse/sanppham.html#trungthu" },
+      { label: "Bánh Donut",             href: "file:///d%3A/TKW-The%20Muse/The%20muse/sanppham.html#donut" },
+>>>>>>> origin/feature/huyentrang
   ]},
   { label: "Chính sách", href: "chinhsach.html" },
   { label: "Thiết kế",   href: "tk-theo-yc.html" }
@@ -37,6 +44,7 @@ const MENU_RIGHT = [
   { label: "Tin tức", href: "tintuc.html" },
   { label: "Liên hệ", href: "lienhe.html" }
 ];
+const PROFILE_URL = "taikhoan.html";   // đổi đúng tên file trang cá nhân của bạn
 
 
 /* ---------- Biểu tượng ---------- */
@@ -88,8 +96,7 @@ host.innerHTML = `
         <button class="h-link" type="button">VN${ICON.chev}</button>
         <div class="sub"><a href="#">VN</a><a href="#">EN</a></div>
       </div>
-      <div class="account">${ICON.user}<span><a href="javascript:void(0)" onclick="moTrangAcc('#dang-nhap')">Đăng nhập</a> <i>/</i> <a href="javascript:void(0)" onclick="moTrangAcc('#dang-ky')">Đăng ký</a></span></div>
-    </div>
+<div class="account"><a class="account-icon" href="javascript:void(0)" onclick="moTrangCaNhan()" aria-label="Trang cá nhân">${ICON.user}</a><span id="accountText"><a href="javascript:void(0)" onclick="moTrangAcc('#dang-nhap')">Đăng nhập</a> <i>/</i> <a href="javascript:void(0)" onclick="moTrangAcc('#dang-ky')">Đăng ký</a></span></div>    </div>
   </div>
 
 
@@ -97,6 +104,21 @@ host.innerHTML = `
     <input id="searchInput" type="search" placeholder="Tìm bánh... (nhấn Enter)" aria-label="Tìm kiếm sản phẩm">
   </div>
 </header>`;
+/* ---------- Hiện tên khi đã đăng nhập ---------- */
+(function capNhatTaiKhoan() {
+  const text = document.getElementById("accountText");
+  if (!text) return;
+
+
+  if (localStorage.getItem("daDangNhap") === "true") {
+    text.innerHTML =
+      '<a href="' + PROFILE_URL + '" id="accountName"></a> <i>/</i> ' +
+      '<a href="javascript:void(0)" onclick="dangXuat()">Đăng xuất</a>';
+    document.getElementById("accountName").textContent =
+      localStorage.getItem("ten") || "Tài khoản";
+  }
+})();
+
 
 
 /* ---------- Số lượng giỏ hàng ---------- */
@@ -163,3 +185,20 @@ document.addEventListener("click", e => {
 function moTrangAcc(hash) {
   window.location.href = "dangnhap&dangki.html" + hash;
 }
+<<<<<<< HEAD
+=======
+
+// Bấm icon người: đã đăng nhập thì vào trang cá nhân, chưa thì vào trang đăng nhập
+function moTrangCaNhan() {
+  if (localStorage.getItem("daDangNhap") === "true") {
+    window.location.href = PROFILE_URL;
+  } else {
+    window.location.href = "dangnhap&dangki.html#dang-nhap";
+  }
+}
+
+function dangXuat() {
+  localStorage.removeItem("daDangNhap");
+  window.location.href = "dangnhap&dangki.html#dang-nhap";
+}
+>>>>>>> origin/feature/huyentrang
