@@ -1,6 +1,8 @@
 
+
 /* ===== FONT CHỮ ===== */
 @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;500;700;800&display=swap");
+
 
 /* ===== MÀU SẮC CHUNG ===== */
 :root {
@@ -16,6 +18,7 @@
     --font: Roboto, Arial, sans-serif;
 }
 
+
 /* ===== GIAO DIỆN CHUNG ===== */
 body {
     font-family: var(--font);
@@ -24,6 +27,7 @@ body {
     margin: 0;
     padding: 0;
 }
+
 
 /* ===== KHUNG ĐĂNG NHẬP / ĐĂNG KÝ ===== */
 .container {
@@ -38,12 +42,14 @@ body {
     border-radius: 15px;
 }
 
+
 /* ===== TIÊU ĐỀ ===== */
 h1 {
     color: var(--ink);
     text-align: center;
     font-family: "Playfair Display", Georgia, serif;
 }
+
 
 /* ===== Ô NHẬP LIỆU ===== */
 input {
@@ -58,10 +64,12 @@ input {
     font-family: var(--font);
 }
 
+
 input:focus {
     outline: none;
     border-color: var(--accent);
 }
+
 
 /* ===== NÚT BẤM ===== */
 .container button,
@@ -78,10 +86,12 @@ button {
     transition: background 0.2s, color 0.2s;
 }
 
+
 .container button:hover,
 button:hover {
     filter: brightness(0.95);
 }
+
 
 /* ===== LIÊN KẾT ===== */
 .link {
@@ -90,19 +100,23 @@ button:hover {
     color: var(--ink);
 }
 
+
 .link b {
     cursor: pointer;
     transition: color 0.2s;
 }
 
+
 .link b:hover {
     color: var(--price);
 }
+
 
 /* ===== ẨN HIỆN ===== */
 .hidden {
     display: none;
 }
+
 
 /* ===== THANH ĐIỀU HƯỚNG ===== */
 .breadcrumb {
@@ -114,23 +128,32 @@ button:hover {
     display: flex;
     align-items: center;
     gap: 14px;
-    font-size: 16px;
-    color: var(--muted);
+    font-family: Roboto, Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    font-style: normal;
+    color: #7a7f8a;
 }
 
+
 .breadcrumb a {
-    color: var(--ink);
+    color: #7a7f8a;
     text-decoration: none;
+    font-size: inherit;
+    font-weight: inherit;
     transition: color 0.2s;
 }
+
 
 .breadcrumb a:hover {
     color: var(--price);
 }
 
+
 #breadcrumb-current {
-    color: var(--muted);
+    color: #7a7f8a;
 }
+
 
 /* ===== THÔNG BÁO THÀNH CÔNG ===== */
 #login-success {
@@ -140,6 +163,7 @@ button:hover {
     margin: 0 0 20px;
 }
 
+
 /* ===== THÔNG BÁO LỖI ===== */
 #login-error {
     color: var(--err);
@@ -147,3 +171,8 @@ button:hover {
     text-align: left;
     margin: 0 0 20px;
 }
+
+
+
+
+
