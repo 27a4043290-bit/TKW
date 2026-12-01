@@ -1,10 +1,14 @@
+
+
+
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Muse - Đăng ký & Đăng nhập</title>
-    
+   
     <link rel="stylesheet" href="dangnhapdangki.css">
     <link rel="stylesheet" href="header.css">
     <script src="float.js" defer></script>
@@ -14,52 +18,139 @@
 <div id="site-header"></div>
 <script src="header.js"></script>
 
+
+
+
+<div id="site-header"></div>
+<script src="header.js"></script>
+
+
+
+
+<!-- THANH ĐIỀU HƯỚNG -->
+<div class="breadcrumb">
+    <a href="trangchu.html">Trang chủ</a>
+    <span>/</span>
+    <span id="breadcrumb-current">Đăng ký</span>
+</div>
+
+
+
+
 <div class="container">
+
+
+
 
     <!-- ĐĂNG KÝ -->
     <div id="register">
         <h1>Đăng ký</h1>
 
+
+
+
         <label>Họ tên:</label>
         <input type="text" id="ten" placeholder="Nhập họ tên">
+
+
+
 
         <label>Email:</label>
         <input type="email" id="email" placeholder="Nhập email">
 
+
+
+
         <label>Số điện thoại:</label>
         <input type="text" id="phone" placeholder="Nhập số điện thoại">
+
+
+
 
         <label>Mật khẩu:</label>
         <input type="password" id="pass" placeholder="Nhập mật khẩu">
 
+
+
+
         <label>Nhập lại mật khẩu:</label>
         <input type="password" id="repass" placeholder="Nhập lại mật khẩu">
 
+
+
+
         <button onclick="dangKy()">Đăng ký</button>
+
+
+
 
         <p class="link" onclick="hienDangNhap()">
             Đã có tài khoản? <b>Đăng nhập</b>
         </p>
     </div>
 
+
+
+
     <!-- ĐĂNG NHẬP -->
     <div id="login" class="hidden">
         <h1>Đăng nhập</h1>
 
+
+
+
+        <!-- THÔNG BÁO THÀNH CÔNG -->
+        <p id="login-success" style="display: none;"></p>
+
+
+
+
+        <!-- THÔNG BÁO LỖI -->
+        <p id="login-error" style="display: none;"></p>
+
+
+
+
         <label>Email:</label>
         <input type="email" id="loginEmail" placeholder="Nhập email">
+
+
+
 
         <label>Mật khẩu:</label>
         <input type="password" id="loginPass" placeholder="Nhập mật khẩu">
 
+
+
+
         <button onclick="dangNhap()">Đăng nhập</button>
+
+
+
 
         <p class="link" onclick="hienDangKy()">
             Bạn chưa có tài khoản? <b>Đăng ký ngay</b>
         </p>
     </div>
 
+
+
+
 </div>
+
+
+
 
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
