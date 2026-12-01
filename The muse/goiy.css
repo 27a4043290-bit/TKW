@@ -1,0 +1,394 @@
+
+/* ==========================================
+   THE MUSE - GOI Y SAN PHAM
+========================================== */
+
+:root {
+    --background: #fff7f0;
+    --navy: #0b1a33;
+    --price: #d2411e;
+    --yellow: #fdc86e;
+    --breadcrumb: #ffedcf;
+    --gray: #7a7f8a;
+    --white: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: var(--background);
+    color: var(--navy);
+    font-family: Roboto, Arial, sans-serif;
+}
+
+/* ==========================================
+   THANH ĐIỀU HƯỚNG
+========================================== */
+
+.goiy-breadcrumb {
+    width: 100%;
+    min-height: 40px;
+    box-sizing: border-box;
+    padding: 0 10%;
+    background: #ffedcf;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-family: Roboto, Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    font-style: normal;
+    color: #7a7f8a;
+}
+
+.goiy-breadcrumb a {
+    color: #7a7f8a;
+    text-decoration: none;
+    font-size: inherit;
+    font-weight: inherit;
+    transition: color 0.2s;
+}
+
+.goiy-breadcrumb a:hover {
+    color: var(--price);
+}
+
+.goiy-breadcrumb #breadcrumb-current {
+    color: #7a7f8a;
+}
+
+/* ==========================================
+   TRANG CHÍNH
+========================================== */
+
+.suggest-page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 35px 8% 70px;
+    background: #fff7f0;
+}
+
+/* ==========================================
+   TIÊU ĐỀ
+========================================== */
+
+.suggest-heading {
+    text-align: center;
+    margin: 10px auto 35px;
+}
+
+.suggest-heading h1 {
+    margin: 0 0 12px;
+    font-family: "Playfair Display", serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+.suggest-heading p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #777;
+}
+
+/* ==========================================
+   BỘ LỌC
+========================================== */
+
+.filter-section {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 25px 30px;
+    margin-bottom: 35px;
+    box-shadow: 0 2px 12px rgba(11, 26, 51, 0.06);
+}
+
+.filter-group {
+    margin-bottom: 22px;
+}
+
+.filter-group:last-child {
+    margin-bottom: 0;
+}
+
+.filter-group h3 {
+    margin: 0 0 12px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--navy);
+}
+
+.filter-options {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.filter-btn {
+    padding: 9px 17px;
+    border: 1px solid #e6dfd5;
+    border-radius: 25px;
+    background: #fff;
+    color: var(--navy);
+    font-family: Roboto, Arial, sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.filter-btn:hover {
+    border-color: var(--yellow);
+    background: #fff7e9;
+}
+
+.filter-btn.active {
+    background: #8b704c;
+    color: #fff;
+    border-color: #8b704c;
+}
+
+/* ==========================================
+   THANH SẮP XẾP
+========================================== */
+
+.products-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+#productCount {
+    margin: 0;
+    color: var(--navy);
+    font-size: 14px;
+}
+
+.sort-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sort-box label {
+    font-size: 14px;
+    color: var(--navy);
+}
+
+.sort-box select {
+    padding: 9px 12px;
+    border: 1px solid #ded7ce;
+    border-radius: 6px;
+    background: white;
+    color: var(--navy);
+    font-family: Roboto, Arial, sans-serif;
+    font-size: 13px;
+    outline: none;
+    cursor: pointer;
+}
+
+/* ==========================================
+   LƯỚI SẢN PHẨM
+========================================== */
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+}
+
+/* ==========================================
+   THẺ SẢN PHẨM
+========================================== */
+
+.product-card {
+    display: block;
+    overflow: hidden;
+    background: var(--white);
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--navy);
+    box-shadow: 0 3px 12px rgba(11, 26, 51, 0.07);
+    transition: transform 0.25s, box-shadow 0.25s;
+    cursor: pointer;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 7px 20px rgba(11, 26, 51, 0.13);
+}
+
+/* ẢNH */
+
+.product-image {
+    width: 100%;
+    height: 240px;
+    position: relative;
+    overflow: hidden;
+    background: #f4eee7;
+}
+
+.product-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.06);
+}
+
+/* NHÃN */
+
+.product-tag {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: var(--yellow);
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* THÔNG TIN */
+
+.product-info {
+    padding: 17px 16px 20px;
+}
+
+.product-name {
+    min-height: 44px;
+    margin: 0 0 10px;
+    color: var(--navy);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.product-description {
+    margin: 0 0 12px;
+    color: #777;
+    font-size: 13px;
+}
+
+.product-price {
+    margin-bottom: 15px;
+    color: var(--price);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+/* NÚT XEM CHI TIẾT */
+
+.product-detail-btn {
+    display: block;
+    width: 100%;
+    padding: 11px 8px;
+    border-radius: 6px;
+    background: var(--yellow);
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    transition: 0.2s;
+}
+
+.product-card:hover .product-detail-btn {
+    background: #f5b94e;
+}
+
+/* THÔNG BÁO KHÔNG CÓ SẢN PHẨM */
+
+.empty-message {
+    display: none;
+    padding: 50px 15px;
+    text-align: center;
+    color: #777;
+    font-size: 15px;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 1100px) {
+    .product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .product-image {
+        height: 220px;
+    }
+}
+
+@media (max-width: 768px) {
+    .suggest-page {
+        padding: 25px 5% 50px;
+    }
+
+    .suggest-heading h1 {
+        font-size: 30px;
+    }
+
+    .suggest-heading p {
+        font-size: 14px;
+    }
+
+    .filter-section {
+        padding: 20px 16px;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .product-image {
+        height: 180px;
+    }
+
+    .product-info {
+        padding: 12px;
+    }
+
+    .product-name {
+        font-size: 14px;
+    }
+
+    .product-price {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .product-image {
+        height: 145px;
+    }
+
+    .filter-btn {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+
+    .products-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

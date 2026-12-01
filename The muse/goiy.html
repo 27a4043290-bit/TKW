@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gợi ý sản phẩm - The Muse</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS HEADER DÙNG CHUNG -->
+    <link rel="stylesheet" href="header.css">
+
+    <!-- CSS TRANG GỢI Ý -->
+    <link rel="stylesheet" href="goiy.css">
+</head>
+
+<body>
+
+    <!-- HEADER DÙNG CHUNG -->
+    <div id="site-header"></div>
+
+    <!-- THANH ĐIỀU HƯỚNG -->
+    <div class="goiy-breadcrumb">
+        <a href="trangchu.html">Trang chủ</a>
+        <span>/</span>
+        <span id="breadcrumb-current">Gợi ý sản phẩm</span>
+    </div>
+
+    <!-- NỘI DUNG CHÍNH -->
+    <main class="suggest-page">
+
+        <!-- TIÊU ĐỀ -->
+        <section class="suggest-heading">
+            <h1>Gợi ý sản phẩm</h1>
+            <p>
+                Khám phá những chiếc bánh thơm ngon được The Muse
+                tuyển chọn dành riêng cho bạn.
+            </p>
+        </section>
+
+        <!-- BỘ LỌC -->
+        <section class="filter-section">
+
+            <!-- NHU CẦU -->
+            <div class="filter-group">
+                <h3>Theo nhu cầu</h3>
+
+                <div class="filter-options" id="needFilters">
+
+                    <button class="filter-btn active"
+                            data-need="all">
+                        Tất cả sản phẩm
+                    </button>
+
+                    <button class="filter-btn"
+                            data-need="bestseller">
+                        Bán chạy
+                    </button>
+
+                    <button class="filter-btn"
+                            data-need="favorite">
+                        Yêu thích
+                    </button>
+
+                    <button class="filter-btn"
+                            data-need="new">
+                        Mới
+                    </button>
+
+                </div>
+            </div>
+
+            <!-- LOẠI BÁNH -->
+            <div class="filter-group">
+                <h3>Theo loại bánh</h3>
+
+                <div class="filter-options" id="categoryFilters">
+
+                    <button class="filter-btn active"
+                            data-category="all">
+                        Tất cả
+                    </button>
+
+                    <button class="filter-btn"
+                            data-category="mousse">
+                        Mousse
+                    </button>
+
+                    <button class="filter-btn"
+                            data-category="croissant">
+                        Croissant
+                    </button>
+
+                    <button class="filter-btn"
+                            data-category="trungthu">
+                        Trung thu
+                    </button>
+
+                    <button class="filter-btn"
+                            data-category="donut">
+                        Donut
+                    </button>
+
+                </div>
+            </div>
+
+            <!-- KHOẢNG GIÁ -->
+            <div class="filter-group">
+                <h3>Theo giá</h3>
+
+                <div class="filter-options" id="priceFilters">
+
+                    <button class="filter-btn active"
+                            data-price="all">
+                        Tất cả
+                    </button>
+
+                    <button class="filter-btn"
+                            data-price="under50">
+                        Dưới 50.000đ
+                    </button>
+
+                    <button class="filter-btn"
+                            data-price="50to100">
+                        50.000đ - 100.000đ
+                    </button>
+
+                    <button class="filter-btn"
+                            data-price="100to200">
+                        100.000đ - 200.000đ
+                    </button>
+
+                </div>
+            </div>
+
+        </section>
+
+        <!-- DANH SÁCH SẢN PHẨM -->
+        <section class="products-section">
+
+            <div class="products-toolbar">
+
+                <p id="productCount">
+                    Đang hiển thị 24 sản phẩm
+                </p>
+
+                <div class="sort-box">
+                    <label for="sortProducts">Sắp xếp:</label>
+
+                    <select id="sortProducts">
+                        <option value="default">Mặc định</option>
+                        <option value="priceAsc">Giá tăng dần</option>
+                        <option value="priceDesc">Giá giảm dần</option>
+                        <option value="name">Tên A - Z</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <!-- JAVASCRIPT ĐỔ SẢN PHẨM VÀO ĐÂY -->
+            <div class="product-grid" id="productGrid"></div>
+
+            <!-- KHÔNG CÓ SẢN PHẨM -->
+            <div class="empty-message" id="emptyMessage">
+                Không tìm thấy sản phẩm phù hợp.
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- JAVASCRIPT HEADER -->
+    <script src="header.js"></script>
+
+    <!-- JAVASCRIPT TRANG GỢI Ý -->
+    <script src="goiy.js"></script>
+
+</body>
+</html>
