@@ -16,6 +16,22 @@
     <link rel="stylesheet" href="sanpham.css">
     <link rel="stylesheet" href="popup.css">
     <script src="float.js" defer></script>
+
+    <!-- Chiều cao banner tự khớp tỉ lệ ảnh (script bên dưới đặt --banner-h) để ảnh không bị cắt chữ -->
+    <style>
+        .banner-slider,
+        .banner-track,
+        .banner-slide {
+            height: var(--banner-h, 650px) !important;
+            min-height: 0 !important;
+        }
+        .banner-slide.banner-winter,
+        .banner-slide.banner-blackfriday {
+            background-size: cover !important;
+            background-position: center !important;
+            background-repeat: no-repeat !important;
+        }
+    </style>
 </head>
 <body>
     <div id="site-header"></div>
@@ -299,6 +315,42 @@
     })();
     </script>
 
+    <!-- Banner 2, 3: đo tỉ lệ ảnh thật rồi đặt chiều cao banner cho khớp → không bị cắt chữ -->
+    <script>
+    (function () {
+        const slider = document.querySelector('.banner-slider');
+        if (!slider) return;
+
+        const urls = [...document.querySelectorAll('.banner-winter, .banner-blackfriday')]
+            .map(el => {
+                const m = getComputedStyle(el).backgroundImage.match(/url\(["']?(.*?)["']?\)/);
+                return m ? m[1] : null;
+            })
+            .filter(Boolean);
+
+        let ratio = 0;                       // cao / rộng lớn nhất trong các ảnh
+        let pending = urls.length;
+
+        const apply = () => {
+            if (!ratio) return;
+            const h = Math.round(slider.clientWidth * ratio);
+            document.documentElement.style.setProperty('--banner-h', h + 'px');
+        };
+
+        urls.forEach(u => {
+            const img = new Image();
+            img.onload = () => {
+                ratio = Math.max(ratio, img.naturalHeight / img.naturalWidth);
+                if (--pending === 0) apply();
+            };
+            img.onerror = () => { pending--; };
+            img.src = u;
+        });
+
+        window.addEventListener('resize', apply);
+    })();
+    </script>
+
 
     <script>
     window.POPUP_CHAO = {
@@ -306,7 +358,7 @@
         image: 'image/popup.png',
         alt: 'Ưu đãi đặc biệt từ The Muse',
         closeArea: {x:83.8, y:15.5, size:8},
-        href: 'sanppham.html',
+        href: 'trungthu/thapcamxaxiu.html',   // bấm popup → thẳng trang chi tiết bánh Thập cẩm xá xíu
         newTab: false,
         autoClose: 10000,
         delay: 1000,
@@ -473,4 +525,3 @@
     </script>
 </body>
 </html>
-

@@ -2,11 +2,14 @@ document.addEventListener("DOMContentLoaded", function () {
     // Tránh tạo footer nhiều lần
     if (document.getElementById("footer-container") || document.querySelector(".chantrang")) return;
 
+
     const footerContainer = document.createElement("div");
     footerContainer.id = "footer-container";
 
+
     footerContainer.innerHTML = `
         <footer class="chantrang">
+
 
             <!-- THANH DANH MỤC BÁNH -->
             <nav class="danh-muc-banh" aria-label="Danh mục bánh">
@@ -22,6 +25,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         <span>BÁNH MOUSSE</span>
                     </a>
 
+
                     <a href="sanppham.html#croissant">
                         <span class="dm-icon">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -33,6 +37,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         <span>BÁNH CROISSANT</span>
                     </a>
 
+
                     <a href="sanppham.html#trungthu">
                         <span class="dm-icon">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -43,6 +48,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         </span>
                         <span>BÁNH TRUNG THU</span>
                     </a>
+
 
                     <a href="sanppham.html#donut">
                         <span class="dm-icon">
@@ -57,13 +63,16 @@ document.addEventListener("DOMContentLoaded", function () {
                 </div>
             </nav>
 
+
             <!-- NỘI DUNG FOOTER -->
             <div class="chantrang-noidung">
+
 
                 <!-- CỘT 1: GIỚI THIỆU -->
                 <div class="thuong-hieu cot-footer">
                     <h2>GIỚI THIỆU</h2>
                     <div class="footer-duong-ke"></div>
+
 
                     <span class="footer-brand-tag">The Muse Patisserie</span>
                     <p class="gioithieu">
@@ -72,15 +81,18 @@ document.addEventListener("DOMContentLoaded", function () {
                         dành cho những khoảnh khắc ngọt ngào của bạn.
                     </p>
 
+
                     <a href="gioithieu.html" class="footer-xem-them">
                         Khám phá câu chuyện The Muse <span>→</span>
                     </a>
                 </div>
 
+
                 <!-- CỘT 2: LIÊN KẾT -->
                 <div class="lien-ket-nhanh cot-footer">
                     <h2>LIÊN KẾT</h2>
                     <div class="footer-duong-ke"></div>
+
 
                     <ul class="danhsach">
                         <li><a href="gioithieu.html">Giới thiệu</a></li>
@@ -90,13 +102,16 @@ document.addEventListener("DOMContentLoaded", function () {
                         <li><a href="chinhsach.html">Chính sách vận chuyển &amp; giao nhận</a></li>
                         <li><a href="chinhsach.html">Chính sách đổi trả &amp; khiếu nại</a></li>
                         <li><a href="tk-theo-yc.html">Thiết kế bánh theo yêu cầu</a></li>
+                        <li><a href="goiy.html">Gợi ý sản phẩm</a></li>
                     </ul>
                 </div>
+
 
                 <!-- CỘT 3: THÔNG TIN LIÊN HỆ -->
                 <div class="lienhe cot-footer" id="lienhe">
                     <h2>LIÊN HỆ VỚI CHÚNG TÔI</h2>
                     <div class="footer-duong-ke"></div>
+
 
                     <div class="thong-tin-lienhe">
                         <p>
@@ -109,6 +124,7 @@ document.addEventListener("DOMContentLoaded", function () {
                             <a href="lienhe.html">12 Chùa Bộc, P. Kim Liên, Đống Đa, Hà Nội</a>
                         </p>
 
+
                         <p>
                             <span class="icon-lienhe">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -117,6 +133,7 @@ document.addEventListener("DOMContentLoaded", function () {
                             </span>
                             <a href="tel:0826590133">0826590133</a>
                         </p>
+
 
                         <p>
                             <span class="icon-lienhe">
@@ -127,6 +144,7 @@ document.addEventListener("DOMContentLoaded", function () {
                             </span>
                             <a href="mailto:themusetkw@gmail.com">themusetkw@gmail.com</a>
                         </p>
+
 
                         <p>
                             <span class="icon-lienhe">
@@ -140,22 +158,28 @@ document.addEventListener("DOMContentLoaded", function () {
                     </div>
                 </div>
 
+
             </div>
+
 
             <!-- THANH BẢN QUYỀN -->
             <div class="ban-quyen">
                 <p>Copyright © 2026 <strong>The Muse Patisserie</strong>. Ngọt ngào hơn mỗi ngày ♡</p>
             </div>
 
+
         </footer>
     `;
+
 
     document.body.appendChild(footerContainer);
 });document.addEventListener("DOMContentLoaded", function () {
     if (document.getElementById("footer-container") || document.querySelector(".chantrang")) return;
 
+
     const footerContainer = document.createElement("div");
     footerContainer.id = "footer-container";
+
 
     footerContainer.innerHTML = `
         <footer class="chantrang">
@@ -172,6 +196,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         <span>BÁNH MOUSSE</span>
                     </a>
 
+
                     <a href="sanppham.html#croissant">
                         <span class="dm-icon">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -183,6 +208,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         <span>BÁNH CROISSANT</span>
                     </a>
 
+
                     <a href="sanppham.html#trungthu">
                         <span class="dm-icon">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -193,6 +219,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         </span>
                         <span>BÁNH TRUNG THU</span>
                     </a>
+
 
                     <a href="sanppham.html#donut">
                         <span class="dm-icon">
@@ -207,10 +234,12 @@ document.addEventListener("DOMContentLoaded", function () {
                 </div>
             </nav>
 
+
             <div class="chantrang-noidung">
                 <div class="thuong-hieu cot-footer">
                     <h2>GIỚI THIỆU</h2>
                     <div class="footer-duong-ke"></div>
+
 
                     <span class="footer-brand-tag">The Muse Patisserie</span>
                     <p class="gioithieu">
@@ -219,14 +248,17 @@ document.addEventListener("DOMContentLoaded", function () {
                         dành cho những khoảnh khắc ngọt ngào của bạn.
                     </p>
 
+
                     <a href="gioithieu.html" class="footer-xem-them">
                         Khám phá câu chuyện The Muse <span>→</span>
                     </a>
                 </div>
 
+
                 <div class="lien-ket-nhanh cot-footer">
                     <h2>LIÊN KẾT</h2>
                     <div class="footer-duong-ke"></div>
+
 
                     <ul class="danhsach">
                         <li><a href="gioithieu.html">Giới thiệu</a></li>
@@ -239,9 +271,11 @@ document.addEventListener("DOMContentLoaded", function () {
                     </ul>
                 </div>
 
+
                 <div class="lienhe cot-footer" id="lienhe">
                     <h2>LIÊN HỆ VỚI CHÚNG TÔI</h2>
                     <div class="footer-duong-ke"></div>
+
 
                     <div class="thong-tin-lienhe">
                         <p>
@@ -254,6 +288,7 @@ document.addEventListener("DOMContentLoaded", function () {
                             <a href="lienhe.html">12 Chùa Bộc, P. Kim Liên, Đống Đa, Hà Nội</a>
                         </p>
 
+
                         <p>
                             <span class="icon-lienhe">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -262,6 +297,7 @@ document.addEventListener("DOMContentLoaded", function () {
                             </span>
                             <a href="tel:0826590133">0826590133</a>
                         </p>
+
 
                         <p>
                             <span class="icon-lienhe">
@@ -272,6 +308,7 @@ document.addEventListener("DOMContentLoaded", function () {
                             </span>
                             <a href="mailto:themusetkw@gmail.com">themusetkw@gmail.com</a>
                         </p>
+
 
                         <p>
                             <span class="icon-lienhe">
@@ -286,11 +323,14 @@ document.addEventListener("DOMContentLoaded", function () {
                 </div>
             </div>
 
+
             <div class="ban-quyen">
                 <p>Copyright © 2026 <strong>The Muse Patisserie</strong>. Ngọt ngào hơn mỗi ngày ♡</p>
             </div>
         </footer>
     `;
 
+
     document.body.appendChild(footerContainer);
 });
+

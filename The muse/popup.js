@@ -9,7 +9,7 @@
     image:  'image/popup.png',     // ĐƯỜNG DẪN ẢNH thiết kế popup
     alt:    'Ưu đãi từ The Muse',   // mô tả ảnh
     closeArea: {x:83.8, y:15.5, size:8},  // vị trí nút × trong ảnh Sale 30% (đổi/ xóa thành null nếu ảnh khác) — nếu ẢNH CỦA BẠN ĐÃ CÓ SẴN NÚT ×: đặt vị trí nút đó (tính bằng %) để bấm vào nút trong ảnh là đóng. VD: {x:83.8, y:15.5, size:8}
-    href:   'sanppham.html#trungthu',     // link khi bấm vào ảnh/nút (để trống = không bấm được). VD: 'thiet-ke-theo-yeu-cau.html'
+    href:   'sanppham.html#trungthu', // link khi bấm vào ảnh/nút (để trống = không bấm được). Hiện trỏ thẳng tới bánh Thập cẩm xá xíu; muốn bánh khác thì đổi tên file, VD: 'trungthu/buoihong.html'
     newTab: false,                  // true = mở link ở tab mới
     title:  'Ưu đãi chào bạn mới',  // (chỉ kiểu 'card')
     text:   'Giảm 10% cho đơn bánh thiết kế riêng đầu tiên.',   // (chỉ kiểu 'card')
@@ -82,7 +82,6 @@
       box.appendChild(link(img));
     }
     box.addEventListener('click', e => { if (e.target.closest('a')) close(); });   // bấm vào ảnh/nút: đóng popup rồi chuyển đến link
-overlay.appendChild(box);
     overlay.appendChild(box);
     document.body.appendChild(overlay);
     overlay.addEventListener('mousedown', e => { if (e.target === overlay) close(); });   // bấm ra ngoài thì đóng
@@ -137,4 +136,3 @@ overlay.appendChild(box);
   function start() { if (!seenAlready()) setTimeout(open, C.delay); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
-

@@ -8,6 +8,7 @@
     <!-- CSS: header trước, trang thanh toán sau -->
     <link rel="stylesheet" href="header.css">
     <link rel="stylesheet" href="thanhtoan.css">
+    <link rel="stylesheet" href="footer.css">
     <script src="float.js" defer></script>
 </head>
 
@@ -161,22 +162,6 @@
                 <button class="btn order" id="place" type="button">Đặt hàng</button>
                 <div class="msg" id="msg" role="status"></div>
             </div>
-
-            <div class="coupon">
-                <input type="text" id="code" placeholder="Nhập mã giảm giá">
-                <button class="btn" id="apply" type="button">Áp dụng</button>
-            </div>
-
-            <div class="sum">
-    <div><span>Tạm tính</span><b id="sub"></b></div>
-    <div><span>Giao hàng</span><span id="ship"></span></div>
-    <div class="total"><span>Tổng</span><span id="tot"></span></div>
-</div>
-
-            <button class="btn order" id="place" type="button">Đặt hàng</button>
-            <div class="msg" id="msg" role="status"></div>
-        </div>
-
     </div>
 </div>
     <!-- Hộp thông báo đặt hàng thành công -->
@@ -201,5 +186,6 @@
 </main>
 <script src="hang.js"></script>
 <script src="thanhtoan.js"></script>
+<script src="footer.js"></script>
 </body>
 </html>

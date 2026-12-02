@@ -1,6 +1,3 @@
-
-
-
 :root {
   --muse-cream: #FFF8F1;
   --muse-peach: #FFEFD9;
@@ -449,37 +446,31 @@ body {
   }
 }
 /* ===================================================
-1. THANH ĐƯỜNG DẪN
+   THANH ĐƯỜNG DẪN (giống trang sản phẩm)
    =================================================== */
 .breadcrumb {
-  background: var(--sp-bar, #ffedcf);
-  padding: calc(18px + var(--sp-header-h)) 5vw 18px;
-  font-family: var(--sp-font);
+  background: var(--bar, var(--muse-peach));
+  padding: 18px 5vw;
   font-size: 15px;
-  color: var(--sp-muted);
+  line-height: normal;
+  color: var(--muted, var(--muse-muted));
 }
 
-
 .breadcrumb-inner {
-  /* Xóa max-width: 1200px và margin: 0 auto để chữ canh lề trái 5vw giống trang sản phẩm */
   display: flex;
   align-items: center;
 }
 
-
-.breadcrumb-inner a {
+.breadcrumb a {
   color: inherit;
   text-decoration: none;
   transition: color 0.2s;
 }
 
-
-.breadcrumb-inner a:hover {
-  color: var(--sp-red);
+.breadcrumb a:hover {
+  color: var(--price, var(--muse-orange));
 }
 
-
-.breadcrumb-inner span {
+.breadcrumb span {
   margin: 0 8px;
 }
-

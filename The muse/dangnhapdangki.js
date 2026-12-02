@@ -1,3 +1,5 @@
+// Tên file trang tài khoản
+var TAIKHOAN_URL = "taikhoan.html";
 
 
 function hienDangNhap() {
@@ -173,7 +175,10 @@ function dangNhap() {
         }
 
 
-        window.location.href = "donhang.html";
+        // ĐÁNH DẤU ĐÃ ĐĂNG NHẬP — các trang khác (tài khoản, thanh toán...) đọc cờ này
+        localStorage.setItem("daDangNhap", "true");
+
+        window.location.href = TAIKHOAN_URL;
 
 
     } else {
@@ -285,8 +290,3 @@ document.addEventListener("DOMContentLoaded", function() {
 
 
 window.addEventListener("hashchange", theoLienKet);
-
-
-
-
-

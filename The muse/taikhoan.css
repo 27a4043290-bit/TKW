@@ -36,26 +36,9 @@ ul{list-style:none}
 .ic.xs{width:13px;height:13px}
 .ic.xl-ic{width:46px;height:46px;color:#ec7a4c;stroke-width:1.5}
 
-/* Header */
-.topbar{display:flex;align-items:center;gap:32px;padding:18px 44px}
-.logo{display:flex;flex-direction:column;align-items:center;line-height:1;color:var(--brand-dark)}
-.logo span{font-family:'Dancing Script',cursive;font-size:38px;font-weight:600}
-.logo small{font-size:9px;letter-spacing:.35em;margin-top:2px;padding-left:.35em}
-.nav{display:flex;gap:30px;margin:0 auto;font-size:14.5px;font-weight:500}
-.nav a{display:flex;align-items:center;gap:6px;padding:6px 0;position:relative}
-.nav a.active{font-weight:700}
-.nav a:hover{color:var(--brand)}
-.actions{display:flex;align-items:center;gap:18px}
-.icon-btn{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;position:relative}
-.icon-btn:hover{background:var(--peach-soft)}
-.icon-btn .ic{width:26px;height:26px}
-.avatar-btn{width:46px;height:46px;border-radius:50%;background:var(--peach);color:var(--brand-dark);display:grid;place-items:center}
-.avatar-btn .ic{width:24px;height:24px}
-.badge{position:absolute;top:-4px;right:-6px;min-width:20px;height:20px;border-radius:10px;background:#d96a1f;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 5px}
-
 /* Layout */
 .page{max-width:1344px;margin:0 auto;padding:0 28px 48px}
-.breadcrumb{display:flex;align-items:center;gap:8px;background:var(--crumb);padding:10px 16px;border-radius:12px;font-size:13px;color:#5d3a26;margin-bottom:22px;border:1px solid #f6dcc0}
+.breadcrumb{display:flex;align-items:center;gap:8px;width:100%;background:var(--bar);padding:18px 5vw;font-size:15px;line-height:normal;color:var(--muted)}
 .layout{display:grid;grid-template-columns:257px 1fr;gap:28px;align-items:start}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}
 .muted{color:var(--muted)}
@@ -162,11 +145,6 @@ ul{list-style:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* Responsive */
-@media (max-width:1100px){
-  .topbar{padding:14px 20px;gap:16px;flex-wrap:wrap}
-  .nav{order:3;width:100%;margin:0;overflow-x:auto;gap:22px;padding-bottom:4px}
-  .actions{margin-left:auto}
-}
 @media (max-width:900px){
   .layout{grid-template-columns:1fr}
   .hero{flex-direction:column;align-items:flex-start;gap:20px;padding:28px 24px}
@@ -207,15 +185,15 @@ body {
 /* Thanh đường dẫn */
 .breadcrumb {
     background: var(--bar) !important;
-    color: var(--ink);
+    color: var(--muted);
 }
 
 .breadcrumb a {
-    color: #7A7F8A;
+    color: inherit;
 }
 
 .breadcrumb a:hover {
-    color: var(--accent-dark);
+    color: var(--price, var(--accent-dark));
 }
 
 /* Các khung nội dung */
@@ -415,3 +393,6 @@ textarea,
 select {
   font-family: Roboto, Arial, sans-serif;
 }
+
+/* Khoảng cách giữa thanh breadcrumb và khung sidebar + khung hồ sơ (không đụng tới .breadcrumb) */
+body main.page .layout{padding-top:32px !important}

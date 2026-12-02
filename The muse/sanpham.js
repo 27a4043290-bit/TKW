@@ -4,12 +4,12 @@
    Mỗi size có giá riêng; giá size 20 cm bên dưới là SỐ MẪU, bạn sửa lại giá thật. */
 const categories = [
   { key:"mousse",   name:"Bánh Mousse",    items:[
-    {id:"chocoflan",  name:"ChocoFlan",         price:55000, sizes:[{label:"20 cm",price:75000},{label:"16 cm",price:55000}], img:"https://the350f.com/wp-content/uploads/2026/04/ChocoFlan-CT-2.jpg",  hot:true, isNew:true},
-    {id:"tiramisu",   name:"Tiramisu",          price:60000, sizes:[{label:"20 cm",price:80000},{label:"16 cm",price:60000}], img:"https://the350f.com/wp-content/uploads/2025/05/ChiTietTiramisu-1.jpg" },
-    {id:"mousse-dua-luoi", name:"Mousse Dưa lưới", price:65000, sizes:[{label:"20 cm",price:85000},{label:"16 cm",price:65000}], img:"https://the350f.com/wp-content/uploads/2025/05/CT-Dua-1.jpg", hot:true, isNew:true},
-    {id:"mousse-dau", name:"Mousse Dâu", price:65000, sizes:[{label:"20 cm",price:85000},{label:"16 cm",price:65000}], img:"https://the350f.com/wp-content/uploads/2025/05/CT-Dau-4.jpg" },
-    {id:"mousse-tra-nhan", name:"Mousse Trà Nhãn", price:65000, sizes:[{label:"20 cm",price:85000},{label:"16 cm",price:65000}], img:"https://the350f.com/wp-content/uploads/2026/07/Tra-nhan-2026-2.jpg", hot:true, isNew:true},
-    {id:"mousse-xoai", name:"Mousse Xoài", price:60000, sizes:[{label:"20 cm",price:80000},{label:"16 cm",price:60000}], img:"https://the350f.com/wp-content/uploads/2025/05/Ban-sao-cua-_IMG2338-copy.jpg", hot:true }
+    {id:"chocoflan",  name:"ChocoFlan",         price:120000, sizes:[{label:"20 cm",price:150000},{label:"16 cm",price:120000}], img:"https://the350f.com/wp-content/uploads/2026/04/ChocoFlan-CT-2.jpg",  hot:true, isNew:true},
+    {id:"tiramisu",   name:"Tiramisu",          price:120000, sizes:[{label:"20 cm",price:150000},{label:"16 cm",price:120000}], img:"https://the350f.com/wp-content/uploads/2025/05/ChiTietTiramisu-1.jpg" },
+    {id:"mousse-dua-luoi", name:"Mousse Dưa lưới", price:120000, sizes:[{label:"20 cm",price:150000},{label:"16 cm",price:120000}], img:"https://the350f.com/wp-content/uploads/2025/05/CT-Dua-1.jpg", hot:true, isNew:true},
+    {id:"mousse-dau", name:"Mousse Dâu", price:120000, sizes:[{label:"20 cm",price:150000},{label:"16 cm",price:120000}], img:"https://the350f.com/wp-content/uploads/2025/05/CT-Dau-4.jpg" },
+    {id:"mousse-tra-nhan", name:"Mousse Trà Nhãn", price:120000, sizes:[{label:"20 cm",price:150000},{label:"16 cm",price:120000}], img:"https://the350f.com/wp-content/uploads/2026/07/Tra-nhan-2026-2.jpg", hot:true, isNew:true},
+    {id:"mousse-xoai", name:"Mousse Xoài", price:120000, sizes:[{label:"20 cm",price:150000},{label:"16 cm",price:120000}], img:"https://the350f.com/wp-content/uploads/2025/05/Ban-sao-cua-_IMG2338-copy.jpg", hot:true }
   ]},
   { key:"croissant", name:"Bánh Croissant", items:[
     {id:"croissant-xoan-oc",     name:"Croissant xoắn ốc nhân hạt dẻ cười",       price:35000, img:"https://cdn.prod.website-files.com/649249d29a20bd6bc3deac48/6a46975f52af1711c7dc1600_3700000836_Pistachio%20Spiral%20Croissant-p-1080.png", hot:true, isNew:true},
@@ -124,18 +124,29 @@ function scrollToCategory() {
 
 
     if (target) {
-        target.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-        });
+        // Nhảy thẳng (không "smooth"): cuộn mượt quãng dài bị lệch/đứng giữa chừng
+        // khi ảnh lazy-load và header chèn vào làm trang đổi chiều cao.
+        target.scrollIntoView({ behavior: "auto", block: "start" });
     }
 }
 
 
-// Đợi trình duyệt hoàn tất việc tạo danh mục
+// Cuộn ngay khi trang dựng xong, rồi cuộn lại vài lần cho tới khi bố cục ổn định
+// (header nạp bằng header.js, ảnh tải dần...). Khách vừa tự cuộn/bấm phím thì dừng lại.
+let userMoved = false;
+["wheel", "touchstart", "keydown", "mousedown"].forEach(ev =>
+    addEventListener(ev, () => { userMoved = true; }, { once: true, passive: true })
+);
+const goCategory = () => { if (!userMoved) scrollToCategory(); };
+
+goCategory();
 window.addEventListener("load", () => {
-    setTimeout(scrollToCategory, 150);
+    goCategory();
+    setTimeout(goCategory, 400);
+    setTimeout(goCategory, 1200);
 });
+// Bấm sang mục khác khi đang ở trang (đổi #hash) cũng cuộn tới
+window.addEventListener("hashchange", () => { userMoved = false; goCategory(); });
 
 
 /* ===== 9. Menu trái sáng theo mục đang cuộn tới ===== */
@@ -227,5 +238,3 @@ document.addEventListener("click", e => {
 document.addEventListener("keydown", e => { if (e.key === "Escape"){ closeDrawer(); document.querySelectorAll(".card.choosing").forEach(c => c.classList.remove("choosing")); } });
 document.querySelectorAll(".card").forEach(c => c.addEventListener("mouseleave", () => c.classList.remove("choosing")));
 renderDrawer();
-
-

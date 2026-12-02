@@ -7,6 +7,12 @@
 (() => {
   'use strict';
 
+  // KIỂM TRA ĐĂNG NHẬP NGAY ĐẦU FILE: chưa đăng nhập thì chuyển đi và dừng, không chạy tiếp
+  if (localStorage.getItem('daDangNhap') !== 'true') {
+    window.location.replace('dangnhap&dangki.html#dang-nhap');
+    return;
+  }
+
   const $ = (selector, root = document) =>
     root.querySelector(selector);
 
@@ -615,19 +621,6 @@ function dangXuat() {
       reader.readAsDataURL(file);
     });
   }
-  // KIỂM TRA TRẠNG THÁI ĐĂNG NHẬP
-if (localStorage.getItem('daDangNhap') !== 'true') {
-  window.location.replace('dangnhap&dangki.html#dang-nhap');
-}
-
-// HÀM ĐĂNG XUẤT
-function dangXuat() {
-  // Xóa trạng thái đăng nhập
-  localStorage.removeItem('daDangNhap');
-
-  // Chuyển về trang đăng nhập
-  window.location.replace('dangnhap&dangki.html#dang-nhap');
-}
 
   // ĐỒNG BỘ DỮ LIỆU KHI QUAY LẠI TRANG HOẶC TAB KHÁC THAY ĐỔI
   const syncAll = () => {
@@ -649,4 +642,3 @@ function dangXuat() {
 
   window.addEventListener('pageshow', syncAll);
 })();
-

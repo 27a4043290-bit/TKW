@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -19,11 +17,10 @@
   <link rel="stylesheet" href="header.css">
   <link rel="stylesheet" href="footer.css">
   <link rel="stylesheet" href="uudai.css">
- 
 
-</head>
-<script src="header.js" defer></script>
+  <script src="header.js" defer></script>
   <script src="uudai.js" defer></script>
+</head>
 
 <body>
 
@@ -31,15 +28,14 @@
   <div id="site-header"></div>
 
 
-  <main class="promo-page">
-
-
-    <!-- Thanh điều hướng -->
-    <div class="promo-breadcrumb">
-      <a href="trangchu.html">Trang chủ</a>
-      <span>/</span>
-      <span>Ưu đãi</span>
+  <!-- Thanh điều hướng (nằm ngoài .promo-page để chạy hết chiều ngang như các trang khác) -->
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <div class="breadcrumb-inner">
+      <a href="trangchu.html">Trang chủ</a><span>/</span>Ưu đãi
     </div>
+  </nav>
+
+  <main class="promo-page">
 
 
     <!-- Banner -->
@@ -338,6 +334,3 @@
 
 </body>
 </html>
-
-
-
