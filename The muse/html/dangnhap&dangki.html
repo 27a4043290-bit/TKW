@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Muse - Đăng ký &amp; Đăng nhập</title>
+
+    <link rel="stylesheet" href="../css/dangnhapdangki.css">
+    <link rel="stylesheet" href="../css/header.css">
+    <link rel="stylesheet" href="../css/footer.css">
+    <script src="../js/float.js" defer></script>
+
+</head>
+<body>
+
+
+<div id="site-header"></div>
+<script src="../js/header.js"></script>
+
+<!-- THANH ĐIỀU HƯỚNG -->
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="trangchu.html">Trang chủ</a><span>/</span><span id="breadcrumb-current" style="margin:0">Đăng nhập &amp; Đăng ký</span>
+</nav>
+
+
+<div class="container">
+
+
+    <!-- ĐĂNG KÝ -->
+    <div id="register">
+        <h1>Đăng ký</h1>
+
+        <p id="register-error" style="display: none; color: var(--err); font-size: 17px; margin: 0 0 20px;"></p>
+
+
+        <label>Họ tên *</label>
+        <input type="text" id="ten" placeholder="Nhập họ tên">
+
+
+
+        <label>Email *</label>
+        <input type="email" id="email" placeholder="Nhập email">
+
+
+        <label>Số điện thoại *</label>
+        <input type="text" id="phone" placeholder="Nhập số điện thoại">
+
+
+        <label>Mật khẩu *</label>
+        <input type="password" id="pass" placeholder="Nhập mật khẩu">
+
+
+        <label>Nhập lại mật khẩu *</label>
+        <input type="password" id="repass" placeholder="Nhập lại mật khẩu">
+
+
+        <button onclick="dangKy()">Đăng ký</button>
+
+
+        <p class="link" onclick="hienDangNhap()">
+            Đã có tài khoản? <b>Đăng nhập</b>
+        </p>
+    </div>
+
+
+    <!-- ĐĂNG NHẬP -->
+    <div id="login" class="hidden">
+        <h1>Đăng nhập</h1>
+
+
+        <!-- THÔNG BÁO THÀNH CÔNG -->
+        <p id="login-success" style="display: none;"></p>
+
+
+        <!-- THÔNG BÁO LỖI -->
+        <p id="login-error" style="display: none;"></p>
+
+
+        <label>Email *</label>
+        <input type="email" id="loginEmail" placeholder="Nhập email">
+
+
+        <label>Mật khẩu *</label>
+        <input type="password" id="loginPass" placeholder="Nhập mật khẩu">
+
+
+        <!-- GHI NHỚ MẬT KHẨU -->
+        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+            <input type="checkbox" id="rememberPassword" style="width: auto; margin: 0;">
+            Ghi nhớ mật khẩu
+        </label>
+
+
+        <p class="link" onclick="hienQuenMatKhau()">
+            <b>Quên mật khẩu?</b>
+        </p>
+
+        <button onclick="dangNhap()">Đăng nhập</button>
+
+
+        <p class="link" onclick="hienDangKy()">
+            Bạn chưa có tài khoản? <b>Đăng ký ngay</b>
+        </p>
+    </div>
+
+    <!-- QUÊN MẬT KHẨU -->
+    <div id="forgot" class="hidden">
+        <h1>Quên mật khẩu</h1>
+
+
+        <p id="forgot-error" style="display: none; color: var(--err); font-size: 17px; margin: 0 0 20px;"></p>
+        <p id="forgot-success" style="display: none; color: var(--ok); font-size: 17px; margin: 0 0 20px;"></p>
+
+
+        <label>Email đã đăng ký *</label>
+        <input type="email" id="forgotEmail" placeholder="Nhập email">
+
+
+        <label>Mật khẩu mới *</label>
+        <input type="password" id="newPass" placeholder="Nhập mật khẩu mới">
+
+
+        <label>Nhập lại mật khẩu mới *</label>
+        <input type="password" id="newRepass" placeholder="Nhập lại mật khẩu mới">
+
+
+        <button onclick="doiMatKhau()">Đổi mật khẩu</button>
+
+
+        <p class="link" onclick="hienDangNhap()">
+            Quay lại <b>Đăng nhập</b>
+        </p>
+    </div>
+</div>
+
+<script src="../js/footer.js"></script>
+<script src="../js/dangnhapdangki.js"></script>
+
+</body>
+</html>

@@ -1,184 +1,416 @@
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-
-<link rel="stylesheet" href="../banh.css">
-
-
-<!-- SỬA TÊN WEB -->
-
-
-
 <title>Vải Thiều Thanh Long Đỏ - Moon cake</title>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&display=swap"
-rel="stylesheet">
- 
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;500;700;800&display=swap" rel="stylesheet">
+
 <!-- CSS -->
-<link rel="stylesheet"
-href="../header.css"> 
-<link rel="stylesheet"
-href="../banh.css">
- 
+<link rel="stylesheet" href="../css/header.css">
+<link rel="stylesheet" href="../css/banh.css">
+
 <!-- JavaScript -->
-<script src="../float.js"
-defer></script>
-<script src="../header.js"
-defer></script> 
-
-
+<script src="../js/float.js" defer></script>
+<script src="../js/header.js" defer></script>
 </head>
 
 <body>
 
-<!-- CHI TIẾT BÁNH -->
-<div class="product">
-    
+<!-- HEADER -->
+<div id="site-header"></div>
 
+<!-- BREADCRUMB -->
+<nav class="breadcrumb" aria-label="Đường dẫn">
+    <div class="breadcrumb-inner">
+        <a href="../html/trangchu.html">Trang chủ</a>
+        <span>/</span>
+        <a href="../html/sanppham.html">Sản phẩm</a>
+        <span>/</span>
+        <a href="../html/sanpham.html">Bánh trung thu</a>
+        <span>/</span>
+        <span>Vải Thiều Thanh Long Đỏ</span>
+    </div>
+</nav>
 
-    <!-- SỬA ẢNH BÁNH -->
+<!-- CHI TIẾT SẢN PHẨ -->
+<div class="product" data-id="vaithieuthanhlongdo">
 
-
-
-    <img class="main-img" src="https://www.the350f.com/wp-content/uploads/2026/08/TT26-Vai-Thieu-Thanh-Long-2-1-scaled.jpg" alt="Kem bánh quy vani ">
-
-
-
-
-
-
-      <!-- SỬA TÊN BÁNH, GIÁ TIỀN , MÔ TẢ SẢN PHẨM -->
-
-
-
+    <img class="main-img"
+         src="https://www.the350f.com/wp-content/uploads/2026/08/TT26-Vai-Thieu-Thanh-Long-2-1-scaled.jpg"
+         alt="Bánh trung thu Vải Thiều Thanh Long Đỏ">
 
     <div class="info">
-        <h1>Vải Thiều Thanh Long Đỏ </h1>
-        <p class="price" id="price">105,000 VND</p>
-        
 
-        <p>
-           Lấy cảm hứng từ những loại nông sản bản địa đặc trưng: hạt sen, vải thiều và thanh long đỏ kết hợp với nhiều nguyên liệu nhập khẩu thượng hạng, toàn bộ đều được tuyển chọn khắt khe nhằm giữ trọn hương vị tự nhiên của từng nguyên liệu. Trên nền nhân hạt sen mịn bùi, hương thơm dịu ngọt của vải thiều hòa quyện cùng phần nhân thanh long đỏ và mật ong, tạo nên tổng thể thanh thoát trong lớp vỏ bánh đậu trắng mềm mịn. 
+        <div class="product-tags">
+            <span class="tag-hot">Hot</span>
+            <span class="tag-new">Mới</span>
+        </div>
+
+        <h1>Vải Thiều Thanh Long Đỏ</h1>
+
+        <div class="price-box">
+            <span class="price-new" id="price"></span>
+            <span class="price-old an" id="priceOld"></span>
+            <span class="badge-sale an" id="badgeSale"></span>
+        </div>
+
+        <h3 class="ingredients">
+            Nhân hạt sen, vải thiều, thanh long đỏ và mật ong
+            trong lớp vỏ bánh đậu trắng mềm mịn.
+        </h3>
+
+        <p class="desc">
+            Lấy cảm hứng từ những loại nông sản bản địa đặc trưng:
+            hạt sen, vải thiều và thanh long đỏ kết hợp với nhiều
+            nguyên liệu nhập khẩu thượng hạng, toàn bộ đều được
+            tuyển chọn khắt khe nhằm giữ trọn hương vị tự nhiên
+            của từng nguyên liệu. Trên nền nhân hạt sen mịn bùi,
+            hương thơm dịu ngọt của vải thiều hòa quyện cùng phần
+            nhân thanh long đỏ và mật ong, tạo nên tổng thể thanh
+            thoát trong lớp vỏ bánh đậu trắng mềm mịn.
         </p>
 
+        <!-- CHỌN SIZE -->
+        <div class="size-row">
+            <label for="size">Size</label>
 
+            <select id="size" onchange="doiGia()">
+                <option value="105000">150g</option>
+                <option value="165000" selected>250g</option>
+            </select>
+        </div>
 
+        <!-- KHUNG MUA HÀNG -->
+        <div class="buy-box">
 
+            <div class="buy-row">
 
+                <div class="qty">
+                    <button type="button"
+                            onclick="doiSL(-1)"
+                            aria-label="Giảm số lượng">−</button>
 
+                    <span id="sl">1</span>
 
-        <!-- SỬA SIZE BÁNH, GIÁ TIỀN TỪNG SIZE -->
+                    <button type="button"
+                            onclick="doiSL(1)"
+                            aria-label="Tăng số lượng">+</button>
+                </div>
 
+                <button type="button"
+                        class="btn btn-cart"
+                        onclick="mua()">
+                    Thêm vào giỏ hàng
+                </button>
 
+            </div>
 
+            <div class="buy-row">
+                <button type="button"
+                        class="btn btn-now"
+                        onclick="muaNgay()">
+                    Mua ngay <span aria-hidden="true">→</span>
+                </button>
+            </div>
 
-        <p>Size:
-    <select id="size" onchange="doiGia()">
-        <option value="105000">150g</option>
-        <option value="175000" selected>250g</option>
-    </select>
-</p>
-
-
-        <p>Số lượng:
-            <button onclick="doiSL(-1)">−</button>
-            <span id="sl">1</span>
-            <button onclick="doiSL(1)">+</button>
-        </p>
-
-        <button class="buy" onclick="mua()">Thêm vào giỏ hàng</button>
-        <button class="buy" onclick="muaNgay()">Mua ngay</button>
-
+        </div>
     </div>
 </div>
 
-<!-- THÔNG TIN BÁNH -->
+<!-- MÔ TẢ VÀ BÌNH LUẬN -->
+<section class="review-section">
 
+    <div class="review-tabs">
 
+        <button class="review-tab active"
+                onclick="chuyenTab('description', this)">
+            MÔ TẢ CHUNG
+        </button>
 
+        <button class="review-tab"
+                onclick="chuyenTab('comments', this)">
+            BÌNH LUẬN
+        </button>
 
-<!-- SỬA MÔ TẢ SẢN PHẨM -->
+    </div>
 
+    <!-- NỘI DUNG MÔ TẢ -->
+    <div class="review-panel active" id="description">
 
+        <div class="details-card">
 
+            <p>
+                Bánh trung thu Vải Thiều Thanh Long Đỏ là sự sáng tạo
+                đầy tinh tế từ những nông sản bản địa đặc trưng, kết
+                hợp hoàn hảo giữa vị ngọt thanh của vải thiều, thanh
+                long đỏ và mật ong cùng lớp vỏ bánh đậu trắng mềm mịn.
+            </p>
 
-<div class="details">
-    <h2>Mô tả sản phẩm</h2>
-    <p>Bánh trung thu Vải Thiều Thanh Long Đỏ là sự sáng tạo đầy tinh tế từ những nông sản bản địa đặc trưng, kết hợp hoàn hảo giữa vị ngọt thanh của vải thiều, thanh long đỏ và mật ong cùng lớp vỏ bánh đậu trắng mềm mịn.</p>
+            <h3>Cấu trúc bánh:</h3>
 
-    <h3>Cấu trúc bánh:</h3>
-    <ul>
-        <li>Bánh sở hữu lớp vỏ bánh đậu trắng mềm mịn, thanh thoát, ôm trọn phần nhân tròn đầy bên trong.</li>
-        <li>Lớp nhân hạt sen mịn bùi béo nhẹ làm nền hương vị, được tuyển chọn khắt khe cùng các nguyên liệu nhập khẩu thượng hạng.</li>
-        <li>Hương thơm dịu ngọt của vải thiều hòa quyện tinh tế cùng phần nhân thanh long đỏ tươi mát và mật ong ngọt ngào, tạo nên tổng thể hương vị vô cùng thanh thoát.</li>
-    </ul>
+            <ul>
+                <li>
+                    Bánh sở hữu lớp vỏ bánh đậu trắng mềm mịn,
+                    thanh thoát, ôm trọn phần nhân tròn đầy bên trong.
+                </li>
 
+                <li>
+                    Lớp nhân hạt sen mịn bùi béo nhẹ làm nền hương
+                    vị, được tuyển chọn khắt khe cùng các nguyên liệu
+                    nhập khẩu thượng hạng.
+                </li>
 
+                <li>
+                    Hương thơm dịu ngọt của vải thiều hòa quyện tinh
+                    tế cùng phần nhân thanh long đỏ tươi mát và mật
+                    ong ngọt ngào, tạo nên tổng thể hương vị vô cùng
+                    thanh thoát.
+                </li>
+            </ul>
 
+            <h3>Hướng dẫn sử dụng:</h3>
 
-<!-- SỬA HƯỚNG DẪN SỬ DỤNG -->
+            <ul>
+                <li>
+                    Nên bảo quản bánh ở nơi khô ráo, thoáng mát,
+                    tránh ánh nắng trực tiếp hoặc lưu trữ trong ngăn
+                    mát tủ lạnh nếu đã cắt ra.
+                </li>
 
+                <li>
+                    Sử dụng ngon nhất trước hạn sử dụng in trên bao
+                    bì; sau khi mở gói, nên dùng hết trong vòng
+                    1-2 ngày để đảm bảo hương vị tươi ngon.
+                </li>
 
+                <li>
+                    Bánh sẽ tuyệt vời hơn khi thưởng thức cùng một
+                    ngụm trà xanh hoặc trà ô long ấm nóng để cân
+                    bằng vị giác trong đêm rằm Trung thu.
+                </li>
+            </ul>
 
+        </div>
+    </div>
 
+    <!-- NỘI DUNG BÌNH LUẬN -->
+    <div class="review-panel" id="comments">
 
-    <h3>Hướng dẫn sử dụng:</h3>
-    <ul>
-       <li>Nên bảo quản bánh ở nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp hoặc lưu trữ trong ngăn mát tủ lạnh nếu đã cắt ra.</li>
-        <li>Sử dụng ngon nhất trước hạn sử dụng in trên bao bì; sau khi mở gói, nên dùng hết trong vòng 1-2 ngày để đảm bảo hương vị tươi ngon</li>
-        <li>Bánh sẽ tuyệt vời hơn khi thưởng thức cùng một ngụm trà xanh hoặc trà ô long ấm nóng để cân bằng vị giác trong đêm rằm Trung thu.</li>
-    </ul>
-</div>
+        <div class="rating-summary">
+
+            <div class="rating-average">
+                <strong id="averageRating">0.0</strong>
+
+                <div class="rating-stars" id="averageStars">
+                    ☆☆☆☆☆
+                </div>
+
+                <span id="ratingCount">0 đánh giá</span>
+            </div>
+
+        </div>
+
+        <div class="review-form">
+
+            <h3>Viết đánh giá của bạn</h3>
+
+            <label>Đánh giá sao:</label>
+
+            <div class="star-picker">
+
+                <input type="radio" name="rating"
+                       id="star5" value="5">
+                <label for="star5">★</label>
+
+                <input type="radio" name="rating"
+                       id="star4" value="4">
+                <label for="star4">★</label>
+
+                <input type="radio" name="rating"
+                       id="star3" value="3">
+                <label for="star3">★</label>
+
+                <input type="radio" name="rating"
+                       id="star2" value="2">
+                <label for="star2">★</label>
+
+                <input type="radio" name="rating"
+                       id="star1" value="1">
+                <label for="star1">★</label>
+
+            </div>
+
+            <label for="reviewName">Tên của bạn:</label>
+
+            <input type="text"
+                   id="reviewName"
+                   placeholder="Nhập tên của bạn">
+
+            <label for="reviewContent">
+                Nội dung bình luận:
+            </label>
+
+            <textarea id="reviewContent"
+                      rows="4"
+                      placeholder="Chia sẻ cảm nhận của bạn..."></textarea>
+
+            <button type="button"
+                    class="submit-review"
+                    onclick="dangBinhLuan()">
+                ĐĂNG BÌNH LUẬN
+            </button>
+
+            <p id="reviewMessage"></p>
+
+        </div>
+
+        <div class="review-list">
+
+            <h3>Đánh giá từ khách hàng</h3>
+
+            <div id="reviewList"></div>
+
+        </div>
+
+    </div>
+
+</section>
 
 <!-- SẢN PHẨM LIÊN QUAN -->
+<section class="related">
 
-
-
-
-
-<!-- SỬA HÌNH ẢNH, TÊN, GIÁ TIỀN CỦA 4 SẢN PHẨM LIÊN QUAN -->
-
-
-
-
-
-<div class="related">
     <h2>Sản phẩm liên quan</h2>
 
     <div class="products">
-       <div class="card">
-            
-            <a href="oihongdautam.html"><img src="https://www.the350f.com/wp-content/uploads/2025/07/TT26-Oi-Hong-scaled.jpg" alt="bánh a" ></a>
-            <h3> Ổi Hồng Dâu Tằm  </h3>     
-            <p>100,000 VND</p>                  
-            
-        </div>
 
+        <!-- ỔI HỒNG DÂU TẰM -->
         <div class="card">
-            <a href="thapcamxaxiu.html"><img src="https://www.the350f.com/wp-content/uploads/2025/07/TT26-BN-Xa-Xiu-1-scaled.jpg" alt="bánh d"></a>
-            <h3>Thập cẩm xá xíu</h3>
-            <p>95,000 VND</p>
+
+            <a href="oihongdautam.html">
+                <img src="https://www.the350f.com/wp-content/uploads/2025/07/TT26-Oi-Hong-scaled.jpg"
+                     alt="Ổi Hồng Dâu Tằm">
+            </a>
+
+            <div class="card-body">
+
+                <div class="card-pick">
+                    <h3>Ổi Hồng Dâu Tằm</h3>
+                </div>
+
+                <p class="gia">100,000 VND</p>
+
+            </div>
         </div>
 
+        <!-- THẬP CẨM XÁ XÍU -->
         <div class="card">
-            <a href="buoihong.html"><img src="https://www.the350f.com/wp-content/uploads/2026/08/TT26-BN-Buoi-hong-2-scaled.jpg" alt="bánh b"></a>
-            <h3>Bưởi hồng</h3>
-            <p>95,000 VND</p>      
+
+            <a href="thapcamxaxiu.html">
+                <img src="https://www.the350f.com/wp-content/uploads/2025/07/TT26-BN-Xa-Xiu-1-scaled.jpg"
+                     alt="Thập cẩm xá xíu">
+            </a>
+
+            <div class="card-body">
+
+                <div class="card-pick">
+                    <h3>Thập cẩm xá xíu</h3>
+                </div>
+
+                <p class="gia">95,000 VND</p>
+
+            </div>
         </div>
 
+        <!-- BƯỞI HỒNG -->
         <div class="card">
-            <a href="thamcamnguhat.html"><img src="https://www.the350f.com/wp-content/uploads/2025/07/TT26-BN-Ngu-Vi-1-scaled.jpg" alt="bánh a" ></a>
-            <h3> Thập cẩm ngũ hạt  </h3>
-            <p>100,000 VND</p>              
+
+            <a href="buoihong.html">
+                <img src="https://www.the350f.com/wp-content/uploads/2026/08/TT26-BN-Buoi-hong-2-scaled.jpg"
+                     alt="Bưởi hồng">
+            </a>
+
+            <div class="card-body">
+
+                <div class="card-pick">
+                    <h3>Bưởi hồng</h3>
+                </div>
+
+                <p class="gia">95,000 VND</p>
+
+            </div>
         </div>
 
+        <!-- THẬP CẨM NGŨ HẠT -->
+        <div class="card">
+
+            <a href="thamcamnguhat.html">
+                <img src="https://www.the350f.com/wp-content/uploads/2025/07/TT26-BN-Ngu-Vi-1-scaled.jpg"
+                     alt="Thập cẩm ngũ hạt">
+            </a>
+
+            <div class="card-body">
+
+                <div class="card-pick">
+                    <h3>Thập cẩm ngũ hạt</h3>
+                </div>
+
+                <p class="gia">100,000 VND</p>
+
+            </div>
+        </div>
 
     </div>
-</div>
+</section>
 
-<!-- Nhúng file JavaScript -->
-<script src="../chitietsanpham.js"></script>
+<!-- KHUNG GIỎ HÀNG TRƯỢT BÊN PHẢI -->
+<div class="cd-overlay" id="cartOverlay"></div>
+
+<aside class="cd-drawer"
+       id="cartDrawer"
+       aria-label="Giỏ hàng"
+       aria-hidden="true">
+
+    <div class="cd-head">
+
+        <button class="cd-back"
+                id="cartClose"
+                type="button"
+                aria-label="Đóng giỏ hàng">
+            ←
+        </button>
+
+        <h2>GIỎ HÀNG</h2>
+
+    </div>
+
+    <div class="cd-items" id="cartItems"></div>
+
+    <div class="cd-foot">
+
+        <div class="cd-row">
+            <span>Số lượng</span>
+            <span id="cartCountText">0 sản phẩm</span>
+        </div>
+
+        <div class="cd-row cd-big">
+            <span>Tổng thanh toán</span>
+            <span id="cartTotal">0VND</span>
+        </div>
+
+        <a class="cd-go" href="../html/giohang.html">
+            Xem giỏ hàng →
+        </a>
+
+    </div>
+
+</aside>
+
+<!-- JS GIỎ HÀNG / CHI TIẾT SẢN PHẨM -->
+<script src="../js/chitietsanpham.js"></script>
+
 </body>
 </html>
