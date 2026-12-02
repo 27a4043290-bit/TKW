@@ -31,7 +31,8 @@ const VOUCHERS = {
     GIAM10:     { type: 'percent', value: 0.1,   min: 0,      text: 'Giảm 10% tiền hàng' }
 };
     const HOME_URL = 'trangchu.html';
-    const PROFILE_URL = 'taikhoan.html';  // đổi thành 'taikhoan.html' nếu trang của bạn tên vậy
+    const PROFILE_URL = 'taikhoan.html';
+    const LOGIN_URL = 'dangnhap&dangki.html#dang-nhap';   // trang đăng nhập / đăng ký
 
 
     const INNER = [
@@ -693,7 +694,7 @@ dongGiam('discRow', t.giamVoucher > 0
                     </a>
 
 
-                    <a href="${PROFILE_URL}" class="success-link secondary">
+                    <a href="${PROFILE_URL}" class="success-link secondary" data-track>
                         Theo dõi đơn hàng
                     </a>
                 </div>
@@ -703,6 +704,19 @@ dongGiam('discRow', t.giamVoucher > 0
 
         document.querySelector('.checkout-page').appendChild(modal);
     }
+
+
+    // "Theo dõi đơn hàng": đã đăng nhập → trang cá nhân; chưa đăng nhập → trang đăng nhập / đăng ký
+    modal.addEventListener('click', function (e) {
+        const link = e.target.closest('a[data-track], a[href*="taikhoan"]');
+        if (!link) return;
+
+        if (localStorage.getItem('daDangNhap') !== 'true') {
+            e.preventDefault();
+            window.location.href = LOGIN_URL;
+        }
+        // đã đăng nhập: để link chạy bình thường tới taikhoan.html
+    });
 
 
     // 14. XỬ LÝ NÚT ĐẶT HÀNG

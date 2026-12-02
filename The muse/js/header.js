@@ -35,18 +35,30 @@ const ICON = {
 const file = p => (p || "").split("#")[0].split("?")[0];
 const here = file(location.pathname.split("/").pop()) || "trangchu.html";
 
-// Tự động nhận diện xem trang hiện tại có nằm trong thư mục con (dùng ../header.js) hay không
-const scriptEl = document.querySelector('script[src*="header.js"]');
-const basePath = scriptEl && scriptEl.getAttribute('src').startsWith('../') ? '../' : '';
+// Cấu trúc thư mục: html/ (các trang), css/, js/, image/ và các thư mục sản phẩm (mousse, trungthu...)
+// Mọi trang đều nằm sâu 1 cấp, nên ảnh luôn ở ../image/. Link sang trang .html thì:
+//  - đang ở trong html/        -> link thẳng (cùng thư mục)
+//  - đang ở thư mục sản phẩm   -> phải đi qua ../html/
+const ROOT = "../";
+const dirPath = location.pathname.substring(0, location.pathname.lastIndexOf("/"));
+const PAGE = /\/html$/i.test(dirPath) ? "" : "../html/";
 
 function itemHTML(m){
   const active = file(m.href) === here || (m.sub || []).some(s => file(s.href) === here);
-  if (!m.sub) return `<div class="h-item${active ? " active" : ""}"><a class="h-link" href="${basePath}${m.href}">${m.label}</a></div>`;
+  if (!m.sub) return `<div class="h-item${active ? " active" : ""}"><a class="h-link" href="${PAGE}${m.href}">${m.label}</a></div>`;
   return `<div class="h-item${active ? " active" : ""}">
-    <a class="h-link" href="${basePath}${m.href}">${m.label}${ICON.chev}</a>
-    <div class="sub">${m.sub.map(s => `<a href="${basePath}${s.href}"${file(s.href) === here && !s.href.includes("#") ? ' class="cur"' : ""}>${s.label}</a>`).join("")}</div>
+    <a class="h-link" href="${PAGE}${m.href}">${m.label}${ICON.chev}</a>
+    <div class="sub">${m.sub.map(s => `<a href="${PAGE}${s.href}"${file(s.href) === here && !s.href.includes("#") ? ' class="cur"' : ""}>${s.label}</a>`).join("")}</div>
   </div>`;
 }
+
+/* ---------- Tài khoản: đã đăng nhập thì hiện tên, chưa thì hiện Đăng nhập / Đăng ký ---------- */
+const escH = x => String(x == null ? "" : x).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const loggedIn = localStorage.getItem("daDangNhap") === "true";
+const userName = (localStorage.getItem("ten") || "").trim() || (localStorage.getItem("email") || "").split("@")[0] || "Tài khoản";
+const accountHTML = loggedIn
+  ? `<a href="${PAGE}taikhoan.html" title="Trang cá nhân" style="display:inline-block;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom">${escH(userName)}</a>`
+  : `<a href="javascript:void(0)" onclick="moTrangAcc('#dang-nhap')">Đăng nhập</a> <i>/</i> <a href="javascript:void(0)" onclick="moTrangAcc('#dang-ky')">Đăng ký</a>`;
 
 const host = document.getElementById("site-header") || document.body.insertAdjacentElement("afterbegin", document.createElement("div"));
 host.innerHTML = `
@@ -55,18 +67,18 @@ host.innerHTML = `
 
   <nav class="left" aria-label="Menu chính">${MENU_LEFT.map(itemHTML).join("")}</nav>
 
-  <a class="logo" href="${basePath}trangchu.html" aria-label="The Muse - Trang chủ"><img src="${basePath}image/logo.png" alt="The Muse"></a>
+  <a class="logo" href="${PAGE}trangchu.html" aria-label="The Muse - Trang chủ"><img src="${ROOT}image/logo.png" alt="The Muse"></a>
 
   <div class="right">
     <nav class="links" aria-label="Menu phụ">${MENU_RIGHT.map(itemHTML).join("")}</nav>
     <div class="tools">
-      <a class="icon-btn" id="openCart" href="${basePath}giohang.html" aria-label="Giỏ hàng">${ICON.bag}<span id="cartCount" data-zero="1">0</span></a>
+      <a class="icon-btn" id="openCart" href="${PAGE}giohang.html" aria-label="Giỏ hàng">${ICON.bag}<span id="cartCount" data-zero="1">0</span></a>
       <button class="icon-btn ring search-btn" id="searchBtn" type="button" aria-label="Tìm kiếm">${ICON.search}</button>
       <div class="h-item lang">
         <button class="h-link" type="button">VN${ICON.chev}</button>
         <div class="sub"><a href="#">VN</a><a href="#">EN</a></div>
       </div>
-      <div class="account">${ICON.user}<span><a href="javascript:void(0)" onclick="moTrangAcc('#dang-nhap')">Đăng nhập</a> <i>/</i> <a href="javascript:void(0)" onclick="moTrangAcc('#dang-ky')">Đăng ký</a></span></div>
+      <div class="account">${ICON.user}<span>${accountHTML}</span></div>
     </div>
   </div>
 
@@ -111,7 +123,7 @@ document.getElementById("searchBtn").onclick = () => {
   if (bar.classList.contains("open")) document.getElementById("searchInput").focus();
 };
 document.getElementById("searchInput").addEventListener("keydown", e => {
-  if (e.key === "Enter" && e.target.value.trim()) location.href = basePath + "sanpham.html?q=" + encodeURIComponent(e.target.value.trim());
+  if (e.key === "Enter" && e.target.value.trim()) location.href = PAGE + "sanppham.html?q=" + encodeURIComponent(e.target.value.trim());
   if (e.key === "Escape") bar.classList.remove("open");
 });
 document.addEventListener("click", e => {
@@ -119,5 +131,5 @@ document.addEventListener("click", e => {
 });
 
 function moTrangAcc(hash) {
-  window.location.href = basePath + "dangnhap&dangki.html" + hash;
+  window.location.href = PAGE + "dangnhap&dangki.html" + hash;
 }
