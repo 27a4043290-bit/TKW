@@ -10,12 +10,14 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="header.css">
   <link rel="stylesheet" href="footer.css">
-  <link rel="stylesheet" href="taikhoan.css?v=2">
+  <link rel="stylesheet" href="taikhoan.css">
+
 
 </head>
 <body>
   <div id="site-header"></div>
 <script src="header.js"></script>
+
 
 <!-- Bộ icon dùng chung -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -41,19 +43,24 @@
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
 </svg>
 
-  
 
-<nav class="breadcrumb" aria-label="Breadcrumb">
-  <a href="trangchu.html">Trang chủ</a><span>/</span><span>Trang cá nhân</span>
-</nav>
+<header class="topbar">
+ 
+
 
 <main class="page">
+  <div class="breadcrumb">
+    <a href="trangchu.html">Trang chủ</a>
+    <svg class="ic xs"><use href="#i-chev"/></svg>
+    <span>Trang cá nhân</span>
+</div>
   <div class="layout">
     <!-- Sidebar -->
     <aside class="card sidebar">
       <div class="avatar lg"><svg class="ic fill"><use href="#i-user"/></svg></div>
       <h2 class="js-name">Trang123</h2>
       <p class="muted js-email">trang123@gmail.com</p>
+
 
       <ul class="menu" id="sideMenu">
         <li><button class="menu-item active" data-target="profile"><svg class="ic fill"><use href="#i-home"/></svg>Trang cá nhân</button></li>
@@ -64,6 +71,7 @@
         <li><button class="menu-item" id="logoutBtn"><svg class="ic"><use href="#i-logout"/></svg>Đăng xuất</button></li>
       </ul>
     </aside>
+
 
     <!-- Nội dung -->
     <div class="content">
@@ -81,21 +89,20 @@
         <button class="btn-outline" id="editProfile"><svg class="ic sm"><use href="#i-pencil"/></svg>Chỉnh sửa hồ sơ</button>
       </section>
 
-     <section class="stats">
-  <a class="card stat" href="hang.html">
-  <svg class="ic xl-ic"><use href="#i-cart"/></svg>
-  <div><b id="statOrders">0</b><span>Đơn hàng</span></div>
-</a>
-<a class="card stat" href="hang.html">
-  <svg class="ic xl-ic"><use href="#i-doc"/></svg>
-  <div><b id="statItems">0</b><span>Sản phẩm đã mua</span></div>
-</a>
-</section>
+
+      <section class="stats">
+        <div class="card stat"><svg class="ic xl-ic"><use href="#i-cart"/></svg><div><b>5</b><span>Đơn hàng</span></div></div>
+        <div class="card stat"><svg class="ic xl-ic"><use href="#i-doc"/></svg><div><b>12</b><span>Sản phẩm đã mua</span></div></div>
+        <div class="card stat"><svg class="ic xl-ic"><use href="#i-ticket"/></svg><div><b>2</b><span>Ưu đãi khả dụng</span></div></div>
+      </section>
+
+
       <section class="card panel tier" id="tier">
         <header class="panel-head">
           <h3><svg class="ic"><use href="#i-crown"/></svg>Hạng thành viên</h3>
           <span class="muted tier-points"><b id="tierPoints">0</b> điểm</span>
         </header>
+
 
         <div class="tier-body">
           <div class="tier-now">
@@ -106,11 +113,14 @@
             </div>
           </div>
 
+
           <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="tierBar">
             <span id="tierFill"></span>
           </div>
 
+
           <ol class="steps" id="tierSteps"></ol>
+
 
           <div class="perks">
             <h4>Quyền lợi hạng <span id="perkTier"></span></h4>
@@ -119,12 +129,14 @@
         </div>
       </section>
 
+
       <section class="card panel" id="orders">
         <header class="panel-head">
           <h3><svg class="ic"><use href="#i-clip"/></svg>Đơn hàng gần đây</h3>
-          <a class="link" href="hang.html" id="viewAllOrders">
-  Xem tất cả
-  <svg class="ic sm"><use href="#i-arrow"/></svg>
+          <a class="link" href="#orders" id="viewAllOrders"
+   aria-expanded="false">
+    Xem tất cả
+    <svg class="ic sm"><use href="#i-arrow"/></svg>
 </a>
         </header>
         <a class="order" href="#">
@@ -138,6 +150,7 @@
         </a>
       </section>
 
+
       <section class="card panel" id="settings">
         <header class="panel-head">
           <h3><svg class="ic fill"><use href="#i-gear"/></svg>Cài đặt tài khoản</h3>
@@ -149,6 +162,7 @@
   </div>
 </main>
 
+
 <!-- Modal: chỉnh sửa hồ sơ -->
 <div class="modal" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="pt" hidden>
   <form class="modal-box" data-form="profile">
@@ -158,6 +172,7 @@
     <div class="modal-actions"><button type="button" class="btn-outline" data-close>Hủy</button><button class="btn-fill">Lưu thay đổi</button></div>
   </form>
 </div>
+
 
 <!-- Modal: đổi mật khẩu -->
 <div class="modal" id="pwModal" role="dialog" aria-modal="true" aria-labelledby="pwt" hidden>
@@ -171,6 +186,7 @@
   </form>
 </div>
 
+
 <!-- Modal: quản lý email -->
 <div class="modal" id="emailModal" role="dialog" aria-modal="true" aria-labelledby="et" hidden>
   <form class="modal-box" data-form="email">
@@ -181,10 +197,15 @@
   </form>
 </div>
 
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+
 <script src="footer.js"></script>
-<script src="hang.js"></script>
+<script src="header.js"></script>
 <script src="taikhoan.js"></script>
 </body>
 </html>
+
+
+

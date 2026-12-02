@@ -1,3 +1,9 @@
+
+
+
+
+
+
 :root {
   --muse-cream: #FFF8F1;
   --muse-peach: #FFEFD9;
@@ -10,6 +16,8 @@
 }
 
 
+
+
 body {
   background: var(--muse-cream);
   color: var(--muse-navy);
@@ -17,11 +25,15 @@ body {
 }
 
 
+
+
 .promo-page {
   width: min(1320px, calc(100% - 48px));
   margin: 0 auto;
   padding-bottom: 72px;
 }
+
+
 
 
 /* Breadcrumb */
@@ -35,16 +47,22 @@ body {
 }
 
 
+
+
 .promo-breadcrumb a {
   color: var(--muse-muted);
   text-decoration: none;
 }
 
 
+
+
 .promo-breadcrumb a:hover,
 .promo-bottom-link a:hover {
   color: var(--muse-orange);
 }
+
+
 
 
 /* Banner */
@@ -58,6 +76,8 @@ body {
 }
 
 
+
+
 .promo-eyebrow,
 .promo-kicker {
   display: inline-block;
@@ -66,6 +86,8 @@ body {
   font-weight: 800;
   letter-spacing: .18em;
 }
+
+
 
 
 .promo-hero h1 {
@@ -80,6 +102,8 @@ body {
 }
 
 
+
+
 .promo-hero p {
   position: relative;
   z-index: 1;
@@ -89,6 +113,8 @@ body {
   font-size: 15px;
   line-height: 1.8;
 }
+
+
 
 
 .promo-hero-decoration {
@@ -103,6 +129,8 @@ body {
 }
 
 
+
+
 /* Tiêu đề danh sách */
 .promo-section-heading {
   display: flex;
@@ -113,6 +141,8 @@ body {
 }
 
 
+
+
 .promo-section-heading h2 {
   margin: 8px 0 6px;
   color: var(--muse-navy);
@@ -121,11 +151,15 @@ body {
 }
 
 
+
+
 .promo-section-heading p {
   margin: 0;
   color: var(--muse-muted);
   font-size: 14px;
 }
+
+
 
 
 .promo-count {
@@ -141,12 +175,16 @@ body {
 }
 
 
+
+
 /* Danh sách voucher */
 .voucher-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
 }
+
+
 
 
 .voucher-card {
@@ -162,10 +200,14 @@ body {
 }
 
 
+
+
 .voucher-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 12px 28px rgba(11, 26, 51, .09);
 }
+
+
 
 
 /* Phần màu xanh bên trái */
@@ -182,10 +224,14 @@ body {
 }
 
 
+
+
 .voucher-icon {
   font-size: 30px;
   line-height: 1;
 }
+
+
 
 
 .voucher-side strong {
@@ -194,6 +240,8 @@ body {
   font-weight: 800;
   letter-spacing: .02em;
 }
+
+
 
 
 /* Nội dung voucher */
@@ -205,12 +253,16 @@ body {
 }
 
 
+
+
 .voucher-label {
   color: var(--muse-orange);
   font-size: 10px;
   font-weight: 800;
   letter-spacing: .13em;
 }
+
+
 
 
 .voucher-content h3 {
@@ -221,6 +273,8 @@ body {
 }
 
 
+
+
 .voucher-content p {
   margin: 0;
   color: #687080;
@@ -229,12 +283,16 @@ body {
 }
 
 
+
+
 .voucher-condition {
   margin-top: 11px;
   color: var(--muse-muted);
   font-size: 11px;
   font-weight: 600;
 }
+
+
 
 
 /* Mã voucher và nút sao chép */
@@ -249,6 +307,8 @@ body {
 }
 
 
+
+
 .voucher-code {
   padding: 8px 11px;
   border: 1px dashed #D9B77F;
@@ -259,6 +319,8 @@ body {
   font-weight: 800;
   letter-spacing: .08em;
 }
+
+
 
 
 .copy-code {
@@ -276,10 +338,14 @@ body {
 }
 
 
+
+
 .copy-code:hover {
   background: #F4BE63;
   transform: translateY(-1px);
 }
+
+
 
 
 .copy-code:focus-visible,
@@ -287,6 +353,8 @@ body {
   outline: 3px solid rgba(200, 62, 28, .35);
   outline-offset: 3px;
 }
+
+
 
 
 /* Lưu ý */
@@ -300,6 +368,8 @@ body {
   border-radius: 12px;
   background: #FFFCF8;
 }
+
+
 
 
 .promo-note-icon {
@@ -316,10 +386,14 @@ body {
 }
 
 
+
+
 .promo-note strong {
   color: var(--muse-navy);
   font-size: 13px;
 }
+
+
 
 
 .promo-note p {
@@ -330,11 +404,15 @@ body {
 }
 
 
+
+
 /* Link cuối trang */
 .promo-bottom-link {
   margin-top: 30px;
   text-align: center;
 }
+
+
 
 
 .promo-bottom-link a {
@@ -345,10 +423,14 @@ body {
 }
 
 
+
+
 .promo-bottom-link span {
   margin-left: 6px;
   color: var(--muse-orange);
 }
+
+
 
 
 /* Thông báo sao chép */
@@ -371,10 +453,14 @@ body {
 }
 
 
+
+
 .promo-toast.show {
   opacity: 1;
   transform: translateY(0);
 }
+
+
 
 
 /* Responsive tablet và mobile */
@@ -384,11 +470,15 @@ body {
   }
 
 
+
+
   .promo-hero {
     margin-top: 12px;
     margin-bottom: 38px;
     padding: 38px 25px;
   }
+
+
 
 
   .promo-hero-decoration {
@@ -398,14 +488,20 @@ body {
   }
 
 
+
+
   .voucher-grid {
     grid-template-columns: 1fr;
   }
 
 
+
+
   .promo-section-heading {
     align-items: flex-start;
   }
+
+
 
 
   .promo-count {
@@ -414,10 +510,14 @@ body {
 }
 
 
+
+
 @media (max-width: 430px) {
   .voucher-card {
     grid-template-columns: 82px minmax(0, 1fr);
   }
+
+
 
 
   .voucher-content {
@@ -425,9 +525,13 @@ body {
   }
 
 
+
+
   .voucher-content h3 {
     font-size: 19px;
   }
+
+
 
 
   .voucher-code-row {
@@ -436,9 +540,13 @@ body {
   }
 
 
+
+
   .copy-code {
     width: 100%;
   }
+
+
 
 
   .promo-count {
@@ -446,31 +554,51 @@ body {
   }
 }
 /* ===================================================
-   THANH ĐƯỜNG DẪN (giống trang sản phẩm)
+1. THANH ĐƯỜNG DẪN
    =================================================== */
 .breadcrumb {
-  background: var(--bar, var(--muse-peach));
-  padding: 18px 5vw;
+  background: var(--sp-bar, #ffedcf);
+  padding: calc(18px + var(--sp-header-h)) 5vw 18px;
+  font-family: var(--sp-font);
   font-size: 15px;
-  line-height: normal;
-  color: var(--muted, var(--muse-muted));
+  color: var(--sp-muted);
 }
 
+
+
+
 .breadcrumb-inner {
+  /* Xóa max-width: 1200px và margin: 0 auto để chữ canh lề trái 5vw giống trang sản phẩm */
   display: flex;
   align-items: center;
 }
 
-.breadcrumb a {
+
+
+
+.breadcrumb-inner a {
   color: inherit;
   text-decoration: none;
   transition: color 0.2s;
 }
 
-.breadcrumb a:hover {
-  color: var(--price, var(--muse-orange));
+
+
+
+.breadcrumb-inner a:hover {
+  color: var(--sp-red);
 }
 
-.breadcrumb span {
+
+
+
+.breadcrumb-inner span {
   margin: 0 8px;
 }
+
+
+
+
+
+
+

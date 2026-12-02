@@ -7,12 +7,6 @@
 (() => {
   'use strict';
 
-  // KIỂM TRA ĐĂNG NHẬP NGAY ĐẦU FILE: chưa đăng nhập thì chuyển đi và dừng, không chạy tiếp
-  if (localStorage.getItem('daDangNhap') !== 'true') {
-    window.location.replace('dangnhap&dangki.html#dang-nhap');
-    return;
-  }
-
   const $ = (selector, root = document) =>
     root.querySelector(selector);
 
@@ -26,9 +20,11 @@
     password: 'pass',
     orders: 'muse_orders',
     avatar: 'muse_avatar',
-    promo: 'muse_email_promo'
+    promo: 'muse_email_promo',
+    loggedIn: 'daDangNhap'
   };
 
+  const LOGIN_PAGE = 'dangnhap&dangki.html#dang-nhap';
   const DEFAULT_EMAIL_TEXT = 'Chưa cập nhật email';
 
   // Đọc dữ liệu an toàn
@@ -48,6 +44,15 @@
     } catch (error) {
       toast('Không thể lưu dữ liệu trên trình duyệt này.');
       return false;
+    }
+  };
+
+  // Xóa dữ liệu an toàn
+  const safeRemove = key => {
+    try {
+      localStorage.removeItem(key);
+    } catch (error) {
+      // Bỏ qua nếu trình duyệt chặn storage
     }
   };
 
@@ -80,8 +85,55 @@
 
   // ===== TÍNH ĐIỂM TỪ ĐƠN HÀNG ĐÃ HOÀN THÀNH =====
   function calculateCompletedPoints(accountEmail) {
-  return MuseTier.getPoints(accountEmail);
-}
+    const orders = parseArray(safeGet(STORAGE.orders));
+    const currentEmail = normalizeEmail(accountEmail);
+
+    // Các trạng thái được xem là đã hoàn thành
+    const completedStatuses = [
+      'hoàn thành',
+      'completed',
+      'done'
+    ];
+
+    const totalCompleted = orders.reduce((sum, order) => {
+      // Lọc đúng đơn hàng thuộc tài khoản hiện tại (nếu tài khoản có email)
+      if (currentEmail) {
+        const orderEmail = String(order.email || '').trim().toLowerCase();
+        if (orderEmail !== currentEmail) return sum;
+      }
+
+      const status = String(order.status || '').trim().toLowerCase();
+      const isCompleted = completedStatuses.includes(status);
+
+      // Chỉ cộng điểm khi đơn hàng có trạng thái Hoàn thành
+      if (!isCompleted) return sum;
+
+      let amount = 0;
+
+      if (order.subtotal != null) {
+        // Tiền bánh sau giảm giá, không tính phí ship
+        amount = toNumber(order.subtotal) - toNumber(order.discount);
+      } else if (order.total != null) {
+        // Trường hợp dữ liệu không có subtotal
+        amount = toNumber(order.total) - toNumber(order.shippingFee);
+      } else {
+        const items = Array.isArray(order.items) ? order.items : [];
+        amount = items.reduce(
+          (total, item) =>
+            total +
+            toNumber(item.price) *
+            toNumber(item.qty || item.quantity),
+          0
+        );
+      }
+
+      return sum + Math.max(amount, 0);
+    }, 0);
+
+    // Cứ 10.000đ được 1 điểm
+    return Math.floor(totalCompleted / 10000);
+  }
+
   const fmt = number =>
     Number(number || 0).toLocaleString('vi-VN');
 
@@ -111,7 +163,48 @@
   };
 
   // HẠNG THÀNH VIÊN
-  const TIERS = MuseTier.TIERS;
+  const TIERS = [
+    {
+      name: 'Thành viên',
+      min: 0,
+      perks: [
+        'Tích 1 điểm cho mỗi 10.000₫',
+        'Nhận tin ưu đãi qua email',
+        'Giảm 50k cho đơn từ 300k'
+      ]
+    },
+    {
+      name: 'Bạc',
+      min: 500,
+      perks: [
+        'Tích 1,2 điểm cho mỗi 10.000₫',
+        'Giảm 3% mọi đơn hàng',
+        'Quà tặng sinh nhật nhỏ',
+        'Ưu tiên nhận sản phẩm mới'
+      ]
+    },
+    {
+      name: 'Vàng',
+      min: 1500,
+      perks: [
+        'Tích 1,5 điểm cho mỗi 10.000₫',
+        'Giảm 5% mọi đơn hàng',
+        'Miễn phí giao hàng nội thành',
+        'Bánh sinh nhật tặng kèm'
+      ]
+    },
+    {
+      name: 'Kim cương',
+      min: 3000,
+      perks: [
+        'Tích 2 điểm cho mỗi 10.000₫',
+        'Giảm 8% mọi đơn hàng',
+        'Miễn phí giao hàng toàn bộ',
+        'Đặt bánh theo yêu cầu ưu tiên',
+        'Quà tặng theo mùa'
+      ]
+    }
+  ];
 
   function renderTier() {
     const tierSection = $('#tier');
@@ -217,7 +310,11 @@
       );
     }
 
-    
+    // Chỉ hiện nút Xem tất cả khi có hơn 5 đơn
+    const viewAllLink = $('#viewAllOrders');
+    if (viewAllLink) {
+      viewAllLink.hidden = orders.length <= 5;
+    }
 
     // Sắp xếp đơn mới nhất lên đầu
     orders.sort((a, b) =>
@@ -312,7 +409,26 @@
     });
   };
 
- 
+  // ===== NÚT XEM TẤT CẢ ĐƠN HÀNG =====
+  const viewAllOrdersLink = $('#viewAllOrders');
+
+  if (viewAllOrdersLink) {
+    viewAllOrdersLink.addEventListener('click', function (e) {
+      e.preventDefault();
+
+      showAllOrders = !showAllOrders;
+
+      viewAllOrdersLink.innerHTML = `
+        ${showAllOrders ? 'Thu gọn' : 'Xem tất cả'}
+        <svg class="ic sm">
+          <use href="#i-arrow"></use>
+        </svg>
+      `;
+
+      viewAllOrdersLink.setAttribute('aria-expanded', String(showAllOrders));
+      renderOrders();
+    });
+  }
 
   // HIỂN THỊ THÔNG TIN TÀI KHOẢN
   function renderProfile() {
@@ -364,25 +480,21 @@
     });
   });
 
-  // ĐĂNG XUẤT - 
+  // ĐĂNG XUẤT
+  function dangXuat() {
+    safeRemove(STORAGE.loggedIn);
+    window.location.href = LOGIN_PAGE;
+  }
 
-const logoutButton = $('#logoutBtn');
+  const logoutButton = $('#logoutBtn');
 
-if (logoutButton) {
+  if (logoutButton) {
     logoutButton.addEventListener('click', () => {
-        localStorage.removeItem('daDangNhap');
-
-        window.location.href =
-            'dangnhap&dangki.html#dang-nhap';
+      if (confirm('Bạn có chắc muốn đăng xuất?')) {
+        dangXuat();
+      }
     });
-}
-
-
-// HÀM ĐĂNG XUẤT
-function dangXuat() {
-  localStorage.removeItem('daDangNhap');
-  window.location.replace('dangnhap&dangki.html#dang-nhap');
-}
+  }
 
   // MODAL
   let lastFocus = null;
@@ -638,7 +750,6 @@ function dangXuat() {
       syncAll();
     }
   });
-
 
   window.addEventListener('pageshow', syncAll);
 })();

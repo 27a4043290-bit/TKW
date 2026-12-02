@@ -8,6 +8,8 @@
        
 
 
+
+
         body {
             font-family: var(--font);
             color: var(--ink);
@@ -16,10 +18,14 @@
         }
 
 
+
+
         a {
             text-decoration: none;
             color: inherit;
         }
+
+
 
 
         /* Hiệu ứng khi cuộn trang */
@@ -32,14 +38,20 @@
         }
 
 
+
+
         .reveal-on-scroll.is-visible {
             opacity: 1;
             transform: translateY(0);
         }
 
 
+
+
        
 /* ===== BANNER TRƯỢT THE MUSE ===== */
+
+
 
 
 .banner-slider {
@@ -51,6 +63,8 @@
 }
 
 
+
+
 .banner-track {
     display: flex;
     width: 100%;
@@ -58,6 +72,8 @@
     transition: transform 0.75s ease-in-out;
     will-change: transform;
 }
+
+
 
 
 .banner-slide {
@@ -69,6 +85,8 @@
     background-repeat: no-repeat;
 
 
+
+
     display: flex;
     justify-content: center;
     align-items: center;
@@ -77,10 +95,14 @@
 }
 
 
+
+
 .banner-content {
     color: #fff;
     max-width: 900px;
 }
+
+
 
 
 .banner-content h1 {
@@ -92,11 +114,17 @@
 }
 
 
+
+
 .banner-content p {
     font-size: 18px;
     margin-bottom: 25px;
     font-style: italic;
 }
+
+
+
+
 
 
 
@@ -108,8 +136,12 @@
     color: white;
 
 
+
+
     padding: 14px 40px;
     min-width: 283px;
+
+
 
 
     text-align: center;
@@ -119,13 +151,19 @@
     letter-spacing: 2px;
 
 
+
+
     border: none;
     border-radius: 0;
     box-sizing: border-box;
 
 
+
+
     transition: background-color 0.3s ease;
 }
+
+
 
 
 /* Khi di chuột vào nút */
@@ -133,6 +171,10 @@
     background-color: var(--accent);
     color: #1a1a1a;
 }
+
+
+
+
 
 
 
@@ -145,6 +187,8 @@
     z-index: 5;
 
 
+
+
     width: 46px;
     height: 46px;
     border: 1px solid rgba(255,255,255,0.8);
@@ -152,6 +196,8 @@
     background: rgba(255,255,255,0.25);
     color: #fff;
     font-size: 22px;
+
+
 
 
     display: flex;
@@ -162,9 +208,13 @@
 }
 
 
+
+
 .banner-arrow:hover {
     background: rgba(0,0,0,0.55);
 }
+
+
 
 
 .banner-arrow.prev {
@@ -172,9 +222,13 @@
 }
 
 
+
+
 .banner-arrow.next {
     right: 25px;
 }
+
+
 
 
 /* Chấm chỉ vị trí banner */
@@ -186,10 +240,14 @@
     z-index: 5;
 
 
+
+
     display: flex;
     align-items: center;
     gap: 10px;
 }
+
+
 
 
 .banner-dot {
@@ -203,10 +261,14 @@
 }
 
 
+
+
 .banner-dot.active {
     background: #fff;
     transform: scale(1.2);
 }
+
+
 
 
 /* Hiển thị tốt trên điện thoại */
@@ -216,14 +278,22 @@
     }
 
 
+
+
     .banner-content h1 {
         font-size: 30px;
     }
 
 
+
+
     .banner-content p {
         font-size: 14px;
     }
+
+
+
+
 
 
 
@@ -235,9 +305,13 @@
     }
 
 
+
+
     .banner-arrow.prev {
         left: 10px;
     }
+
+
 
 
     .banner-arrow.next {
@@ -255,8 +329,12 @@
             display: inline-block;
 
 
+
+
    
         }
+
+
 
 
         .banner a.btn-explore:hover {
@@ -265,6 +343,8 @@
             box-shadow: 0 6px 20px rgba(0,0,0,0.25);
             color:#1a1a1a;
         }
+
+
 
 
         /* Sản phẩm nổi bật */
@@ -276,6 +356,8 @@
         }
 
 
+
+
         .featured-section h2 {
             font-family: 'Dancing Script', cursive;
             font-size: 50px;
@@ -285,12 +367,16 @@
         }
 
 
+
+
         .product-grid-home {
             display: grid;
             grid-template-columns: repeat(5, 1fr);
             gap: 24px;
             margin-bottom: 40px;
         }
+
+
 
 
         .product-card-home {
@@ -307,11 +393,15 @@
         }
 
 
+
+
         .product-card-home:hover {
             transform: translateY(-8px);
             box-shadow: 0 14px 30px rgba(0,0,0,0.08);
             border-color: var(--accent);
         }
+
+
 
 
         .product-card-home .thumb {
@@ -320,6 +410,8 @@
             background: var(--bar);
             overflow: hidden;
         }
+
+
 
 
         .product-card-home .thumb img {
@@ -331,9 +423,13 @@
         }
 
 
+
+
         .product-card-home:hover .thumb img {
             transform: scale(1.08);
         }
+
+
 
 
         .badges-home {
@@ -347,6 +443,8 @@
         }
 
 
+
+
         .badge-home {
             font-size: 11px;
             font-weight: 600;
@@ -356,9 +454,13 @@
         }
 
 
+
+
         .badge-home.hot {
             background: #d9534f;
         }
+
+
 
 
         .badge-home.new {
@@ -366,10 +468,14 @@
         }
 
 
+
+
         .product-card-home .info {
             padding: 16px 12px;
             text-align: center;
         }
+
+
 
 
         .product-card-home h3 {
@@ -384,9 +490,13 @@
         }
 
 
+
+
         .product-card-home:hover h3 {
             color: #001F3F;
         }
+
+
 
 
         .product-card-home .price {
@@ -395,16 +505,22 @@
         }
 
 
+
+
         .product-card-home .price b {
             color: var(--price);
             font-weight: 700;
         }
 
 
+
+
         .btn-more-container {
             text-align: center;
             margin-top: 30px;
         }
+
+
 
 
         .btn-more {
@@ -421,6 +537,8 @@
 }
 
 
+
+
         .btn-more:hover {
             background: var(--accent);
             color: #1a1a1a;
@@ -429,12 +547,16 @@
         }
 
 
+
+
         /* Câu chuyện thương hiệu */
         .story-card-wrapper {
             max-width: 1300px;
             margin: 90px auto;
             padding: 0 20px;
         }
+
+
 
 
         .intro-section {
@@ -451,10 +573,14 @@
         }
 
 
+
+
         .intro-section:hover {
             transform: translateY(-4px);
             box-shadow: 0 16px 45px rgba(185, 146, 106, 0.12);
         }
+
+
 
 
         .intro-text h2 {
@@ -466,6 +592,8 @@
         }
 
 
+
+
         .intro-text p {
             font-size: 15px;
             color: #555;
@@ -474,12 +602,16 @@
         }
 
 
+
+
         .intro-image {
             overflow: hidden;
             border-radius: 20px;
             height: 340px;
             box-shadow: 0 8px 25px rgba(0,0,0,0.1);
         }
+
+
 
 
         .intro-image img {
@@ -491,9 +623,13 @@
         }
 
 
+
+
         .intro-image:hover img {
             transform: scale(1.05);
         }
+
+
 
 
         /* Chúng tôi tự tin */
@@ -506,6 +642,8 @@
         }
 
 
+
+
         .features-banner h2 {
             font-size: 20px;
             letter-spacing: 0.1em;
@@ -515,6 +653,8 @@
         }
 
 
+
+
         .features-grid {
             max-width: 1300px;
             margin: 0 auto;
@@ -522,6 +662,8 @@
             grid-template-columns: repeat(4, 1fr);
             gap: 30px;
         }
+
+
 
 
         .feature-item {
@@ -534,9 +676,13 @@
         }
 
 
+
+
         .feature-item:hover {
             transform: translateY(-5px);
         }
+
+
 
 
         .feature-item span {
@@ -545,6 +691,8 @@
             line-height: 1.5;
             color: #ddd;
         }
+
+
 
 
         /* Tin tức - Sự kiện */
@@ -556,11 +704,15 @@ margin: 80px auto;
         }
 
 
+
+
         .news-section h2 {
             font-size: 32px;
             margin-bottom: 40px;
             font-weight: 700;
         }
+
+
 
 
         .news-grid {
@@ -569,6 +721,8 @@ margin: 80px auto;
             gap: 24px;
             text-align: left;
         }
+
+
 
 
         .news-card {
@@ -582,10 +736,14 @@ margin: 80px auto;
         }
 
 
+
+
         .news-card:hover {
             transform: translateY(-6px);
             box-shadow: 0 10px 25px rgba(0,0,0,0.08);
         }
+
+
 
 
         .news-card-img-box {
@@ -593,6 +751,8 @@ margin: 80px auto;
             width: 100%;
             height: 180px;
         }
+
+
 
 
         .news-card img {
@@ -603,9 +763,13 @@ margin: 80px auto;
         }
 
 
+
+
         .news-card:hover img {
             transform: scale(1.06);
         }
+
+
 
 
         .news-content {
@@ -618,10 +782,14 @@ margin: 80px auto;
         }
 
 
+
+
         .news-date {
             font-size: 12px;
             color: #888;
         }
+
+
 
 
         .news-title {
@@ -633,9 +801,13 @@ margin: 80px auto;
         }
 
 
+
+
         .news-card:hover .news-title {
             color: var(--ink);
         }
+
+
 
 
         /* Responsive */
@@ -645,15 +817,21 @@ margin: 80px auto;
             }
 
 
+
+
             .features-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
+
+
 
 
             .news-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
         }
+
+
 
 
         @media (max-width: 900px) {
@@ -664,10 +842,14 @@ margin: 80px auto;
             }
 
 
+
+
             .intro-image {
                 height: 260px;
             }
         }
+
+
 
 
         @media (max-width: 800px) {
@@ -676,10 +858,14 @@ margin: 80px auto;
             }
 
 
+
+
             .news-grid {
                 grid-template-columns: 1fr;
             }
         }
+
+
 
 
         @media (max-width: 500px) {
@@ -688,15 +874,21 @@ margin: 80px auto;
             }
 
 
+
+
             .features-grid {
                 grid-template-columns: 1fr;
             }
+
+
 
 
             .banner h1 {
                 font-size: 32px;
             }
         }
+
+
 
 
 /* ===== BANNER 2: AUTUMN SWEETNESS ===== */
@@ -706,6 +898,8 @@ margin: 80px auto;
   background-size: cover;
   background-position: center;
 }
+
+
 
 
 /* Lớp phủ nâu ấm, đậm bên trái để chữ nổi bật, nhạt dần sang phải cho thấy ảnh bánh */
@@ -720,6 +914,8 @@ margin: 80px auto;
 }
 
 
+
+
 .banner-autumn .banner-content {
   position: relative;
   z-index: 3;
@@ -728,6 +924,8 @@ margin: 80px auto;
   text-align: left;
   color: #fff;
 }
+
+
 
 
 /* Nhãn nhỏ phía trên tiêu đề */
@@ -746,6 +944,8 @@ margin: 80px auto;
 }
 
 
+
+
 .banner-autumn h1 {
   margin: 0 0 14px;
   font: 700 clamp(40px, 6.2vw, 84px)/1.08 'Playfair Display', Georgia, serif;
@@ -759,6 +959,8 @@ margin: 80px auto;
 }
 
 
+
+
 .banner-autumn .banner-content > p {
   margin: 0 0 30px;
   font: 400 clamp(16px, 1.6vw, 21px)/1.6 'Roboto', Arial, sans-serif;
@@ -766,11 +968,15 @@ margin: 80px auto;
 }
 
 
+
+
 .banner-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 14px;
 }
+
+
 
 
 /* Nút chính (btn-explore có sẵn) đổi sang màu vàng mật cho hợp tông thu */
@@ -787,6 +993,8 @@ margin: 80px auto;
   color: #fff;
   transform: translateY(-2px);
 }
+
+
 
 
 /* Nút phụ viền trắng */
@@ -808,6 +1016,8 @@ margin: 80px auto;
 }
 
 
+
+
 /* Hiệu ứng chữ trượt vào khi banner được hiển thị */
 .banner-autumn .banner-eyebrow,
 .banner-autumn h1,
@@ -827,9 +1037,13 @@ margin: 80px auto;
 .banner-autumn.active .banner-actions   { animation-delay: .45s; }
 
 
+
+
 @keyframes autumnIn {
   to { opacity: 1; transform: translateY(0); }
 }
+
+
 
 
 /* Lá rơi */
@@ -849,11 +1063,15 @@ margin: 80px auto;
 .banner-autumn.active .leaf-3 { animation-duration: 8s;  animation-delay: 4s; }
 
 
+
+
 @keyframes leafFall {
   0%   { opacity: 0; transform: translate(0, 0) rotate(0deg); }
   10%  { opacity: .9; }
   100% { opacity: 0; transform: translate(-90px, 105vh) rotate(360deg); }
 }
+
+
 
 
 /* Điện thoại: chữ ở giữa, lớp phủ đậm đều hơn */
@@ -871,6 +1089,8 @@ margin: 80px auto;
 }
 
 
+
+
 /* Người dùng tắt hiệu ứng chuyển động */
 @media (prefers-reduced-motion: reduce) {
   .banner-autumn .banner-eyebrow,
@@ -881,12 +1101,16 @@ margin: 80px auto;
 }
 
 
+
+
 /* ===== Banner 2: căn giữa ===== */
 .banner-autumn .banner-content {
   max-width: 800px;
   margin: 0 auto;
   text-align: center;
 }
+
+
 
 
 /* Lớp phủ đều, đậm nhẹ ở giữa để chữ nổi bật */
@@ -897,13 +1121,19 @@ margin: 80px auto;
 }
 
 
+
+
 .banner-autumn .banner-actions {
   justify-content: center;
 }
 
 
+
+
 /* ===== BANNER 1: hiệu ứng giống banner 2 ===== */
 .banner-intro { position: relative; overflow: hidden; }
+
+
 
 
 /* Lớp phủ ấm nhẹ + vầng sáng góc */
@@ -918,6 +1148,8 @@ margin: 80px auto;
 }
 
 
+
+
 .banner-intro .banner-content {
   position: relative;
   z-index: 3;
@@ -925,6 +1157,8 @@ margin: 80px auto;
   margin: 0 auto;
   text-align: center;
 }
+
+
 
 
 .banner-intro h1 {
@@ -946,6 +1180,8 @@ margin: 80px auto;
 }
 
 
+
+
 /* Nút chính đổi sang vàng mật như banner 2 */
 .banner-intro .btn-explore {
   background: #ffd083;
@@ -960,6 +1196,8 @@ margin: 80px auto;
   transform: translateY(-2px);
 }
 .banner-intro .banner-actions { justify-content: center; }
+
+
 
 
 /* Chữ trượt vào lần lượt khi banner hiển thị */
@@ -979,6 +1217,8 @@ margin: 80px auto;
 .banner-intro.active h1                  { animation-delay: .15s; }
 .banner-intro.active .banner-content > p { animation-delay: .3s; }
 .banner-intro.active .banner-actions     { animation-delay: .45s; }
+
+
 
 
 /* Ánh sao lấp lánh bay lên */
@@ -1002,6 +1242,8 @@ margin: 80px auto;
 .banner-intro.active .spark-4 { animation-duration: 10s; animation-delay: 4.5s; }
 
 
+
+
 @keyframes sparkUp {
   0%   { opacity: 0;  transform: translateY(0) scale(.6) rotate(0deg); }
   15%  { opacity: 1; }
@@ -1009,11 +1251,15 @@ margin: 80px auto;
 }
 
 
+
+
 /* Điện thoại */
 @media (max-width: 700px) {
   .banner-intro .banner-content { padding: 0 22px; }
   .spark { display: none; }
 }
+
+
 
 
 /* Tắt chuyển động nếu người dùng yêu cầu */
@@ -1035,6 +1281,8 @@ margin: 80px auto;
 }
 
 
+
+
 /* ===== Sản phẩm nổi bật: khung giống thẻ ChocoFlan ===== */
 .featured-section .grid {
   display: grid;
@@ -1043,6 +1291,8 @@ margin: 80px auto;
   margin-bottom: 40px;
   text-align: center;
 }
+
+
 
 
 .featured-section .card {
@@ -1062,6 +1312,8 @@ margin: 80px auto;
 }
 
 
+
+
 /* Ảnh */
 .featured-section .thumb-link { display: block; }
 .featured-section .thumb {
@@ -1078,6 +1330,8 @@ margin: 80px auto;
   transition: transform .8s cubic-bezier(.22, 1, .36, 1);
 }
 .featured-section .card:hover .thumb img { transform: scale(1.06); }
+
+
 
 
 /* Nhãn Hot / Mới */
@@ -1103,11 +1357,15 @@ margin: 80px auto;
 .featured-section .badge.new { background: #ffc56b; color: #1a1a1a; }
 
 
+
+
 /* Phần dưới thẻ: tên + giá, hoặc danh sách size (cùng 1 ô nên chiều cao không nhảy) */
 .featured-section .bottom { display: grid; padding: 0; }
 .featured-section .info,
 .featured-section .sizes { grid-area: 1 / 1; }
 .featured-section a.info { display: block; padding: 22px 14px 26px; }
+
+
 
 
 .featured-section .info h3 {
@@ -1129,6 +1387,8 @@ margin: 80px auto;
 .featured-section .price b { color: #d9482b; font-weight: 800; }
 
 
+
+
 /* Thanh "Thêm vào giỏ hàng" trượt lên khi rê chuột */
 .featured-section .add {
   position: absolute;
@@ -1144,6 +1404,8 @@ margin: 80px auto;
 }
 .featured-section .card:hover .add,
 .featured-section .card:focus-within .add { transform: none; }
+
+
 
 
 /* Danh sách size */
@@ -1173,9 +1435,13 @@ margin: 80px auto;
 .featured-section .size span { color: #d9482b; font-weight: 700; }
 
 
+
+
 .featured-section .card.choosing .info { visibility: hidden; }
 .featured-section .card.choosing .sizes { display: flex; }
 .featured-section .card.choosing .add { display: none; }
+
+
 
 
 /* Màn hình cảm ứng không có hover: luôn hiện nút */
@@ -1184,10 +1450,14 @@ margin: 80px auto;
 }
 
 
+
+
 /* Responsive */
 @media (max-width: 1200px) { .featured-section .grid { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 800px)  { .featured-section .grid { grid-template-columns: repeat(2, 1fr); } .featured-section .card { border-radius: 32px; } }
 @media (max-width: 500px)  { .featured-section .grid { grid-template-columns: 1fr; } }
+
+
 
 
 /* ===== Giỏ hàng trượt từ bên phải ===== */
@@ -1215,6 +1485,8 @@ margin: 80px auto;
 .go { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 14px 0 0 auto; width: fit-content; padding: 14px 22px; border-radius: 10px; background: var(--accent); color: var(--ink); font-weight: 700; }
 .go:hover { opacity: .9; }
 body.lock { overflow: hidden; }
+
+
 
 
 .featured-section .grid{
@@ -1251,8 +1523,12 @@ body.lock { overflow: hidden; }
 .size-pick:hover{ filter:brightness(1.08); }
 
 
+
+
 .size-pick.size-a{ background:#b5461f; color:#fff; } /* màu cam gạch bên trái */
 .size-pick.size-b{ background:#16213e; color:#fff; } /* màu xanh navy bên phải */
+
+
 
 
 .size-pick .size-label{
@@ -1273,8 +1549,12 @@ body.lock { overflow: hidden; }
 @media (max-width:700px){ .featured-section .grid{ grid-template-columns:repeat(2,1fr); } }
 
 
+
+
 /* Khung size che phủ hẳn phần "Thêm vào giỏ hàng" khi .choosing */
 .featured-section .card{ position:relative; overflow:hidden; }
+
+
 
 
 .featured-section .sizes{
@@ -1290,6 +1570,8 @@ body.lock { overflow: hidden; }
 .featured-section .card.choosing .add{
   display:none;   /* ẩn nút "Thêm vào giỏ hàng" khi đang chọn size, để lộ khung size đè lên */
 }
+
+
 
 
 .featured-section .size{
@@ -1308,19 +1590,29 @@ body.lock { overflow: hidden; }
 .featured-section .size:hover{ filter:brightness(1.1); }
 
 
+
+
 .featured-section .size-a{ background:#b5461f; color:#fff; } /* cam gạch bên trái */
 .featured-section .size-b{ background:#16213e; color:#fff; } /* navy bên phải */
+
+
 
 
 .featured-section .size-label{ font-weight:800; font-size:16px; line-height:1.2; }
 .featured-section .size-price{ font-size:12px; opacity:.85; }
 
 
+
+
 /* ===== Chọn size: thanh navy chia đôi, giống trang chi tiết bánh ===== */
+
+
 
 
 /* Giữ nguyên tên + giá bánh khi đang chọn size (trước đây bị ẩn) */
 .featured-section .card.choosing .info { visibility: visible; }
+
+
 
 
 /* Thanh size nằm sát đáy thẻ, thay chỗ nút "Thêm vào giỏ hàng" */
@@ -1344,6 +1636,8 @@ body.lock { overflow: hidden; }
 }
 
 
+
+
 /* Mỗi nút size là một nửa thanh */
 .featured-section .size,
 .featured-section .size-a,
@@ -1365,8 +1659,12 @@ body.lock { overflow: hidden; }
 }
 
 
+
+
 /* Đường kẻ chia đôi */
 .featured-section .size + .size { border-left: 1px solid rgba(255, 255, 255, .3); }
+
+
 
 
 /* Rê chuột vào thì đổi sang đỏ gạch */
@@ -1378,10 +1676,14 @@ body.lock { overflow: hidden; }
 }
 
 
+
+
 /* Chữ: cỡ + giá nhỏ bên dưới, màu trắng */
 .featured-section .size span { color: inherit; }
 .featured-section .size .size-label { font-size: 16px; font-weight: 700; line-height: 1.2; }
 .featured-section .size .size-price { font-size: 12px; font-weight: 400; opacity: .9; }
+
+
 
 
 /* ===== Nhãn nhỏ dùng chung ===== */
@@ -1397,6 +1699,8 @@ body.lock { overflow: hidden; }
   text-transform: uppercase;
 }
 .section-eyebrow.light { border-color: rgba(255, 208, 131, .7); color: #ffd083; }
+
+
 
 
 /* ===== CÂU CHUYỆN THƯƠNG HIỆU ===== */
@@ -1422,6 +1726,8 @@ body.lock { overflow: hidden; }
 .intro-text { position: relative; }
 
 
+
+
 .intro-text h2 {
   font: 700 clamp(28px, 3.2vw, 42px)/1.25 'Playfair Display', Georgia, serif;
   color: #0b1a33;
@@ -1430,11 +1736,15 @@ body.lock { overflow: hidden; }
 .intro-text h2 em { font-style: normal; color: #bd381d; }
 
 
+
+
 .intro-text p {
   font-size: 16px;
   line-height: 1.85;
   color: #555;
 }
+
+
 
 
 .intro-tags {
@@ -1456,6 +1766,8 @@ body.lock { overflow: hidden; }
 .intro-tags li::before { content: "✦ "; color: #bd381d; }
 
 
+
+
 .intro-text .btn-more {
   background: #0b1a33;
   color: #fff;
@@ -1463,6 +1775,8 @@ body.lock { overflow: hidden; }
   padding: 14px 34px;
 }
 .intro-text .btn-more:hover { background: #bd381d; color: #fff; }
+
+
 
 
 /* Ảnh: khung lệch phía sau + huy hiệu */
@@ -1490,6 +1804,8 @@ body.lock { overflow: hidden; }
 .intro-image:hover img { transform: none; }
 
 
+
+
 .intro-badge {
   position: absolute;
   left: -22px;
@@ -1508,12 +1824,16 @@ body.lock { overflow: hidden; }
 .intro-badge span { font-size: 12px; opacity: .9; }
 
 
+
+
 @media (max-width: 900px) {
   .intro-section { padding: 32px 24px; gap: 40px; }
   .intro-image { height: 300px; }
   .intro-image::before { inset: 12px -8px -12px 8px; }
   .intro-badge { left: 12px; bottom: 16px; }
 }
+
+
 
 
 /* ===== CHÚNG TÔI TỰ TIN ===== */
@@ -1544,7 +1864,11 @@ body.lock { overflow: hidden; }
 }
 
 
+
+
 .features-grid { gap: 24px; counter-reset: feat; }
+
+
 
 
 .feature-item {
@@ -1573,6 +1897,8 @@ body.lock { overflow: hidden; }
 }
 
 
+
+
 .feature-icon {
   display: grid;
   place-items: center;
@@ -1586,12 +1912,16 @@ body.lock { overflow: hidden; }
 .feature-item:hover .feature-icon { transform: scale(1.1) rotate(-6deg); }
 
 
+
+
 .feature-item span {
   font-size: 15px;
   font-weight: 500;
   line-height: 1.6;
   color: #f1ece4;
 }
+
+
 
 
 /* ===== CHÚNG TÔI TỰ TIN: viền trên/dưới navy, khung giữa màu kem ===== */
@@ -1602,6 +1932,8 @@ body.lock { overflow: hidden; }
   padding: 70px 20px;           /* độ dày viền navy */
   margin: 30px 0;
 }
+
+
 
 
 /* Dải kem nằm giữa, chừa navy ở trên và dưới */
@@ -1617,6 +1949,8 @@ body.lock { overflow: hidden; }
 }
 
 
+
+
 /* Nội dung nổi lên trên dải kem */
 .features-banner h2,
 .features-banner .features-grid,
@@ -1626,6 +1960,8 @@ body.lock { overflow: hidden; }
 }
 
 
+
+
 /* Chữ đổi sang navy để đọc được trên nền kem */
 .features-banner h2 { color: #0b1a33; }
 .features-banner .section-eyebrow {
@@ -1633,6 +1969,8 @@ body.lock { overflow: hidden; }
   color: #bd381d;
 }
 .feature-item span { color: #0b1a33; }
+
+
 
 
 /* Thẻ: nền trắng ấm, viền nhạt */
@@ -1649,8 +1987,12 @@ body.lock { overflow: hidden; }
 .feature-item::before { color: rgba(189, 56, 29, .35); } /* số 01, 02... */
 
 
+
+
 /* Gạch dưới tiêu đề giữ màu cam/đỏ gạch cho nổi trên nền kem */
 .features-banner h2::after { background: #bd381d; }
+
+
 
 
 /* Vòng tròn icon: bỏ viền mờ, thêm viền kem */
@@ -1659,11 +2001,15 @@ body.lock { overflow: hidden; }
 }
 
 
+
+
 /* ===== CHÚNG TÔI TỰ TIN: khung kem mềm mại, sáng hơn ===== */
 .features-banner {
   background: #001F3F;                 /* viền navy bao quanh */
   padding: 70px clamp(12px, 3vw, 40px);
 }
+
+
 
 
 /* Khung kem: bo tròn, bóng mờ, màu sáng chuyển nhẹ */
@@ -1687,6 +2033,8 @@ body.lock { overflow: hidden; }
 }
 
 
+
+
 /* Thẻ con: mềm, nổi nhẹ, không viền cứng */
 .feature-item {
   background: rgba(255, 255, 255, .75);
@@ -1702,6 +2050,8 @@ body.lock { overflow: hidden; }
 }
 
 
+
+
 /* Số thứ tự và icon dịu hơn */
 .feature-item::before { color: rgba(189, 56, 29, .25); }
 .feature-icon {
@@ -1710,15 +2060,21 @@ body.lock { overflow: hidden; }
 }
 
 
+
+
 /* Chữ: navy hơi dịu để không gắt trên nền sáng */
 .features-banner h2 { color: #14264a; }
 .feature-item span { color: #2a3a5c; }
+
+
 
 
 @media (max-width: 700px) {
   .features-banner::before { border-radius: 32px; top: 40px; bottom: 40px; }
   .features-banner { padding-top: 54px; padding-bottom: 54px; }
 }
+
+
 
 
 /* ===== Tiêu đề "Sản phẩm nổi bật" & "Tin tức": chữ bay bổng ===== */
@@ -1733,6 +2089,8 @@ body.lock { overflow: hidden; }
   text-shadow: 0 3px 14px rgba(189, 56, 29, .15);
   margin-bottom: 48px;
 }
+
+
 
 
 /* Nét gạch trang trí dưới tiêu đề: vạch - sao - vạch */
@@ -1751,7 +2109,11 @@ body.lock { overflow: hidden; }
 }
 
 
+
+
 /* ===== Câu chuyện: ảnh nổi lên khi rê chuột (giống thẻ sản phẩm) ===== */
+
+
 
 
 /* Bỏ hiệu ứng nhấc cả khối, để chỉ có ảnh nổi lên */
@@ -1759,6 +2121,8 @@ body.lock { overflow: hidden; }
   transform: none;
   box-shadow: 0 10px 35px rgba(185, 146, 106, 0.08);
 }
+
+
 
 
 .intro-image {
@@ -1770,6 +2134,8 @@ body.lock { overflow: hidden; }
 .intro-image::before {
   transition: inset .4s ease, border-color .4s ease;
 }
+
+
 
 
 .intro-image:hover {
@@ -1785,6 +2151,8 @@ body.lock { overflow: hidden; }
 }
 
 
+
+
 /* ===== "Chúng tôi tự tin": chữ bay bổng như các tiêu đề khác ===== */
 .features-banner h2 {
   font-family: 'Dancing Script', cursive;
@@ -1797,6 +2165,8 @@ body.lock { overflow: hidden; }
   text-shadow: 0 3px 14px rgba(189, 56, 29, .15);
   margin-bottom: 48px;
 }
+
+
 
 
 /* Thay gạch ngang cũ bằng vạch - sao - vạch giống các tiêu đề khác */
@@ -1816,9 +2186,13 @@ body.lock { overflow: hidden; }
 }
 
 
+
+
 /* ===== Hiện mềm mại khi cuộn tới ===== */
 /* Dùng thuộc tính `translate` (riêng với `transform`) nên không xung đột với hiệu ứng hover */
 .rv { opacity: 0; }
+
+
 
 
 .rv.in {
@@ -1827,10 +2201,14 @@ body.lock { overflow: hidden; }
 }
 
 
+
+
 @keyframes rvUp {
   from { opacity: 0; translate: 0 44px; }
   to   { opacity: 1; translate: 0 0; }
 }
+
+
 
 
 /* Ảnh câu chuyện: trượt từ phải vào */
@@ -1841,6 +2219,8 @@ body.lock { overflow: hidden; }
 }
 
 
+
+
 /* Chữ câu chuyện: trượt từ trái vào */
 .rv.rv-left.in { animation-name: rvLeft; }
 @keyframes rvLeft {
@@ -1849,16 +2229,20 @@ body.lock { overflow: hidden; }
 }
 
 
+
+
 /* Người dùng tắt chuyển động: hiện luôn */
 @media (prefers-reduced-motion: reduce) {
   .rv, .rv.in { opacity: 1; animation: none; }
 }
+
 
 /* ===== BANNER 2: BÔNG TUYẾT RƠI ===== */
 .banner-winter {
   position: relative;
   overflow: hidden;
 }
+
 
 .banner-winter .snow {
   position: absolute;
@@ -1873,10 +2257,12 @@ body.lock { overflow: hidden; }
                0 0 14px rgba(120, 175, 255, .8);   /* viền xanh nhạt để thấy trên nền tuyết trắng */
 }
 
+
 /* Chỉ rơi khi banner đang hiển thị */
 .banner-winter.active .snow {
   animation: snowFall 8s linear infinite;
 }
+
 
 /* Vị trí ngang, kích thước, tốc độ, độ trễ của từng bông */
 .sn1  { left: 4%;  font-size: 18px; animation-duration: 9s;  animation-delay: 0s; }
@@ -1890,6 +2276,7 @@ body.lock { overflow: hidden; }
 .sn9  { left: 88%; font-size: 27px; animation-duration: 11s; animation-delay: 4.5s; }
 .sn10 { left: 95%; font-size: 15px; animation-duration: 8s;  animation-delay: 1.5s; }
 
+
 @keyframes snowFall {
   0%   { opacity: 0;  transform: translate(0, 0) rotate(0deg); }
   10%  { opacity: .95; }
@@ -1898,22 +2285,26 @@ body.lock { overflow: hidden; }
   100% { opacity: 0;  transform: translate(-15px, 540px) rotate(360deg); }
 }
 
+
 /* Điện thoại: bớt tuyết cho nhẹ */
 @media (max-width: 700px) {
   .banner-winter .snow { font-size: 14px; }
   .sn6, .sn7, .sn8, .sn9, .sn10 { display: none; }
 }
 
+
 /* Người dùng tắt chuyển động: ẩn tuyết */
 @media (prefers-reduced-motion: reduce) {
   .banner-winter .snow { display: none; }
 }
+
 
 /* ===== BANNER 3: SAO LẤP LÁNH ===== */
 .banner-blackfriday {
   position: relative;
   overflow: hidden;
 }
+
 
 /* Thiết lập chung cho các ngôi sao */
 .banner-blackfriday .sparkle {
@@ -1925,18 +2316,22 @@ body.lock { overflow: hidden; }
   opacity: 0;
   pointer-events: none; /* Không chặn thao tác bấm banner */
 
+
   text-shadow:
     0 0 5px rgba(255, 230, 163, .9),
     0 0 12px rgba(255, 196, 87, .8),
     0 0 22px rgba(255, 255, 255, .7);
 
+
   transform: scale(.5);
 }
+
 
 /* Chỉ lấp lánh khi banner đang hiển thị */
 .banner-blackfriday.active .sparkle {
   animation: starTwinkle 2.5s ease-in-out infinite;
 }
+
 
 /* Vị trí và thời gian lấp lánh của từng ngôi sao */
 .s1 {
@@ -1946,12 +2341,14 @@ body.lock { overflow: hidden; }
   animation-delay: 0s;
 }
 
+
 .s2 {
   top: 65%;
   left: 25%;
   font-size: 18px;
   animation-delay: .5s;
 }
+
 
 .s3 {
   top: 25%;
@@ -1960,12 +2357,14 @@ body.lock { overflow: hidden; }
   animation-delay: 1s;
 }
 
+
 .s4 {
   top: 70%;
   left: 62%;
   font-size: 22px;
   animation-delay: 1.5s;
 }
+
 
 .s5 {
   top: 20%;
@@ -1974,12 +2373,14 @@ body.lock { overflow: hidden; }
   animation-delay: .8s;
 }
 
+
 .s6 {
   top: 60%;
   left: 92%;
   font-size: 19px;
   animation-delay: 1.8s;
 }
+
 
 /* Hiệu ứng sao sáng lên, thu nhỏ rồi mờ dần */
 @keyframes starTwinkle {
@@ -1988,11 +2389,13 @@ body.lock { overflow: hidden; }
     transform: scale(.5) rotate(0deg);
   }
 
+
   50% {
     opacity: 1;
     transform: scale(1.3) rotate(45deg);
   }
 }
+
 
 /* Điện thoại: giảm kích thước và số lượng sao */
 @media (max-width: 700px) {
@@ -2000,10 +2403,12 @@ body.lock { overflow: hidden; }
     font-size: 16px;
   }
 
+
   .s4, .s5, .s6 {
     display: none;
   }
 }
+
 
 /* Người dùng tắt chuyển động: ẩn hiệu ứng */
 @media (prefers-reduced-motion: reduce) {
@@ -2011,4 +2416,9 @@ body.lock { overflow: hidden; }
     display: none;
   }
 }
+
+
+
+
+
 

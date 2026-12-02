@@ -9,9 +9,8 @@
    
     <link rel="stylesheet" href="dangnhapdangki.css">
     <link rel="stylesheet" href="header.css">
-    <link rel="stylesheet" href="footer.css">
     <script src="float.js" defer></script>
-    
+    <script src="dangnhapdangki.js" defer></script>
 </head>
 <body>
 
@@ -19,10 +18,13 @@
 <div id="site-header"></div>
 <script src="header.js"></script>
 
+
 <!-- THANH ĐIỀU HƯỚNG -->
-<nav class="breadcrumb" aria-label="Breadcrumb">
-  <a href="trangchu.html">Trang chủ</a><span>/</span>Đăng nhập & Đăng ký
-</nav>
+<div class="breadcrumb">
+    <a href="trangchu.html">Trang chủ</a>
+    <span>/</span>
+    <span id="breadcrumb-current">Đăng ký</span>
+</div>
 
 
 <div class="container">
@@ -31,9 +33,6 @@
     <!-- ĐĂNG KÝ -->
     <div id="register">
         <h1>Đăng ký</h1>
-<p id="register-error"
-   style="display:none;color:var(--err);font-size:15px;">
-</p>
 
 
         <p id="register-error" style="display: none; color: var(--err); font-size: 17px; margin: 0 0 20px;"></p>
@@ -41,7 +40,6 @@
 
         <label>Họ tên *</label>
         <input type="text" id="ten" placeholder="Nhập họ tên">
-
 
 
         <label>Email *</label>
@@ -101,6 +99,7 @@
             <b>Quên mật khẩu?</b>
         </p>
 
+
         <button onclick="dangNhap()">Đăng nhập</button>
 
 
@@ -108,6 +107,7 @@
             Bạn chưa có tài khoản? <b>Đăng ký ngay</b>
         </p>
     </div>
+
 
     <!-- QUÊN MẬT KHẨU -->
     <div id="forgot" class="hidden">
@@ -137,8 +137,15 @@
             Quay lại <b>Đăng nhập</b>
         </p>
     </div>
+
+
 </div>
- <script src="footer.js"></script>
+
 
 </body>
 </html>
+
+
+
+
+

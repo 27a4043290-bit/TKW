@@ -5,8 +5,7 @@
 
 
     // 1. CẤU HÌNH
-    const KEY = 'cart';                 // giỏ hàng thật
-    const CHECKOUT_KEY = 'checkout';    // sản phẩm được chọn để thanh toán (trang giỏ hàng ghi)
+    const KEY = 'cart';
 const ORDERS_KEY = 'muse_orders';   // trùng với key mà canhan.js đọc
 const FEE_IN = 25000;
 const FEE_OUT = 35000;
@@ -31,7 +30,7 @@ const VOUCHERS = {
     GIAM10:     { type: 'percent', value: 0.1,   min: 0,      text: 'Giảm 10% tiền hàng' }
 };
     const HOME_URL = 'trangchu.html';
-    const PROFILE_URL = 'taikhoan.html';  // đổi thành 'taikhoan.html' nếu trang của bạn tên vậy
+    const PROFILE_URL = 'canhan.html';  // đổi thành 'taikhoan.html' nếu trang của bạn tên vậy
 
 
     const INNER = [
@@ -120,56 +119,23 @@ let orderCode = newOrderCode();
 
 
     // 4. ĐỌC VÀ LƯU GIỎ HÀNG
-    // Đọc một mảng JSON từ localStorage (null nếu chưa có / hỏng)
-    function readJSON(k) {
+    function loadCart() {
         try {
-            const d = JSON.parse(localStorage.getItem(k));
-            return Array.isArray(d) ? d : null;
+            const data = JSON.parse(localStorage.getItem(KEY) || '[]');
+            return Array.isArray(data) ? data : [];
         } catch (e) {
-            return null;
+            return [];
         }
     }
 
-    const keyOf = it => it.key || it.id;
 
-    // Danh sách cần thanh toán:
-    //  - có khóa "checkout" (do trang giỏ hàng ghi khi bấm Thanh toán) → chỉ các sản phẩm đó,
-    //    lấy số liệu mới nhất từ giỏ thật (sản phẩm đã bị xóa khỏi giỏ sẽ tự bị loại)
-    //  - không có khóa "checkout" (vào thẳng trang này) → cả giỏ
-    function loadCart() {
-        const full = readJSON(KEY) || [];
-        const co = readJSON(CHECKOUT_KEY);
-        if (co === null) return full;
-        return co
-            .map(it => full.find(x => keyOf(x) === keyOf(it)))
-            .filter(Boolean);
-    }
-
-
-    // Lưu thay đổi (tăng/giảm/xóa/đặt hàng xong) về giỏ thật:
-    // chỉ đụng tới các sản phẩm thuộc đợt thanh toán này, sản phẩm khác giữ nguyên.
     function saveCart() {
-        const full = readJSON(KEY) || [];
-        const mine = new Map(cart.map(it => [keyOf(it), it]));
-
-        const next = full
-            .filter(x => !batchKeys.has(keyOf(x)) || mine.has(keyOf(x)))
-            .map(x => mine.has(keyOf(x)) ? { ...x, qty: mine.get(keyOf(x)).qty } : x);
-
-        localStorage.setItem(KEY, JSON.stringify(next));
-        localStorage.setItem(CHECKOUT_KEY, JSON.stringify(cart));
-
-        // Bỏ tick những sản phẩm không còn trong giỏ (trang giỏ hàng dùng khóa này)
-        const keys = new Set(next.map(keyOf));
-        const sel = (readJSON('cartSelected') || []).filter(k => keys.has(k));
-        localStorage.setItem('cartSelected', JSON.stringify(sel));
-
+        localStorage.setItem(KEY, JSON.stringify(cart));
         window.dispatchEvent(new Event('cart-updated'));
     }
 
 
     let cart = loadCart();
-    const batchKeys = new Set(cart.map(keyOf));   // các sản phẩm thuộc đợt thanh toán này
 
 
     // MỚI: lưu đơn hàng để trang tài khoản đọc
@@ -889,3 +855,6 @@ renderStats();
 window.addEventListener('orders-updated', renderStats);
 window.addEventListener('storage', renderStats);   // khi tab khác vừa đặt hàng
 window.addEventListener('pageshow', renderStats);  // khi quay lại bằng nút Back
+
+
+

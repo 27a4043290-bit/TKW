@@ -8,8 +8,12 @@ document.addEventListener("DOMContentLoaded", function () {
     [".product-grid-home .product-card-home", "", true],
 
 
+
+
     [".intro-text", "rv-left", false],
     [".intro-image", "rv-right", false],
+
+
 
 
     [".features-banner .section-eyebrow", "", false],
@@ -17,8 +21,12 @@ document.addEventListener("DOMContentLoaded", function () {
     [".feature-item", "", true],
 
 
+
+
     [".news-section h2", "", false],
     [".news-card", "", true],
+
+
 
 
     // Giữ tương thích với class cũ nếu bạn đã gắn trong HTML
@@ -26,7 +34,11 @@ document.addEventListener("DOMContentLoaded", function () {
   ];
 
 
+
+
   const elements = [];
+
+
 
 
   targets.forEach(([selector, extraClass, stagger]) => {
@@ -36,8 +48,12 @@ document.addEventListener("DOMContentLoaded", function () {
       if (extraClass) el.classList.add(extraClass);
 
 
+
+
       // Hiện lần lượt: mỗi thẻ trễ hơn thẻ trước 0.12s (tối đa 5 thẻ)
       if (stagger) el.style.setProperty("--d", (i % 5) * 0.12 + "s");
+
+
 
 
       elements.push(el);
@@ -45,11 +61,15 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
 
+
+
   // Trình duyệt cũ không hỗ trợ: hiện luôn
   if (!("IntersectionObserver" in window)) {
     elements.forEach(el => el.classList.add("in"));
     return;
   }
+
+
 
 
   const observer = new IntersectionObserver((entries) => {
@@ -65,18 +85,26 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
 
+
+
   elements.forEach(el => observer.observe(el));
 });
        
 // ===== HIỆU ỨNG TRƯỢT BANNER THE MUSE =====
 
 
+
+
 document.addEventListener("DOMContentLoaded", function () {
     const slider = document.querySelector(".banner-slider");
 
 
+
+
     // Nếu trang không có banner thì dừng
     if (!slider) return;
+
+
 
 
     const track = slider.querySelector(".banner-track");
@@ -86,7 +114,11 @@ document.addEventListener("DOMContentLoaded", function () {
     const nextBtn = slider.querySelector(".banner-arrow.next");
 
 
+
+
     let currentIndex = 0;
+
+
 
 
     // Cập nhật vị trí banner
@@ -97,17 +129,25 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
 
+
+
         if (index >= slides.length) {
             index = 0;
         }
 
 
+
+
         currentIndex = index;
+
+
 
 
         // Trượt cả dải banner sang trái
         track.style.transform =
             `translateX(-${currentIndex * 100}%)`;
+
+
 
 
         // Cập nhật trạng thái banner và chấm tròn
@@ -116,10 +156,14 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
 
+
+
         dots.forEach((dot, i) => {
             dot.classList.toggle("active", i === currentIndex);
         });
     }
+
+
 
 
     // Nhấn mũi tên phải: sang banner tiếp theo
@@ -128,10 +172,14 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
+
+
     // Nhấn mũi tên trái: quay lại banner trước
     prevBtn.addEventListener("click", function () {
         showSlide(currentIndex - 1);
     });
+
+
 
 
     // Nhấn chấm tròn để chuyển trực tiếp banner
@@ -142,6 +190,8 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
+
+
     // Đặt banner đầu tiên làm trạng thái ban đầu
     showSlide(0);
 });
@@ -149,5 +199,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 
+
+
+
+
    
+
+
+
+
+
 

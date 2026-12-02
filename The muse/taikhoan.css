@@ -1,7 +1,3 @@
-/* Font giống trang Liên hệ */
-@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@800&display=swap");
-
 :root{
   --bg:#fff4ec;
   --bg2:#fdeee3;
@@ -15,11 +11,7 @@
   --peach-soft:#fde5d3;
   --crumb:#fde8cf;
   --radius:16px;
-
-  --font: Roboto, Arial, sans-serif;
-  --font-main: var(--font);
-  --gap: clamp(14px, 2.6vw, 40px);
-  --pad: clamp(16px, 5vw, 80px);
+  --font:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -29,6 +21,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 ul{list-style:none}
 :focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 
+
 /* Icon */
 .ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .ic.fill{fill:currentColor;stroke:none}
@@ -36,12 +29,32 @@ ul{list-style:none}
 .ic.xs{width:13px;height:13px}
 .ic.xl-ic{width:46px;height:46px;color:#ec7a4c;stroke-width:1.5}
 
+
+/* Header */
+.topbar{display:flex;align-items:center;gap:32px;padding:18px 44px}
+.logo{display:flex;flex-direction:column;align-items:center;line-height:1;color:var(--brand-dark)}
+.logo span{font-family:'Dancing Script',cursive;font-size:38px;font-weight:600}
+.logo small{font-size:9px;letter-spacing:.35em;margin-top:2px;padding-left:.35em}
+.nav{display:flex;gap:30px;margin:0 auto;font-size:14.5px;font-weight:500}
+.nav a{display:flex;align-items:center;gap:6px;padding:6px 0;position:relative}
+.nav a.active{font-weight:700}
+.nav a:hover{color:var(--brand)}
+.actions{display:flex;align-items:center;gap:18px}
+.icon-btn{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;position:relative}
+.icon-btn:hover{background:var(--peach-soft)}
+.icon-btn .ic{width:26px;height:26px}
+.avatar-btn{width:46px;height:46px;border-radius:50%;background:var(--peach);color:var(--brand-dark);display:grid;place-items:center}
+.avatar-btn .ic{width:24px;height:24px}
+.badge{position:absolute;top:-4px;right:-6px;min-width:20px;height:20px;border-radius:10px;background:#d96a1f;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 5px}
+
+
 /* Layout */
 .page{max-width:1344px;margin:0 auto;padding:0 28px 48px}
-.breadcrumb{display:flex;align-items:center;gap:8px;width:100%;background:var(--bar);padding:18px 5vw;font-size:15px;line-height:normal;color:var(--muted)}
+.breadcrumb{display:flex;align-items:center;gap:8px;background:var(--crumb);padding:10px 16px;border-radius:12px;font-size:13px;color:#5d3a26;margin-bottom:22px;border:1px solid #f6dcc0}
 .layout{display:grid;grid-template-columns:257px 1fr;gap:28px;align-items:start}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}
 .muted{color:var(--muted)}
+
 
 /* Sidebar */
 .sidebar{padding:30px 14px 22px;text-align:center}
@@ -54,6 +67,7 @@ ul{list-style:none}
 .menu-item.active .ic{color:#6b1f0a}
 .menu .sep{height:1px;background:var(--line);margin:10px 4px}
 
+
 /* Avatar */
 .avatar{border-radius:50%;background:var(--peach);color:#fff;display:grid;place-items:center;position:relative;margin:0 auto;overflow:visible}
 .avatar>.ic{width:55%;height:55%}
@@ -62,6 +76,7 @@ ul{list-style:none}
 .avatar img.photo{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover}
 .avatar-edit{position:absolute;right:-6px;bottom:2px;width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--brand-dark);box-shadow:0 2px 8px rgba(120,60,20,.15)}
 .avatar-edit:hover{background:var(--peach-soft)}
+
 
 /* Hero */
 .content{display:flex;flex-direction:column;gap:22px;min-width:0}
@@ -78,11 +93,13 @@ ul{list-style:none}
 .btn-fill{padding:10px 22px;border-radius:10px;background:var(--brand);color:#fff;font-weight:600;font-size:14px}
 .btn-fill:hover{background:var(--brand-dark)}
 
+
 /* Stats */
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .stat{display:flex;align-items:center;gap:22px;padding:18px 32px}
 .stat b{display:block;font-size:30px;line-height:1.1;font-weight:700}
 .stat span{color:var(--muted);font-size:15px}
+
 
 /* Panel */
 .panel{padding:6px 22px 8px}
@@ -104,6 +121,7 @@ ul{list-style:none}
 .row:hover{background:var(--bg2)}
 .panel.flash{animation:flash 1s ease}
 @keyframes flash{0%{box-shadow:0 0 0 3px rgba(212,87,42,.35)}100%{box-shadow:0 0 0 3px transparent}}
+
 
 /* Hạng thành viên */
 .tier{--tc:#c9825b}
@@ -130,6 +148,7 @@ ul{list-style:none}
 .perks li{display:flex;align-items:flex-start;gap:8px;font-size:14.5px}
 .perks li .ic{width:18px;height:18px;color:var(--brand);stroke-width:2.2;margin-top:2px}
 
+
 /* Modal */
 .modal{position:fixed;inset:0;background:rgba(40,20,10,.4);display:grid;place-items:center;padding:20px;z-index:50}
 .modal[hidden]{display:none}
@@ -144,7 +163,13 @@ ul{list-style:none}
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#3a2418;color:#fff;padding:12px 22px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:60}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
+
 /* Responsive */
+@media (max-width:1100px){
+  .topbar{padding:14px 20px;gap:16px;flex-wrap:wrap}
+  .nav{order:3;width:100%;margin:0;overflow-x:auto;gap:22px;padding-bottom:4px}
+  .actions{margin-left:auto}
+}
 @media (max-width:900px){
   .layout{grid-template-columns:1fr}
   .hero{flex-direction:column;align-items:flex-start;gap:20px;padding:28px 24px}
@@ -158,10 +183,13 @@ ul{list-style:none}
 }
 
 
+
+
 /* =================================
    THE MUSE - PERSONAL PAGE COLOR
    Tông kem - vàng - navy - cam đất
 ================================= */
+
 
 :root {
     --bg: #FFF8F1;
@@ -170,11 +198,13 @@ ul{list-style:none}
     --ink: #0B1A33;
     --muted: #7A7F8A;
 
+
     --primary: #0B1A33;
     --accent: #FFD080;
     --accent-dark: #C83E1C;
     --border: #E9DCCD;
 }
+
 
 /* Nền toàn trang */
 body {
@@ -182,25 +212,30 @@ body {
     color: var(--ink);
 }
 
+
 /* Thanh đường dẫn */
 .breadcrumb {
     background: var(--bar) !important;
-    color: var(--muted);
+    color: var(--ink);
 }
+
 
 .breadcrumb a {
-    color: inherit;
+    color: #7A7F8A;
 }
 
+
 .breadcrumb a:hover {
-    color: var(--price, var(--accent-dark));
+    color: var(--accent-dark);
 }
+
 
 /* Các khung nội dung */
 .card {
     background: var(--card) !important;
     border-color: var(--border);
 }
+
 
 /* Tiêu đề và nội dung */
 .page h1,
@@ -211,9 +246,11 @@ body {
     color: var(--ink);
 }
 
+
 .muted {
     color: var(--muted);
 }
+
 
 /* Menu bên trái */
 .menu-item {
@@ -221,16 +258,19 @@ body {
     transition: .2s ease;
 }
 
+
 .menu-item:hover {
     background: var(--bg);
     color: var(--accent-dark);
 }
+
 
 .menu-item.active {
     background: var(--bar) !important;
     color: var(--ink) !important;
     border-color: var(--accent);
 }
+
 
 /* Nút chỉnh sửa hồ sơ */
 .btn-outline {
@@ -239,10 +279,12 @@ body {
     background: #FFFFFF;
 }
 
+
 .btn-outline:hover {
     background: var(--bar);
     color: var(--ink);
 }
+
 
 /* Hạng thành viên */
 .tier-badge {
@@ -250,13 +292,16 @@ body {
     color: var(--accent-dark);
 }
 
+
 .tier-body {
     background: #FFFCF8;
 }
 
+
 .progress {
     background: #F1E5D8;
 }
+
 
 .progress span {
     background: linear-gradient(
@@ -266,15 +311,18 @@ body {
     );
 }
 
+
 .steps li.reached {
     color: var(--accent-dark);
 }
+
 
 /* Nhãn hạng thành viên */
 .tag {
     background: var(--bar);
     color: var(--accent-dark);
 }
+
 
 /* Đơn hàng */
 .order {
@@ -283,13 +331,16 @@ body {
     color: var(--ink);
 }
 
+
 .order:hover {
     background: var(--bar);
 }
 
+
 .order-info strong {
     color: var(--ink);
 }
+
 
 /* Trạng thái đơn hàng */
 .status {
@@ -297,15 +348,18 @@ body {
     color: var(--accent-dark);
 }
 
+
 /* Các nút cài đặt */
 .row {
     color: var(--ink);
     border-color: var(--border);
 }
 
+
 .row:hover {
     background: var(--bg);
 }
+
 
 /* Modal */
 .modal-box {
@@ -313,9 +367,11 @@ body {
     color: var(--ink);
 }
 
+
 .modal-box h3 {
     color: var(--ink);
 }
+
 
 /* Nút lưu */
 .btn-fill {
@@ -324,10 +380,12 @@ body {
     border-color: var(--primary);
 }
 
+
 .btn-fill:hover {
     background: var(--accent-dark);
     border-color: var(--accent-dark);
 }
+
 
 /* Ảnh đại diện */
 .avatar {
@@ -335,64 +393,12 @@ body {
     color: var(--primary);
 }
 
+
 /* Thông báo */
 .toast {
     background: var(--primary);
     color: #FFFFFF;
 }
 
-/* 4 mốc hạng cách đều nhau */
-/* 4 mốc hạng cách đều nhau */
-.steps {
-  display: block;
-  position: relative;
-  height: 44px;
-  margin: 10px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.steps li {
-  position: absolute;
-  top: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center !important;
-  text-align: center !important;
-  white-space: nowrap;
-}
-.steps li:nth-child(1) { left: 0; }
-.steps li:nth-child(2) { left: 33.333%; transform: translateX(-50%); }
-.steps li:nth-child(3) { left: 66.666%; transform: translateX(-50%); }
-.steps li:nth-child(4) { right: 0; }
-/* Hai ô thống kê bấm được */
-a.stat { color: inherit; text-decoration: none; cursor: pointer; transition: transform .15s, box-shadow .15s; }
-a.stat:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,.08); }
 
 
-/* Toàn bộ trang sử dụng Roboto */
-body,
-body * {
-  font-family: Roboto, Arial, sans-serif;
-}
-
-/* Giữ font riêng cho logo */
-.logo span {
-  font-family: 'Dancing Script', cursive;
-}
-
-/* Tiêu đề nổi bật sử dụng Playfair Display */
-.page h1 {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-weight: 800;
-}
-
-/* Đảm bảo các thành phần nhập liệu đồng bộ */
-input,
-button,
-textarea,
-select {
-  font-family: Roboto, Arial, sans-serif;
-}
-
-/* Khoảng cách giữa thanh breadcrumb và khung sidebar + khung hồ sơ (không đụng tới .breadcrumb) */
-body main.page .layout{padding-top:32px !important}
