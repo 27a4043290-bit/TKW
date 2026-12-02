@@ -1,6 +1,13 @@
 // Tên file trang tài khoản
 var TAIKHOAN_URL = "taikhoan.html";
 
+// Ghi #hash lên thanh địa chỉ nhưng KHÔNG kích hoạt sự kiện hashchange
+function datHash(hash) {
+    try {
+        history.replaceState(null, "", hash);
+    } catch (e) {}
+}
+
 
 function hienDangNhap() {
     document.getElementById("register").classList.add("hidden");
@@ -9,6 +16,7 @@ function hienDangNhap() {
 
 
     document.getElementById("breadcrumb-current").textContent = "Đăng nhập";
+    datHash("#dang-nhap");
 }
 
 
@@ -19,6 +27,7 @@ function hienDangKy() {
 
 
     document.getElementById("breadcrumb-current").textContent = "Đăng ký";
+    datHash("#dang-ky");
 }
 
 
@@ -29,6 +38,7 @@ function hienQuenMatKhau() {
 
 
     document.getElementById("breadcrumb-current").textContent = "Quên mật khẩu";
+    datHash("#quen-mat-khau");
 
 
     document.getElementById("forgot-error").style.display = "none";
@@ -126,7 +136,8 @@ function dangNhap() {
 
     var error = document.getElementById("login-error");
     var success = document.getElementById("login-success");
-    var remember = document.getElementById("rememberPassword").checked;
+    var rememberBox = document.getElementById("rememberPassword");
+    var remember = rememberBox ? rememberBox.checked : false;
 
 
     if (!email || !pass) {
@@ -262,10 +273,19 @@ function doiMatKhau() {
 }
 
 
-function theoLienKet() {
-    if (location.hash === "#dang-nhap") {
+// macDinh = true khi mới vào trang: không có #hash thì hiện form Đăng ký.
+// Khi chỉ đổi #hash (bấm link href="#"...) mà hash rỗng/lạ thì KHÔNG đổi form,
+// tránh việc bấm "Đăng nhập" lại bị chuyển về "Đăng ký".
+function theoLienKet(macDinh) {
+    var h = location.hash;
+
+    if (h === "#dang-nhap") {
         hienDangNhap();
-    } else {
+    } else if (h === "#dang-ky") {
+        hienDangKy();
+    } else if (h === "#quen-mat-khau") {
+        hienQuenMatKhau();
+    } else if (macDinh === true) {
         hienDangKy();
     }
 }
@@ -273,7 +293,7 @@ function theoLienKet() {
 
 // KHỞI CHẠY KHI TRANG ĐÃ NẠP XONG DOM
 document.addEventListener("DOMContentLoaded", function() {
-    theoLienKet();
+    theoLienKet(true);
 
 
     // TỰ ĐỘNG ĐIỀN TÀI KHOẢN ĐÃ GHI NHỚ
@@ -284,9 +304,10 @@ document.addEventListener("DOMContentLoaded", function() {
     if (rememberedEmail && rememberedPass) {
         document.getElementById("loginEmail").value = rememberedEmail;
         document.getElementById("loginPass").value = rememberedPass;
-        document.getElementById("rememberPassword").checked = true;
+        var rememberBoxInit = document.getElementById("rememberPassword");
+        if (rememberBoxInit) rememberBoxInit.checked = true;
     }
 });
 
 
-window.addEventListener("hashchange", theoLienKet);
+window.addEventListener("hashchange", function() { theoLienKet(false); });

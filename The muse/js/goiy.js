@@ -1,93 +1,105 @@
 
 
+
+
 const products = [
+
 
     // ==========================================
     // MOUSSE
     // ==========================================
 
+
     {
         id: "chocoflan",
         name: "ChocoFlan",
         category: "mousse",
-        priceMin: 55000,
-        priceMax: 145000,
-        sizes: "10cm / 16cm",
+        priceMin: 120000,
+        priceMax: 150000,
+        sizes: "12cm / 16cm",
         image: "https://the350f.com/wp-content/uploads/2026/04/ChocoFlan-CT-2.jpg",
-        link: "banhmousse/choco.html",
+        link: "mousse/choco.html",
         need: ["bestseller"],
         tag: "Bán chạy"
     },
+
 
     {
         id: "tiramisu",
         name: "Tiramisu",
         category: "mousse",
-        priceMin: 60000,
-        priceMax: 155000,
-        sizes: "10cm / 16cm",
+        priceMin: 120000,
+        priceMax: 150000,
+        sizes: "12cm / 16cm",
         image: "https://the350f.com/wp-content/uploads/2025/05/ChiTietTiramisu-3.jpg",
-        link: "banhmousse/trms.html",
+        link: "mousse/trms.html",
         need: ["favorite"],
         tag: "Yêu thích"
     },
+
 
     {
         id: "mousse-dua-luoi",
         name: "Mousse dưa lưới",
         category: "mousse",
-        priceMin: 65000,
-        priceMax: 165000,
-        sizes: "10cm / 16cm",
+        priceMin: 120000,
+        priceMax: 150000,
+        sizes: "12cm / 16cm",
         image: "https://the350f.com/wp-content/uploads/2025/05/CT-Dua-1.jpg",
-        link: "banhmousse/dualuoi.html",
+        link: "mousse/dualuoi.html",
         need: ["gift"],
         tag: "Gợi ý quà tặng"
     },
+
 
     {
         id: "mouse-dau",
         name: "Mousse dâu",
         category: "mousse",
-        priceMin: 65000,
-        priceMax: 165000,
-        sizes: "10cm / 16cm",
+        priceMin: 120000,
+        priceMax: 150000,
+        sizes: "12cm / 16cm",
         image: "https://the350f.com/wp-content/uploads/2025/05/CT-Dau-4.jpg",
-        link: "banhmousse/dau.html",
+        link: "mousse/dau.html",
         need: ["favorite"],
         tag: "Yêu thích"
     },
+
 
     {
         id: "mouse-tra-nhan",
         name: "Mousse Trà nhãn",
         category: "mousse",
-        priceMin: 65000,
-        priceMax: 165000,
-        sizes: "10cm / 16cm",
+        priceMin: 120000,
+        priceMax: 150000,
+        sizes: "12cm / 16cm",
         image: "https://the350f.com/wp-content/uploads/2026/07/Tra-nhan-2026-2.jpg",
-        link: "banhmousse/tranhan.html",
+        link: "mousse/tranhan.html",
         need: ["gift"],
         tag: "Gợi ý quà tặng"
     },
+
 
     {
         id: "mouse-xoai",
         name: "Mousse xoài",
         category: "mousse",
-        priceMin: 60000,
-        priceMax: 155000,
-        sizes: "10cm / 16cm",
+        priceMin: 120000,
+        priceMax: 150000,
+        sizes: "12cm / 16cm",
         image: "https://the350f.com/wp-content/uploads/2025/05/Ban-sao-cua-_IMG2338-copy.jpg",
-        link: "banhmousse/xoai.html",
+        link: "mousse/xoai.html",
         need: ["bestseller"],
         tag: "Bán chạy"
     },
 
 
+
+
     // ==========================================
     // CROISSANT
     // ==========================================
+
 
     {
         id: "croissant-xoan-oc",
@@ -102,6 +114,7 @@ const products = [
         tag: "Gợi ý quà tặng"
     },
 
+
     {
         id: "croissant-det-nhan-ho-dao",
         name: "Bánh sừng bò dẹt nhân hồ đào",
@@ -114,6 +127,7 @@ const products = [
         need: ["favorite"],
         tag: "Yêu thích"
     },
+
 
     {
         id: "croissant-dau-tay",
@@ -128,6 +142,7 @@ const products = [
         tag: "Bán chạy"
     },
 
+
     {
         id: "croissant",
         name: "Bánh sừng bò",
@@ -141,6 +156,7 @@ const products = [
         tag: "Bán chạy"
     },
 
+
     {
         id: "croissant-socola",
         name: "Bánh sừng bò socola",
@@ -153,6 +169,7 @@ const products = [
         need: ["favorite"],
         tag: "Yêu thích"
     },
+
 
     {
         id: "croissant-mix",
@@ -168,9 +185,12 @@ const products = [
     },
 
 
+
+
     // ==========================================
     // TRUNG THU
     // ==========================================
+
 
     {
         id: "tham-cam-xa-xiu",
@@ -185,6 +205,7 @@ const products = [
         tag: "Bán chạy"
     },
 
+
     {
         id: "tham-cam-ngu-hat",
         name: "Thập cẩm ngũ hạt",
@@ -197,6 +218,7 @@ const products = [
         need: ["gift"],
         tag: "Gợi ý quà tặng"
     },
+
 
     {
         id: "buoi-hong",
@@ -211,6 +233,7 @@ const products = [
         tag: "Yêu thích"
     },
 
+
     {
         id: "oi-hong-dau-tam",
         name: "Ổi hồng dâu tằm",
@@ -224,6 +247,7 @@ const products = [
         tag: "Yêu thích"
     },
 
+
     {
         id: "tao-do",
         name: "Táo đỏ",
@@ -236,6 +260,7 @@ const products = [
         need: ["gift"],
         tag: "Gợi ý quà tặng"
     },
+
 
     {
         id: "vai-thieu-thanh-long-do",
@@ -251,9 +276,12 @@ const products = [
     },
 
 
+
+
     // ==========================================
     // DONUT
     // ==========================================
+
 
     {
         id: "donut-kem-dau",
@@ -268,6 +296,7 @@ const products = [
         tag: "Bán chạy"
     },
 
+
     {
         id: "donut-kem-banh-quy-vani",
         name: "Kem bánh quy vani",
@@ -280,6 +309,7 @@ const products = [
         need: ["favorite"],
         tag: "Yêu thích"
     },
+
 
     {
         id: "donut-matcha-dau-tay",
@@ -294,6 +324,7 @@ const products = [
         tag: "Yêu thích"
     },
 
+
     {
         id: "banh-quy",
         name: "Bánh quy kem vani socola",
@@ -306,6 +337,7 @@ const products = [
         need: ["bestseller"],
         tag: "Bán chạy"
     },
+
 
     {
         id: "donut-kem-vani-dau",
@@ -320,6 +352,7 @@ const products = [
         tag: "Gợi ý quà tặng"
     },
 
+
     {
         id: "donut-kem-dulcey",
         name: "Bánh Donut kem Dulcey",
@@ -333,12 +366,16 @@ const products = [
         tag: "Gợi ý quà tặng"
     }
 
+
 ];
+
+
 
 
 /* =====================================================
    2. CÁC BIẾN LỌC
    ===================================================== */
+
 
 let currentCategory = "all";
 let currentNeed = "all";
@@ -346,32 +383,43 @@ let currentPrice = "all";
 let currentSort = "default";
 
 
+
+
 /* =====================================================
    3. ĐỊNH DẠNG GIÁ TIỀN
    ===================================================== */
+
 
 function formatPrice(price) {
     return price.toLocaleString("vi-VN") + "đ";
 }
 
 
+
+
 /* =====================================================
    4. HIỂN THỊ GIÁ
    ===================================================== */
+
 
 function displayPrice(product) {
     return `${formatPrice(product.priceMin)} - ${formatPrice(product.priceMax)}`;
 }
 
 
+
+
 /* =====================================================
    5. TẠO THẺ SẢN PHẨM
    ===================================================== */
 
+
 function createProductCard(product) {
+
 
     return `
         <a href="${product.link}" class="product-card">
+
 
             <div class="product-image">
                 <img
@@ -381,45 +429,59 @@ function createProductCard(product) {
                     onerror="this.onerror=null; this.src='images/no-image.jpg';"
                 >
 
+
                 <span class="product-tag">${product.tag}</span>
             </div>
 
+
             <div class="product-info">
+
 
                 <p class="product-category">
                     ${product.category.toUpperCase()}
                 </p>
 
+
                 <h3 class="product-name">
                     ${product.name}
                 </h3>
+
 
                 <p class="product-size">
                     Kích thước: ${product.sizes}
                 </p>
 
+
                 <p class="product-price">
                     ${displayPrice(product)}
                 </p>
+
 
                 <span class="product-detail">
                     Xem chi tiết
                 </span>
 
+
             </div>
+
 
         </a>
     `;
 }
 
 
+
+
 /* =====================================================
    6. LỌC SẢN PHẨM
    ===================================================== */
 
+
 function filterProducts() {
 
+
     let result = [...products];
+
 
     // Lọc theo loại bánh
     if (currentCategory !== "all") {
@@ -428,12 +490,14 @@ function filterProducts() {
         );
     }
 
+
     // Lọc theo nhu cầu
     if (currentNeed !== "all") {
         result = result.filter(product =>
             product.need.includes(currentNeed)
         );
     }
+
 
     // Lọc theo giá
     if (currentPrice === "under50") {
@@ -442,6 +506,7 @@ function filterProducts() {
         );
     }
 
+
     else if (currentPrice === "50to100") {
         result = result.filter(product =>
             product.priceMin >= 50000 &&
@@ -449,11 +514,13 @@ function filterProducts() {
         );
     }
 
+
     else if (currentPrice === "over100") {
         result = result.filter(product =>
             product.priceMax > 100000
         );
     }
+
 
     // Sắp xếp
     if (currentSort === "low") {
@@ -462,11 +529,13 @@ function filterProducts() {
         );
     }
 
+
     else if (currentSort === "high") {
         result.sort((a, b) =>
             b.priceMin - a.priceMin
         );
     }
+
 
     else if (currentSort === "name") {
         result.sort((a, b) =>
@@ -474,40 +543,53 @@ function filterProducts() {
         );
     }
 
+
     renderProducts(result);
 }
+
+
 
 
 /* =====================================================
    7. HIỂN THỊ DANH SÁCH SẢN PHẨM
    ===================================================== */
 
+
 function renderProducts(list) {
+
 
     const productGrid = document.getElementById("productGrid");
     const productCount = document.getElementById("productCount");
     const emptyMessage = document.getElementById("emptyMessage");
 
+
     if (!productGrid) return;
 
+
     productGrid.innerHTML = "";
+
 
     if (productCount) {
         productCount.textContent = `Tìm thấy ${list.length} sản phẩm`;
     }
 
+
     if (list.length === 0) {
+
 
         if (emptyMessage) {
             emptyMessage.style.display = "block";
         }
 
+
         return;
     }
+
 
     if (emptyMessage) {
         emptyMessage.style.display = "none";
     }
+
 
     productGrid.innerHTML = list
         .map(product => createProductCard(product))
@@ -515,23 +597,33 @@ function renderProducts(list) {
 }
 
 
+
+
 /* =====================================================
    8. XỬ LÝ CÁC NÚT LỌC
    ===================================================== */
 
+
 function setupFilter(containerId, filterType) {
+
 
     const container = document.getElementById(containerId);
 
+
     if (!container) return;
+
 
     container.addEventListener("click", function(event) {
 
+
         const button = event.target.closest("button");
+
 
         if (!button || !container.contains(button)) return;
 
+
         let value;
+
 
         if (filterType === "category") {
             value = button.dataset.category ||
@@ -539,11 +631,13 @@ function setupFilter(containerId, filterType) {
                     button.dataset.filter;
         }
 
+
         else if (filterType === "need") {
             value = button.dataset.need ||
                     button.dataset.value ||
                     button.dataset.filter;
         }
+
 
         else if (filterType === "price") {
             value = button.dataset.price ||
@@ -551,63 +645,87 @@ function setupFilter(containerId, filterType) {
                     button.dataset.filter;
         }
 
+
         if (!value) return;
+
 
         // Cập nhật trạng thái nút
         container.querySelectorAll("button").forEach(btn => {
             btn.classList.remove("active");
         });
 
+
         button.classList.add("active");
+
 
         // Cập nhật bộ lọc
         if (filterType === "category") {
             currentCategory = value;
         }
 
+
         else if (filterType === "need") {
             currentNeed = value;
         }
 
+
         else if (filterType === "price") {
             currentPrice = value;
         }
+
 
         filterProducts();
     });
 }
 
 
+
+
 /* =====================================================
    9. KHỞI TẠO BỘ LỌC VÀ SẮP XẾP
    ===================================================== */
 
+
 document.addEventListener("DOMContentLoaded", function() {
+
 
     // Lọc nhu cầu
     setupFilter("needFilters", "need");
 
+
     // Lọc loại bánh
     setupFilter("categoryFilters", "category");
+
 
     // Lọc giá
     setupFilter("priceFilters", "price");
 
+
     // Sắp xếp sản phẩm
     const sortProducts = document.getElementById("sortProducts");
 
+
     if (sortProducts) {
+
 
         sortProducts.addEventListener("change", function() {
 
+
             currentSort = this.value;
 
+
             filterProducts();
+
 
         });
     }
 
+
     // Hiển thị toàn bộ sản phẩm ban đầu
     filterProducts();
 
+
 });
+
+
+

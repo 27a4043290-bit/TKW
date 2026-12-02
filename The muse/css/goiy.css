@@ -1,6 +1,9 @@
+
+
 /* ==========================================
    THE MUSE - GOI Y SAN PHAM
 ========================================== */
+
 
 :root {
     --background: #fff7f0;
@@ -12,9 +15,11 @@
     --white: #ffffff;
 }
 
+
 * {
     box-sizing: border-box;
 }
+
 
 body {
     margin: 0;
@@ -24,42 +29,52 @@ body {
     font-family: Roboto, Arial, sans-serif;
 }
 
-/* ===== THANH ĐIỀU HƯỚNG (breadcrumb) ===== */
-.breadcrumb {
+
+/* ==========================================
+   THANH ĐIỀU HƯỚNG
+========================================== */
+
+
+.goiy-breadcrumb {
     width: 100%;
+    min-height: 40px;
     box-sizing: border-box;
-    padding: 18px 5vw;
-    background: var(--bar, var(--breadcrumb));
+    padding: 0 10%;
+    background: #ffedcf;
     display: flex;
     align-items: center;
-    gap: 8px;
-    font-family: var(--font, Roboto, Arial, sans-serif);
-    font-size: 15px;
+    gap: 14px;
+    font-family: Roboto, Arial, sans-serif;
+    font-size: 14px;
     font-weight: 400;
     font-style: normal;
-    line-height: normal;
-    color: var(--muted, var(--gray));
+    color: #7a7f8a;
 }
 
-.breadcrumb a {
-    color: inherit;
+
+.goiy-breadcrumb a {
+    color: #7a7f8a;
     text-decoration: none;
     font-size: inherit;
     font-weight: inherit;
     transition: color 0.2s;
 }
 
-.breadcrumb a:hover {
+
+.goiy-breadcrumb a:hover {
     color: var(--price);
 }
 
-#breadcrumb-current {
-    color: var(--muted, var(--gray));
+
+.goiy-breadcrumb #breadcrumb-current {
+    color: #7a7f8a;
 }
+
 
 /* ==========================================
    TRANG CHÍNH
 ========================================== */
+
 
 .suggest-page {
     width: 100%;
@@ -68,14 +83,17 @@ body {
     background: #fff7f0;
 }
 
+
 /* ==========================================
    TIÊU ĐỀ
 ========================================== */
+
 
 .suggest-heading {
     text-align: center;
     margin: 10px auto 35px;
 }
+
 
 .suggest-heading h1 {
     margin: 0 0 12px;
@@ -85,6 +103,7 @@ body {
     color: var(--navy);
 }
 
+
 .suggest-heading p {
     margin: 0;
     font-size: 16px;
@@ -92,9 +111,11 @@ body {
     color: #777;
 }
 
+
 /* ==========================================
    BỘ LỌC
 ========================================== */
+
 
 .filter-section {
     background: var(--white);
@@ -104,13 +125,16 @@ body {
     box-shadow: 0 2px 12px rgba(11, 26, 51, 0.06);
 }
 
+
 .filter-group {
     margin-bottom: 22px;
 }
 
+
 .filter-group:last-child {
     margin-bottom: 0;
 }
+
 
 .filter-group h3 {
     margin: 0 0 12px;
@@ -119,12 +143,14 @@ body {
     color: var(--navy);
 }
 
+
 .filter-options {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
     gap: 10px;
 }
+
 
 .filter-btn {
     padding: 9px 17px;
@@ -138,10 +164,12 @@ body {
     transition: 0.2s;
 }
 
+
 .filter-btn:hover {
     border-color: var(--yellow);
     background: #fff7e9;
 }
+
 
 .filter-btn.active {
     background: #8b704c;
@@ -149,9 +177,11 @@ body {
     border-color: #8b704c;
 }
 
+
 /* ==========================================
    THANH SẮP XẾP
 ========================================== */
+
 
 .products-toolbar {
     display: flex;
@@ -162,11 +192,13 @@ body {
     gap: 15px;
 }
 
+
 #productCount {
     margin: 0;
     color: var(--navy);
     font-size: 14px;
 }
+
 
 .sort-box {
     display: flex;
@@ -174,10 +206,12 @@ body {
     gap: 10px;
 }
 
+
 .sort-box label {
     font-size: 14px;
     color: var(--navy);
 }
+
 
 .sort-box select {
     padding: 9px 12px;
@@ -191,9 +225,11 @@ body {
     cursor: pointer;
 }
 
+
 /* ==========================================
    LƯỚI SẢN PHẨM
 ========================================== */
+
 
 .product-grid {
     display: grid;
@@ -201,9 +237,11 @@ body {
     gap: 24px;
 }
 
+
 /* ==========================================
    THẺ SẢN PHẨM
 ========================================== */
+
 
 .product-card {
     display: block;
@@ -217,12 +255,15 @@ body {
     cursor: pointer;
 }
 
+
 .product-card:hover {
     transform: translateY(-5px);
     box-shadow: 0 7px 20px rgba(11, 26, 51, 0.13);
 }
 
+
 /* ẢNH */
+
 
 .product-image {
     width: 100%;
@@ -232,6 +273,7 @@ body {
     background: #f4eee7;
 }
 
+
 .product-image img {
     display: block;
     width: 100%;
@@ -240,11 +282,14 @@ body {
     transition: transform 0.4s;
 }
 
+
 .product-card:hover .product-image img {
     transform: scale(1.06);
 }
 
+
 /* NHÃN */
+
 
 .product-tag {
     position: absolute;
@@ -258,11 +303,14 @@ body {
     font-weight: 600;
 }
 
+
 /* THÔNG TIN */
+
 
 .product-info {
     padding: 17px 16px 20px;
 }
+
 
 .product-name {
     min-height: 44px;
@@ -273,11 +321,13 @@ body {
     line-height: 1.4;
 }
 
+
 .product-description {
     margin: 0 0 12px;
     color: #777;
     font-size: 13px;
 }
+
 
 .product-price {
     margin-bottom: 15px;
@@ -286,7 +336,9 @@ body {
     font-weight: 700;
 }
 
+
 /* NÚT XEM CHI TIẾT */
+
 
 .product-detail-btn {
     display: block;
@@ -301,11 +353,14 @@ body {
     transition: 0.2s;
 }
 
+
 .product-card:hover .product-detail-btn {
     background: #f5b94e;
 }
 
+
 /* THÔNG BÁO KHÔNG CÓ SẢN PHẨM */
+
 
 .empty-message {
     display: none;
@@ -315,58 +370,71 @@ body {
     font-size: 15px;
 }
 
+
 /* ==========================================
    RESPONSIVE
 ========================================== */
+
 
 @media (max-width: 1100px) {
     .product-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
+
     .product-image {
         height: 220px;
     }
 }
+
 
 @media (max-width: 768px) {
     .suggest-page {
         padding: 25px 5% 50px;
     }
 
+
     .suggest-heading h1 {
         font-size: 30px;
     }
+
 
     .suggest-heading p {
         font-size: 14px;
     }
 
+
     .filter-section {
         padding: 20px 16px;
     }
+
 
     .product-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 14px;
     }
 
+
     .product-image {
         height: 180px;
     }
+
 
     .product-info {
         padding: 12px;
     }
 
+
     .product-name {
         font-size: 14px;
     }
+
 
     .product-price {
         font-size: 14px;
     }
 }
+
 
 @media (max-width: 480px) {
     .product-grid {
@@ -374,17 +442,23 @@ body {
         gap: 10px;
     }
 
+
     .product-image {
         height: 145px;
     }
+
 
     .filter-btn {
         padding: 8px 12px;
         font-size: 12px;
     }
 
+
     .products-toolbar {
         align-items: flex-start;
         flex-direction: column;
     }
 }
+
+
+
