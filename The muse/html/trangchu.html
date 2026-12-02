@@ -9,13 +9,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="header.css">
-    <link rel="stylesheet" href="footer.css">
-    <link rel="stylesheet" href="trangchu.css">
-    <link rel="stylesheet" href="sanpham.css">
-    <link rel="stylesheet" href="popup.css">
-    <script src="float.js" defer></script>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/header.css">
+    <link rel="stylesheet" href="../css/footer.css">
+    <link rel="stylesheet" href="../css/trangchu.css">
+    <link rel="stylesheet" href="../css/sanpham.css">
+    <link rel="stylesheet" href="../css/popup.css">
+    <script src="../js/float.js" defer></script>
 
     <!-- Chiều cao banner tự khớp tỉ lệ ảnh (script bên dưới đặt --banner-h) để ảnh không bị cắt chữ -->
     <style>
@@ -35,7 +35,7 @@
 </head>
 <body>
     <div id="site-header"></div>
-    <script src="header.js"></script>
+    <script src="../js/header.js"></script>
 
 
     <!-- Popup -->
@@ -216,8 +216,8 @@
         <div class="news-grid">
             <div class="news-card">
                 <div class="news-card-img-box">
-                    <img src="image/mouse2.jpg" alt="News 1">
-                    <img src="image/mouse2.jpg" alt="News 1">
+                    <img src="../image/mouse2.jpg" alt="News 1">
+                    <img src="../image/mouse2.jpg" alt="News 1">
                 </div>
 
 
@@ -231,7 +231,7 @@
 
             <div class="news-card">
                 <div class="news-card-img-box">
-                    <img src="image/BTT2.jpg" alt="News 2">
+                    <img src="../image/BTT2.jpg" alt="News 2">
                 </div>
 
 
@@ -245,7 +245,7 @@
 
             <div class="news-card">
                 <div class="news-card-img-box">
-                    <img src="image/croissant.jpg" alt="News 3">
+                    <img src="../image/croissant.jpg" alt="News 3">
                 </div>
 
 
@@ -259,7 +259,7 @@
 
             <div class="news-card">
                 <div class="news-card-img-box">
-                    <img src="image/cake.jpg" alt="News 4">
+                    <img src="../image/cake.jpg" alt="News 4">
                 </div>
 
 
@@ -273,8 +273,8 @@
     </section>
 
 
-    <script src="footer.js"></script>
-    <script src="trangchu.js"></script>
+    <script src="../js/footer.js"></script>
+    <script src="../js/trangchu.js"></script>
 
 
     <!-- Script tự động trượt banner -->
@@ -355,7 +355,7 @@
     <script>
     window.POPUP_CHAO = {
         mode: 'image',
-        image: 'image/popup.png',
+        image: '../image/popup.png',
         alt: 'Ưu đãi đặc biệt từ The Muse',
         closeArea: {x:83.8, y:15.5, size:8},
         href: 'sanppham.html#trungthu',   // bấm popup → thẳng trang chi tiết bánh Thập cẩm xá xíu
@@ -365,7 +365,7 @@
         once: 'session'
     };
     </script>
-    <script src="popup.js"></script>
+    <script src="../js/popup.js"></script>
 
 
     <!-- Giỏ hàng trượt bên phải -->
@@ -390,31 +390,31 @@
       {id:"chocoflan", name:"ChocoFlan", price:55000,
        sizes:[{label:"20 cm",price:75000},{label:"16 cm",price:55000}],
        img:"https://the350f.com/wp-content/uploads/2026/04/ChocoFlan-CT-2.jpg",
-       hot:true, isNew:true, page:"mousse/choco.html"},
+       hot:true, isNew:true, page:"../mousse/choco.html"},
 
 
       {id:"mousse-dua-luoi", name:"Mousse Dưa lưới", price:65000,
        sizes:[{label:"20 cm",price:85000},{label:"16 cm",price:65000}],
        img:"https://the350f.com/wp-content/uploads/2025/05/CT-Dua-1.jpg",
-       hot:true, isNew:true, page:"mousse/dualuoi.html"},
+       hot:true, isNew:true, page:"../mousse/dualuoi.html"},
 
 
       {id:"croissant-xoan-oc", name:"Croissant xoắn ốc nhân hạt dẻ cười", price:35000,
        sizes:[{label:"60g",price:35000},{label:"100g",price:50000}],
        img:"https://cdn.prod.website-files.com/649249d29a20bd6bc3deac48/6a46975f52af1711c7dc1600_3700000836_Pistachio%20Spiral%20Croissant-p-1080.png",
-       hot:true, isNew:true, page:"croissant/croissantxoanocnhanhatdecuoi.html"},
+       hot:true, isNew:true, page:"../croissant/croissantxoanocnhanhatdecuoi.html"},
 
 
       {id:"banh-thap-cam-xa-xiu", name:"Thập cẩm xá xíu", price:95000,
        sizes:[{label:"150g",price:95000},{label:"250g",price:155000}],
        img:"https://www.the350f.com/wp-content/uploads/2025/07/TT26-BN-Xa-Xiu-1-scaled.jpg",
-       hot:true, isNew:true, page:"trungthu/thapcamxaxiu.html"},
+       hot:true, isNew:true, page:"../trungthu/thapcamxaxiu.html"},
 
 
       {id:"donut-kem-dau", name:"Donut kem dâu", price:22000,
        sizes:[{label:"6cm",price:22000},{label:"9cm",price:32000}],
        img:"https://donutelier.co.uk/wp-content/uploads/2023/06/Fraiser_Donut.png",
-       hot:true, isNew:true, page:"donut/banhkemdau.html"}
+       hot:true, isNew:true, page:"../donut/banhkemdau.html"}
     ];
 
 

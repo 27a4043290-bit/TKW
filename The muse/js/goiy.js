@@ -18,7 +18,7 @@ const products = [
         priceMax: 150000,
         sizes: "12cm / 16cm",
         image: "https://the350f.com/wp-content/uploads/2026/04/ChocoFlan-CT-2.jpg",
-        link: "mousse/choco.html",
+        link: "../mousse/choco.html",
         need: ["bestseller"],
         tag: "Bán chạy"
     },
@@ -32,7 +32,7 @@ const products = [
         priceMax: 150000,
         sizes: "12cm / 16cm",
         image: "https://the350f.com/wp-content/uploads/2025/05/ChiTietTiramisu-3.jpg",
-        link: "mousse/trms.html",
+        link: "../mousse/trms.html",
         need: ["favorite"],
         tag: "Yêu thích"
     },
@@ -46,7 +46,7 @@ const products = [
         priceMax: 150000,
         sizes: "12cm / 16cm",
         image: "https://the350f.com/wp-content/uploads/2025/05/CT-Dua-1.jpg",
-        link: "mousse/dualuoi.html",
+        link: "../mousse/dualuoi.html",
         need: ["gift"],
         tag: "Gợi ý quà tặng"
     },
@@ -60,7 +60,7 @@ const products = [
         priceMax: 150000,
         sizes: "12cm / 16cm",
         image: "https://the350f.com/wp-content/uploads/2025/05/CT-Dau-4.jpg",
-        link: "mousse/dau.html",
+        link: "../mousse/dau.html",
         need: ["favorite"],
         tag: "Yêu thích"
     },
@@ -74,7 +74,7 @@ const products = [
         priceMax: 150000,
         sizes: "12cm / 16cm",
         image: "https://the350f.com/wp-content/uploads/2026/07/Tra-nhan-2026-2.jpg",
-        link: "mousse/tranhan.html",
+        link: "../mousse/tranhan.html",
         need: ["gift"],
         tag: "Gợi ý quà tặng"
     },
@@ -88,7 +88,7 @@ const products = [
         priceMax: 150000,
         sizes: "12cm / 16cm",
         image: "https://the350f.com/wp-content/uploads/2025/05/Ban-sao-cua-_IMG2338-copy.jpg",
-        link: "mousse/xoai.html",
+        link: "../mousse/xoai.html",
         need: ["bestseller"],
         tag: "Bán chạy"
     },
@@ -109,7 +109,7 @@ const products = [
         priceMax: 50000,
         sizes: "60g / 100g",
         image: "https://cdn.prod.website-files.com/649249d29a20bd6bc3deac48/6a46975f52af1711c7dc1600_3700000836_Pistachio%20Spiral%20Croissant-p-1080.png",
-        link: "croissant/croissantxoanocnhanhatdecuoi.html",
+        link: "../croissant/croissantxoanocnhanhatdecuoi.html",
         need: ["gift"],
         tag: "Gợi ý quà tặng"
     },
@@ -123,7 +123,7 @@ const products = [
         priceMax: 55000,
         sizes: "60g / 100g",
         image: "https://cdn.prod.website-files.com/649249d29a20bd6bc3deac48/6a45b8828cc62e907ddd502d_3700000241_Pecan%20Croissant%20Flattie-p-1080.png",
-        link: "croissant/croissantdetnhanhodao.html",
+        link: "../croissant/croissantdetnhanhodao.html",
         need: ["favorite"],
         tag: "Yêu thích"
     },
@@ -137,7 +137,7 @@ const products = [
         priceMax: 60000,
         sizes: "60g / 100g",
         image: "https://cdn.prod.website-files.com/649249d29a20bd6bc3deac48/6a45b8236752bb28f2776279_3700000259_Strawberry%20Croissant-p-1080.png",
-        link: "croissant/croissantdautay.html",
+        link: "../croissant/croissantdautay.html",
         need: ["bestseller"],
         tag: "Bán chạy"
     },
@@ -151,7 +151,7 @@ const products = [
         priceMax: 40000,
         sizes: "60g / 100g",
         image: "https://cdn.prod.website-files.com/649249d29a20bd6bc3deac48/6a548dd6e92c95e5de77d0d0_6a45c2408e13312e04f1ef90_3700000162_Croissant.png",
-        link: "croissant/croissant.html",
+        link: "../croissant/croissant.html",
         need: ["bestseller"],
         tag: "Bán chạy"
     },
@@ -165,7 +165,7 @@ const products = [
         priceMax: 48000,
         sizes: "60g / 100g",
         image: "https://cdn.prod.website-files.com/649249d29a20bd6bc3deac48/6a45c2bcb85541162d5929f9_3700000140_Chocolate%20Croissant-p-1080.png",
-        link: "croissant/croissantsocola.html",
+        link: "../croissant/croissantsocola.html",
         need: ["favorite"],
         tag: "Yêu thích"
     },
@@ -179,7 +179,7 @@ const products = [
         priceMax: 52000,
         sizes: "60g / 100g",
         image: "https://cdn.prod.website-files.com/649249d29a20bd6bc3deac48/6a45c180284a7ed709e0194b_3700000173_Garlic%20%26%20Cheese%20Croissant-p-1080.png",
-        link: "croissant/croissanttoivaphomai.html",
+        link: "../croissant/croissanttoivaphomai.html",
         need: ["gift"],
         tag: "Gợi ý quà tặng"
     },
@@ -200,7 +200,7 @@ const products = [
         priceMax: 155000,
         sizes: "150g / 250g",
         image: "https://www.the350f.com/wp-content/uploads/2025/07/TT26-BN-Xa-Xiu-1-scaled.jpg",
-        link: "trungthu/thapcamxaxiu.html",
+        link: "../trungthu/thapcamxaxiu.html",
         need: ["gift", "bestseller"],
         tag: "Bán chạy"
     },
@@ -214,7 +214,7 @@ const products = [
         priceMax: 165000,
         sizes: "150g / 250g",
         image: "https://www.the350f.com/wp-content/uploads/2025/07/TT26-BN-Ngu-Vi-1-scaled.jpg",
-        link: "trungthu/thamcamnguhat.html",
+        link: "../trungthu/thamcamnguhat.html",
         need: ["gift"],
         tag: "Gợi ý quà tặng"
     },
@@ -228,7 +228,7 @@ const products = [
         priceMax: 155000,
         sizes: "150g / 250g",
         image: "https://www.the350f.com/wp-content/uploads/2026/08/TT26-BN-Buoi-hong-2-scaled.jpg",
-        link: "trungthu/buoihong.html",
+        link: "../trungthu/buoihong.html",
         need: ["favorite"],
         tag: "Yêu thích"
     },
@@ -242,7 +242,7 @@ const products = [
         priceMax: 165000,
         sizes: "150g / 250g",
         image: "https://www.the350f.com/wp-content/uploads/2025/07/TT26-Oi-Hong-scaled.jpg",
-        link: "trungthu/oihongdautam.html",
+        link: "../trungthu/oihongdautam.html",
         need: ["favorite"],
         tag: "Yêu thích"
     },
@@ -256,7 +256,7 @@ const products = [
         priceMax: 170000,
         sizes: "150g / 250g",
         image: "https://www.the350f.com/wp-content/uploads/2025/07/TT26-BN-Tao-do-1-scaled.jpg",
-        link: "trungthu/taodo.html",
+        link: "../trungthu/taodo.html",
         need: ["gift"],
         tag: "Gợi ý quà tặng"
     },
@@ -270,7 +270,7 @@ const products = [
         priceMax: 175000,
         sizes: "150g / 250g",
         image: "https://www.the350f.com/wp-content/uploads/2026/08/TT26-Vai-Thieu-Thanh-Long-2-1-scaled.jpg",
-        link: "trungthu/vaithieuthanhlongdo.html",
+        link: "../trungthu/vaithieuthanhlongdo.html",
         need: ["bestseller"],
         tag: "Bán chạy"
     },
@@ -291,7 +291,7 @@ const products = [
         priceMax: 32000,
         sizes: "6cm / 9cm",
         image: "https://donutelier.co.uk/wp-content/uploads/2023/06/Fraiser_Donut.png",
-        link: "donut/banhkemdau.html",
+        link: "../donut/banhkemdau.html",
         need: ["bestseller"],
         tag: "Bán chạy"
     },
@@ -305,7 +305,7 @@ const products = [
         priceMax: 35000,
         sizes: "6cm / 9cm",
         image: "https://donutelier.co.uk/wp-content/uploads/2022/11/Vanilla_Cookie_Cream_Donut.png",
-        link: "donut/kembanhquyvani.html",
+        link: "../donut/kembanhquyvani.html",
         need: ["favorite"],
         tag: "Yêu thích"
     },
@@ -319,7 +319,7 @@ const products = [
         priceMax: 38000,
         sizes: "6cm / 9cm",
         image: "https://donutelier.co.uk/wp-content/uploads/2026/07/Strawberry-matcha-for-web-1.jpg",
-        link: "donut/Matchadautay.html",
+        link: "../donut/Matchadautay.html",
         need: ["favorite"],
         tag: "Yêu thích"
     },
@@ -333,7 +333,7 @@ const products = [
         priceMax: 35000,
         sizes: "6cm / 9cm",
         image: "https://donutelier.co.uk/wp-content/uploads/2026/07/Vanilla-Choc-Ice-Cream-Cookie-for-Web.jpg",
-        link: "donut/quykemvanisocola.html",
+        link: "../donut/quykemvanisocola.html",
         need: ["bestseller"],
         tag: "Bán chạy"
     },
@@ -347,7 +347,7 @@ const products = [
         priceMax: 38000,
         sizes: "6cm / 9cm",
         image: "https://donutelier.co.uk/wp-content/uploads/2026/07/Vanilla-Berry-Ice-Cream-Donut-for-Web.jpg",
-        link: "donut/donutkemvani-dâu.html",
+        link: "../donut/donutkemvani-dâu.html",
         need: ["gift"],
         tag: "Gợi ý quà tặng"
     },
@@ -361,7 +361,7 @@ const products = [
         priceMax: 42000,
         sizes: "6cm / 9cm",
         image: "https://donutelier.co.uk/wp-content/uploads/2026/07/Dulcey-Ice-Cream-Donut-for-Web.jpg",
-        link: "donut/DonutkemDulcey.html",
+        link: "../donut/DonutkemDulcey.html",
         need: ["gift"],
         tag: "Gợi ý quà tặng"
     }
@@ -426,7 +426,7 @@ function createProductCard(product) {
                     src="${product.image}"
                     alt="${product.name}"
                     loading="lazy"
-                    onerror="this.onerror=null; this.src='images/no-image.jpg';"
+                    onerror="this.onerror=null; this.src='../images/no-image.jpg';"
                 >
 
 

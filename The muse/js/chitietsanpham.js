@@ -791,7 +791,7 @@ function muaNgay() {
 
 
 
-        window.location.href = "../thanhtoan.html";
+        window.location.href = "../html/thanhtoan.html";
 
 
 

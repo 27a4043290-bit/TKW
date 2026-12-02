@@ -6,10 +6,10 @@
   /* ======================= CẤU HÌNH — sửa ở đây ======================= */
   const C = Object.assign({
     mode:   'image',                // 'image' = popup chính là ảnh thiết kế của bạn | 'card' = ảnh + chữ + nút do code dựng
-    image:  'image/popup.png',     // ĐƯỜNG DẪN ẢNH thiết kế popup
+    image:  '../image/popup.png',     // ĐƯỜNG DẪN ẢNH thiết kế popup
     alt:    'Ưu đãi từ The Muse',   // mô tả ảnh
     closeArea: {x:83.8, y:15.5, size:8},  // vị trí nút × trong ảnh Sale 30% (đổi/ xóa thành null nếu ảnh khác) — nếu ẢNH CỦA BẠN ĐÃ CÓ SẴN NÚT ×: đặt vị trí nút đó (tính bằng %) để bấm vào nút trong ảnh là đóng. VD: {x:83.8, y:15.5, size:8}
-    href:   'sanppham.html#trungthu', // link khi bấm vào ảnh/nút (để trống = không bấm được). Hiện trỏ thẳng tới bánh Thập cẩm xá xíu; muốn bánh khác thì đổi tên file, VD: 'trungthu/buoihong.html'
+    href:   'sanppham.html#trungthu', // link khi bấm vào ảnh/nút (để trống = không bấm được). Hiện trỏ thẳng tới bánh Thập cẩm xá xíu; muốn bánh khác thì đổi tên file, VD: '../trungthu/buoihong.html'
     newTab: false,                  // true = mở link ở tab mới
     title:  'Ưu đãi chào bạn mới',  // (chỉ kiểu 'card')
     text:   'Giảm 10% cho đơn bánh thiết kế riêng đầu tiên.',   // (chỉ kiểu 'card')
