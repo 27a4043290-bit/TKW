@@ -161,7 +161,8 @@
     list.innerHTML = shown.map(({ o, i }) => orderHTML(o, i)).join('');
   }
 
-  // Mua lại: thêm các sản phẩm của đơn vào giỏ rồi sang trang thanh toán
+  // Mua lại: thêm các sản phẩm của đơn vào giỏ (giữ nguyên sản phẩm khác trong giỏ),
+  // rồi chỉ thanh toán ĐÚNG các sản phẩm của đơn này.
   function rebuy(order) {
     const items = Array.isArray(order.items) ? order.items : [];
     if (!items.length) { toast('Đơn hàng này không có sản phẩm.'); return; }
@@ -169,19 +170,25 @@
     let cart = read('cart', []);
     if (!Array.isArray(cart)) cart = [];
 
+    const batch = [];   // các dòng giỏ thuộc đơn mua lại
     items.forEach(i => {
-      const id = i.id || i.name;
       const size = i.size || '';
-      const key = id + (size ? '|' + size : '');
-      const line = cart.find(x => (x.key || x.id) === key || (x.name === i.name && (x.size || '') === size));
+      const id = i.id || i.name;
+      const key = i.key || (id + (size ? '|' + size : ''));
+      let line = cart.find(x => (x.key || x.id) === key || (x.name === i.name && (x.size || '') === size));
       if (line) {
         line.qty = (line.qty || 0) + (i.qty || 1);
       } else {
-        cart.push({ key, id, name: i.name, size, price: i.price, img: i.img || '', qty: i.qty || 1 });
+        line = { key, id, name: i.name, size, price: i.price, img: i.img || '', qty: i.qty || 1 };
+        cart.push(line);
       }
+      if (!batch.includes(line)) batch.push(line);
     });
 
     localStorage.setItem('cart', JSON.stringify(cart));
+    // Chỉ thanh toán các sản phẩm của đơn này; các sản phẩm khác trong giỏ được giữ lại
+    localStorage.setItem('checkout', JSON.stringify(batch));
+    localStorage.setItem('cartSelected', JSON.stringify(batch.map(x => x.key || x.id)));
     window.dispatchEvent(new Event('cart-updated'));
     toast('Đã thêm sản phẩm vào giỏ hàng.');
     setTimeout(() => { location.href = 'thanhtoan.html'; }, 700);

@@ -1687,6 +1687,28 @@ body {
   .rating-summary { flex-direction: column; gap: 12px; text-align: center; }
   .review-form { padding: 15px; }
 }
+/* ===== RESPONSIVE: đặt ở CUỐI file để thắng các khối ở trên ===== */
+
+/* iPad dọc và nhỏ hơn: 1 cột */
+@media (max-width: 1000px) {
+  .product {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    max-width: 750px;
+    margin: 28px auto 48px;
+  }
+  .products { gap: 22px; }
+}
+
+/* Điện thoại */
+@media (max-width: 600px) {
+  .product { padding: 0 15px; margin-top: 20px; }
+  .gallery { grid-template-columns: 65px minmax(0, 1fr); gap: 10px; }
+  .thumbnail { width: 65px; height: 75px; }
+  .products { gap: 12px; }
+  .related h2 { margin-bottom: 25px; }
+  .details { padding: 0 15px; }
+}
 
 
 
