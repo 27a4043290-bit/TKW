@@ -1,7 +1,3 @@
-
-
-
-
 /* =========================================
    CHI TIẾT SẢN PHẨM - GIỎ HÀNG
    Lưu dữ liệu bằng localStorage
@@ -17,6 +13,7 @@ const KEY_CART = "cart";
 
 
 let soLuong = 1;
+let dongVuaThem = null;   // dòng giỏ hàng vừa thêm (để "Mua ngay" chỉ thanh toán đúng dòng này)
 
 
 
@@ -331,6 +328,7 @@ function themVaoGio() {
 
         // Nếu đã có thì cộng số lượng
         sanPham.qty += soLuong;
+        dongVuaThem = sanPham;
 
 
 
@@ -348,7 +346,7 @@ function themVaoGio() {
 
 
         // Nếu chưa có thì thêm sản phẩm mới
-        gio.push({
+        dongVuaThem = {
             key: key,
             id: id,
             name: tenBanh,
@@ -356,7 +354,8 @@ function themVaoGio() {
             price: gia,
             img: anh.src,
             qty: soLuong
-        });
+        };
+        gio.push(dongVuaThem);
 
 
 
@@ -788,8 +787,11 @@ function muaNgay() {
     // Lưu sản phẩm trước khi chuyển trang
     if (themVaoGio()) {
 
-
-
+        // Chỉ thanh toán đúng sản phẩm vừa bấm "Mua ngay"; các sản phẩm khác trong giỏ được giữ lại
+        if (dongVuaThem) {
+            localStorage.setItem("checkout", JSON.stringify([dongVuaThem]));
+            localStorage.setItem("cartSelected", JSON.stringify([dongVuaThem.key || dongVuaThem.id]));
+        }
 
         window.location.href = "../html/thanhtoan.html";
 
