@@ -361,6 +361,9 @@ $('#send').onclick=()=>{
     custom:{ design:d, message:$('#msgCake').value, card:$('#msgCard').value, preview:svg }   // trang theo dõi đơn hàng đọc phần này
   });
   localStorage.setItem('cart',JSON.stringify(cart));
+  // chỉ thanh toán chiếc bánh thiết kế này; các sản phẩm khác trong giỏ được giữ lại
+  localStorage.setItem('checkout',JSON.stringify([{key:key,id:key}]));
+  localStorage.setItem('cartSelected',JSON.stringify([key]));
   window.dispatchEvent(new Event('cart-updated'));   // để header cập nhật số lượng giỏ
 
   location.href=CHECKOUT_URL;                        // sang trang thanh toán
@@ -368,4 +371,3 @@ $('#send').onclick=()=>{
 
 function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2200)}
 go(0); upd();
-
