@@ -794,6 +794,8 @@ dongGiam('discRow', t.giamVoucher > 0
                 slot: $('slot').value
             },
             items: cart.map(it => ({
+                id: it.id || '',
+                key: keyOf(it),
                 name: it.name,
                 size: it.size || '',
                 qty: it.qty,
